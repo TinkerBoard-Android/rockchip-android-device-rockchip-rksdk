@@ -21,6 +21,10 @@
         <package>com.android.systemui</package>
         <package>com.android.permissioncontroller</package>
         <package>com.android.car.developeroptions</package>
+        <package>com.android.car.multidisplay</package>
+        <package>com.rockchip.aroundcamera</package>
+        <package>com.google.android.car.evs</package>
+        <package>com.android.car.radio</package>
     </black-app-lists>
     <location>
         <display>
