@@ -864,3 +864,8 @@ ifeq ($(strip $(BOARD_BIOMETRICS_FACE)), true)
 $(call inherit-product, device/rockchip/common/modules/biometrics.mk)
 endif
 
+# GPU
+# $(info TARGET_BOARD_PLATFORM_GPU: $(TARGET_BOARD_PLATFORM_GPU) )
+ifneq (,$(filter  mali-tDVx mali-G52 mali-G610, $(TARGET_BOARD_PLATFORM_GPU)))
+$(call inherit-product, device/rockchip/common/gpu/sepolicies/sepolicy.mk)
+endif
