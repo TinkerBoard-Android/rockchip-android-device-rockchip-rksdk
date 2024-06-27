@@ -2,3 +2,7 @@ import /vendor/etc/init/ueventd.rvcam.rc
 
 # for GPS
 /dev/ttyS7                0600   gps        gps
+
+# for rk cluster dma/rpmsg
+/dev/dma_heap/cma-uncached		0660   system     system
+/dev/rpmsg*		0660   system     system

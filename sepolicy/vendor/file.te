@@ -18,3 +18,6 @@ type sysfs_udc, fs_type, sysfs_type;
 
 # Audio
 type vendor_audio_data_file, file_type, data_file_type;
+
+# car cluster rpmsg device
+type sysfs_rpmsg_device, fs_type, sysfs_type, mlstrustedobject;
