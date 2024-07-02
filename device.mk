@@ -574,6 +574,9 @@ PRODUCT_PACKAGES += hw_output.default
 
 PRODUCT_COPY_FILES += \
     device/rockchip/common/permissions/rockchip.software.display.xml:system/etc/permissions/rockchip.software.display.xml
+
+#PRODUCT_COPY_FILES += \
+#    device/rockchip/common/permissions/rockchip.software.rkhandwrite.xml:system/etc/permissions/rockchip.software.rkhandwrite.xml
 endif
 
 PRODUCT_PACKAGES += \
