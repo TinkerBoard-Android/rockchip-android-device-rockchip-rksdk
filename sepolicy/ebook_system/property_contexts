@@ -8,3 +8,6 @@ persist.sys.rk.                u:object_r:debug_prop:s0
 persist.vendor.rkpq.           u:object_r:debug_prop:s0
 test.vendor.rkpq.              u:object_r:debug_prop:s0
 persist.ebook.                 u:object_r:debug_prop:s0
+persist.sys.idle-wakeup        u:object_r:debug_prop:s0
+persist.sys.idle-delay         u:object_r:debug_prop:s0
+debug.sf.gamma.gamma           u:object_r:debug_prop:s0
