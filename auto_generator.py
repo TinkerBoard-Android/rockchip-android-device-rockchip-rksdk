@@ -23,6 +23,7 @@ MY_APP_LIB_PATH := $(TARGET_OUT_ODM)/%s/$(LOCAL_MODULE)/lib/$(LOCAL_JNI_SHARED_L
 ifneq ($(LOCAL_JNI_SHARED_LIBRARIES_ABI), None)
 $(warning MY_APP_LIB_PATH=$(MY_APP_LIB_PATH))
 LOCAL_POST_INSTALL_CMD := \
+    cp -f $(LOCAL_PATH)/$(LOCAL_MODULE).apk $(LOCAL_MODULE_PATH)/$(LOCAL_MODULE)/ && \
     mkdir -p $(MY_APP_LIB_PATH) \
     $(foreach lib, $(MY_LOCAL_PREBUILT_JNI_LIBS), ; cp -f $(LOCAL_PATH)/$(lib) $(MY_APP_LIB_PATH)/$(notdir $(lib)))
 endif
