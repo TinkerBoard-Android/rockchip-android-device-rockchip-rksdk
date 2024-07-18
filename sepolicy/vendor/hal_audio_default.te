@@ -5,3 +5,5 @@ allow hal_audio_default audiod_spi_device:chr_file { open read write ioctl };
 
 get_prop(hal_audio_default, vendor_system_public_prop)
 get_prop(hal_audio_default, vendor_vts_status_prop)
+
+allow hal_audiocontrol_default vendor_data_file:fifo_file { write open };
