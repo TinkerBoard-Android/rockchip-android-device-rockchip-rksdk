@@ -23,8 +23,12 @@ PRODUCT_KERNEL_PATH ?= kernel-$(PRODUCT_KERNEL_VERSION)
 # value: tablet,box,phone
 # It indicates whether to be tablet platform or not
 
-# Export this prop for Mainline Modules.
-ROCKCHIP_LUNCHING_API_LEVEL := $(PRODUCT_SHIPPING_API_LEVEL)
+# Export this property for devices with older kernel OTAs.
+# kernel version  |  rockchip api
+#       k4.19     |       32
+#       k5.10     |       33
+#       k6.1      |       34
+ROCKCHIP_LUNCHING_API_LEVEL ?= 34
 
 ifneq ($(filter %box, $(TARGET_PRODUCT)), )
 TARGET_BOARD_PLATFORM_PRODUCT ?= box
