@@ -30,6 +30,12 @@ PRODUCT_KERNEL_PATH ?= kernel-$(PRODUCT_KERNEL_VERSION)
 #       k6.1      |       34
 ROCKCHIP_LUNCHING_API_LEVEL ?= 34
 
+# SDCardFS deprecate for Android R+
+# https://source.android.google.cn/devices/storage/sdcardfs-deprecate
+ifneq ($(call math_gt_or_eq,$(PRODUCT_SHIPPING_API_LEVEL),30),)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+endif
+
 ifneq ($(filter %box, $(TARGET_PRODUCT)), )
 TARGET_BOARD_PLATFORM_PRODUCT ?= box
 else

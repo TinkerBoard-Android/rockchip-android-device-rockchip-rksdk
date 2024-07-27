@@ -190,12 +190,6 @@ PRODUCT_COPY_FILES += \
 endif
 endif # Use PRODUCT_FSTAB_TEMPLATE
 
-# SDCardFS deprecate for Android R+
-# https://source.android.google.cn/devices/storage/sdcardfs-deprecate
-ifneq ($(call math_gt_or_eq,$(ROCKCHIP_LUNCHING_API_LEVEL),30),)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
-endif
-
 ifeq ($(BOARD_NFC_SUPPORT),true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
