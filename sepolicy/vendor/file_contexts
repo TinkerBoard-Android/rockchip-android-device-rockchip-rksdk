@@ -233,7 +233,8 @@
 #read pcie info
 /vendor/bin/read_pcie_info.sh u:object_r:read_pcie_info_exec:s0
 
-#rockchip audiosetting
+#audio
+/data/vendor/audio(/.*)?                u:object_r:vendor_audio_data_file:s0
 
 /(odm|vendor/odm)/bundled_(.*)(/.*)?    u:object_r:vendor_app_file:s0
 
