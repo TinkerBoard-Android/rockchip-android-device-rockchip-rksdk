@@ -45,4 +45,4 @@ type pcie_device, dev_type;
 type skwbt_device, dev_type;
 
 #for audio
-type audiod_spi_device, dev_type;
+type audio_spi_device, dev_type;

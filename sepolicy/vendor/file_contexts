@@ -269,5 +269,3 @@
 /sys/devices/virtual/misc/hdmirx_hdcp/status   u:object_r:sysfs_hdmirx:s0
 /sys/devices/virtual/misc/hdmirx_hdcp/test_key1x   u:object_r:sysfs_hdmirx:s0
 
-#for audio
-/dev/spidev1.0   u:object_r:audiod_spi_device:s0
