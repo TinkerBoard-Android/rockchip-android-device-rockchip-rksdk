@@ -27,36 +27,30 @@ namespace android {
 class ATVAudioPolicyManager: public AudioPolicyManager
 {
 public:
-    ATVAudioPolicyManager(AudioPolicyClientInterface *clientInterface);
+    ATVAudioPolicyManager(const sp<const AudioPolicyConfig>& config,
+                           EngineInstance&& engine,
+                           AudioPolicyClientInterface *clientInterface);
     virtual ~ATVAudioPolicyManager() {}
 
      // AudioPolicyInterface
     virtual status_t initialize();
-    virtual status_t setDeviceConnectionState(audio_devices_t device,
-                                              audio_policy_dev_state_t state,
-                                              const char *device_address,
-                                              const char *device_name,
-                                              audio_format_t encodedFormat);
+    virtual status_t setDeviceConnectionState(audio_policy_dev_state_t state,
+                const android::media::audio::common::AudioPort& port, audio_format_t encodedFormat);
+
     virtual status_t getOutputForAttr(const audio_attributes_t *attr,
-                                  audio_io_handle_t *output,
-                                  audio_session_t session,
-                                  audio_stream_type_t *stream,
-                                  const AttributionSourceState& attributionSource,
-                                  const audio_config_t *config,
-                                  audio_output_flags_t *flags,
-                                  audio_port_handle_t *selectedDeviceId,
-                                  audio_port_handle_t *portId,
-                                  std::vector<audio_io_handle_t> *secondaryOutputs,
-                                  output_type_t *outputType) override;
+                                      audio_io_handle_t *output,
+                                      audio_session_t session,
+                                      audio_stream_type_t *stream,
+                                      const AttributionSourceState& attributionSource,
+                                      audio_config_t *config,
+                                      audio_output_flags_t *flags,
+                                      audio_port_handle_t *selectedDeviceId,
+                                      audio_port_handle_t *portId,
+                                      std::vector<audio_io_handle_t> *secondaryOutputs,
+                                      output_type_t *outputType,
+                                      bool *isSpatialized,
+                                      bool *isBitPerfect) override;
 
-protected:
-    bool isAlreadConnect(audio_devices_t device,audio_policy_dev_state_t state,
-                                                const char *device_address,
-                                                const char *device_name,
-                                                audio_format_t encodedFormat);
-
-    virtual status_t setBitStreamDevice(audio_devices_t device,audio_policy_dev_state_t state,
-                             const char *device_address,const char *device_name, audio_format_t encodedFormat);
 private:
     audio_devices_t  mBitstreamDevice;
 };
