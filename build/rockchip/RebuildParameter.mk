@@ -43,7 +43,11 @@ endif
 ifeq ($(strip $(BOARD_SUPER_PARTITION_GROUPS)),rockchip_dynamic_partitions)
 partition_list := $(partition_list),super:$(BOARD_SUPER_PARTITION_SIZE)
 else # BOARD_USE_DYNAMIC_PARTITIONS
+ifeq ($(strip $(BOARD_USES_AB_IMAGE)), true) # Legacy A/B
+partition_list := $(partition_list),system_a:$(BOARD_SYSTEMIMAGE_PARTITION_SIZE),vendor_a:$(BOARD_VENDORIMAGE_PARTITION_SIZE),odm_a:$(BOARD_ODMIMAGE_PARTITION_SIZE)
+else
 partition_list := $(partition_list),system:$(BOARD_SYSTEMIMAGE_PARTITION_SIZE),vendor:$(BOARD_VENDORIMAGE_PARTITION_SIZE),odm:$(BOARD_ODMIMAGE_PARTITION_SIZE)
+endif
 endif
 
 ifeq ($(strip $(BOARD_HAVE_SUB_LINUX)), true)
