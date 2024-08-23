@@ -29,7 +29,7 @@ ro.vendor.arm.egl.configs.r8_g8_b8_a0_32bit_fixed.hal_format=0x2
 ro.vendor.arm.egl.configs.r8_g8_b8_a0_32bit_fixed.recordable=false
 ro.vendor.arm.egl.configs.r8_g8_b8_a0_32bit_fixed.framebuffer_target=false
 # r8_g8_b8_a0_24bit_fixed
-ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_fixed.hal_format=0x2
+ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_fixed.hal_format=0x3
 ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_fixed.recordable=false
 ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_fixed.framebuffer_target=false
 # r5_g6_b5_a0_16bit_fixed
@@ -84,3 +84,6 @@ ro.vendor.arm.egl.configs.p210.recordable=true
 # p010
 ro.vendor.arm.egl.configs.p010.hal_format=0x104
 ro.vendor.arm.egl.configs.p010.recordable=true
+# q410
+ro.vendor.arm.egl.configs.q410.hal_format=0x10a
+ro.vendor.arm.egl.configs.q410.recordable=true
