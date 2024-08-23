@@ -86,6 +86,10 @@ ro.vendor.arm.egl.configs.p210.dataspaces_to_exclude u:object_r:vendor_arm_egl_c
 ro.vendor.arm.egl.configs.p010.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
 ro.vendor.arm.egl.configs.p010.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
 ro.vendor.arm.egl.configs.p010.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# q410
+ro.vendor.arm.egl.configs.q410.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.q410.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.q410.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
 
 #
 # Usage properties for the Arm reference Gralloc
