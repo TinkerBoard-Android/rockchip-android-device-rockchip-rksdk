@@ -6,6 +6,9 @@ vendor.vts_test                         u:object_r:vendor_vts_status_prop:s0
 # hwc
 vendor.hwc.                             u:object_r:vendor_hwc_prop:s0
 vendor.ghwc.                            u:object_r:vendor_hwc_prop:s0
+vendor.svep.                            u:object_r:vendor_hwc_prop:s0
+vendor.memc.                            u:object_r:vendor_hwc_prop:s0
+
 # omx
 vendor.use_mpp_mode                     u:object_r:vendor_omx_prop:s0
 vendor.dump.omx.log                     u:object_r:vendor_omx_prop:s0
@@ -37,6 +40,8 @@ persist.vendor.video.cvrs               u:object_r:vendor_system_public_prop:s0
 persist.vendor.saveconfig               u:object_r:vendor_system_public_prop:s0
 vendor.hdmi_status.                     u:object_r:vendor_system_public_prop:s0
 vendor.xxx.                             u:object_r:vendor_system_public_prop:s0
+vendor.rga_api.                         u:object_r:vendor_system_public_prop:s0
+vendor.hwc.svep_state                   u:object_r:vendor_system_public_prop:s0
 
 ro.vendor.ethernet_settings             u:object_r:vendor_system_public_prop:s0
 ro.vendor.frameratelock                 u:object_r:vendor_system_public_prop:s0

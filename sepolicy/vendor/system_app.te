@@ -36,6 +36,7 @@ allow system_app abc_data_file:file { read getattr };
 allow system_app abc_data_file:dir { open getattr read search };
 
 set_prop(system_app, debug_prop)
+get_prop(system_app, debug_prop)
 
 rw_rockchip_graphic_device(system_app)
 

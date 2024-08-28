@@ -51,3 +51,11 @@ tvinput.hdmiin.pcie_mode    u:object_r:debug_prop:s0
 
 #For hdr
 persist.sys.vivid.hdr_mode  u:object_r:debug_prop:s0
+
+# svep
+persist.sys.svep.                        u:object_r:debug_prop:s0
+persist.sys.memc.                        u:object_r:debug_prop:s0
+sys.svep.                                u:object_r:debug_prop:s0
+ro.vendor.svep.                          u:object_r:debug_prop:s0
+ro.vendor.memc.                          u:object_r:debug_prop:s0
+sys.gmali.version                        u:object_r:debug_prop:s0
