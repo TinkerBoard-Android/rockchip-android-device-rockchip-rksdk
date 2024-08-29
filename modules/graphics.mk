@@ -110,3 +110,11 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service
 endif
+
+# arm_props and arm_sepolicies for Mali GPU DDK
+# $(info TARGET_BOARD_PLATFORM_GPU: $(TARGET_BOARD_PLATFORM_GPU) )
+ifneq (,$(filter mali-G610, $(TARGET_BOARD_PLATFORM_GPU)))
+TARGET_VENDOR_PROP += device/rockchip/common/gpu/valhall/property/arm.egl.config.prop
+TARGET_VENDOR_PROP += device/rockchip/common/gpu/valhall/property/arm.gralloc.usage.prop
+$(call inherit-product, device/rockchip/common/gpu/valhall/sepolicies/sepolicy.mk)
+endif

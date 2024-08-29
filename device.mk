@@ -863,11 +863,3 @@ endif
 ifeq ($(strip $(BOARD_BIOMETRICS_FACE)), true)
 $(call inherit-product, device/rockchip/common/modules/biometrics.mk)
 endif
-
-# GPU
-# $(info TARGET_BOARD_PLATFORM_GPU: $(TARGET_BOARD_PLATFORM_GPU) )
-ifneq (,$(filter mali-G610, $(TARGET_BOARD_PLATFORM_GPU)))
-TARGET_VENDOR_PROP += device/rockchip/common/gpu/valhall/property/arm.egl.config.prop
-TARGET_VENDOR_PROP += device/rockchip/common/gpu/valhall/property/arm.gralloc.usage.prop
-$(call inherit-product, device/rockchip/common/gpu/valhall/sepolicies/sepolicy.mk)
-endif
