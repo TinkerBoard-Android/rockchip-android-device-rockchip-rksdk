@@ -118,3 +118,7 @@ TARGET_VENDOR_PROP += device/rockchip/common/gpu/valhall/property/arm.egl.config
 TARGET_VENDOR_PROP += device/rockchip/common/gpu/valhall/property/arm.gralloc.usage.prop
 $(call inherit-product, device/rockchip/common/gpu/valhall/sepolicies/sepolicy.mk)
 endif
+ifneq (,$(filter mali-tDVx mali-G52, $(TARGET_BOARD_PLATFORM_GPU)))
+TARGET_VENDOR_PROP += device/rockchip/common/gpu/bifrost/property/arm.egl.config.prop
+TARGET_VENDOR_PROP += device/rockchip/common/gpu/bifrost/property/arm.gralloc.usage.prop
+endif
