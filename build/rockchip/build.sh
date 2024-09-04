@@ -1,7 +1,7 @@
 #!/bin/bash
 usage()
 {
-   echo "USAGE: [-U] [-CK] [-A] [-p] [-o] [-u] [-v VERSION_NAME]  "
+    echo "USAGE: [-U] [-CK] [-A] [-p] [-o] [-u] [-S] [-v VERSION_NAME]  "
     echo "No ARGS means use default build option                  "
     echo "WHERE: -U = build uboot                                 "
     echo "       -C = build kernel with Clang                     "
@@ -14,6 +14,7 @@ usage()
     echo "       -d = huild kernel dts name    "
     echo "       -V = build version    "
     echo "       -J = build jobs    "
+    echo "       -S = spl-new    "
     exit 1
 }
 
@@ -31,9 +32,10 @@ BUILD_GKI=`get_build_var BOARD_BUILD_GKI`
 KERNEL_DTS=""
 BUILD_VERSION=""
 BUILD_JOBS=16
+NEW_SPL=""
 
 # check pass argument
-while getopts "UCKABpouv:d:V:J:" arg
+while getopts "USCKABpouv:d:V:J:" arg
 do
     case $arg in
         U)
@@ -82,6 +84,9 @@ do
         J)
             BUILD_JOBS=$OPTARG
             ;;
+	S)
+            NEW_SPL="--spl-new"
+            ;;
         ?)
             usage ;;
     esac
@@ -127,9 +132,9 @@ export STUB_PATCH_PATH=$STUB_PATH/PATCHES
 # build uboot
 if [ "$BUILD_UBOOT" = true ] ; then
 echo "start build uboot: $UBOOT_DEFCONFIG"
-cd u-boot && make clean &&  make mrproper &&  make distclean && make $UBOOT_DEFCONFIG && ./make.sh && cd -
+cd u-boot && make clean &&  make mrproper &&  make distclean && make $UBOOT_DEFCONFIG && ./make.sh $NEW_SPL && cd -
 if [ $? -eq 0 ]; then
-    echo "Build uboot ok!"
+    echo "Build uboot ok! $NEW_SPL"
 else
     echo "Build uboot failed!"
     exit 1
