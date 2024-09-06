@@ -42,6 +42,7 @@ vendor.hdmi_status.                     u:object_r:vendor_system_public_prop:s0
 vendor.xxx.                             u:object_r:vendor_system_public_prop:s0
 vendor.rga_api.                         u:object_r:vendor_system_public_prop:s0
 vendor.hwc.svep_state                   u:object_r:vendor_system_public_prop:s0
+vendor.hwc.accelerate_matched           u:object_r:vendor_system_public_prop:s0
 
 ro.vendor.ethernet_settings             u:object_r:vendor_system_public_prop:s0
 ro.vendor.frameratelock                 u:object_r:vendor_system_public_prop:s0

@@ -25,6 +25,7 @@ allow system_server cgroup:file setattr;
 
 add_service(system_server,drm_device_management_service)
 add_service(system_server,rkbox_management_service)
+add_service(system_server,rkhandwrite_management_service)
 
 binder_call(system_server, rk_output_hal)
 binder_call(system_server, zygote)
@@ -33,3 +34,4 @@ binder_call(system_server, hal_sensors_default)
 rw_rockchip_graphic_device(system_server)
 
 get_prop(system_server, vendor_base_prop)
+get_prop(system_server, vendor_system_public_prop)
