@@ -172,6 +172,11 @@ cd $LOCAL_EXT_WIFI_DRIVER_PATH && make $ADDON_ARGS ARCH=$KERNEL_ARCH -C ../../$L
 cd $LOCAL_EXT_WIFI_DRIVER_PATH && make $ADDON_ARGS ARCH=$KERNEL_ARCH -C ../../$LOCAL_KERNEL_PATH M=$PWD -j$BUILD_JOBS && cd -
 find $LOCAL_EXT_WIFI_DRIVER_PATH -name "*.ko" > $LOCAL_EXT_WIFI_DRIVER_PATH/wifi.load
 find $LOCAL_WIFI_DRIVER_PATH -name "*.ko" >> $LOCAL_EXT_WIFI_DRIVER_PATH/wifi.load
+# strip debug info of ko
+find "$LOCAL_EXT_WIFI_DRIVER_PATH" -type f -name "*.ko" | while read -r ko_file; do
+    echo "Stripping debug info of $ko_file"
+    llvm-strip --strip-debug "$ko_file"
+done
 if [ $? -eq 0 ]; then
     echo "Build exteranl wifi driver ok!"
 else
