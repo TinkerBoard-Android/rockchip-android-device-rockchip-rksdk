@@ -94,6 +94,7 @@ done
 
 TARGET_PRODUCT=`get_build_var TARGET_PRODUCT`
 TARGET_BOARD_PLATFORM=`get_build_var TARGET_BOARD_PLATFORM`
+FLASH_TYPE=`get_build_var BOARD_ROCKCHIP_FLASH_TYPE`
 
 #set jdk version
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
@@ -330,7 +331,7 @@ if [ "$BUILD_UPDATE_IMG" = true ] ; then
 		cd $PACK_TOOL_DIR/rockdev && ./mkupdate_$TARGET_PRODUCT.sh
 	fi
     else
-		cd $PACK_TOOL_DIR/rockdev && ./mkupdate.sh $TARGET_BOARD_PLATFORM Image
+		cd $PACK_TOOL_DIR/rockdev && ./mkupdate.sh $TARGET_BOARD_PLATFORM Image $FLASH_TYPE
     fi
 
     if [ $? -eq 0 ]; then
