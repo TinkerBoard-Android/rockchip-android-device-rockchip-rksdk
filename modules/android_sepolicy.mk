@@ -46,3 +46,8 @@ ifeq (true, $(filter true, $(ENABLE_EVS_SAMPLE) $(SOONG_CONFIG_rvcam_has_evs)))
         device/rockchip/common/sepolicy/car/evs
 endif
 endif
+
+ifeq ($(CAMERA_SUPPORT_VIRTUAL),true)
+    BOARD_SEPOLICY_DIRS += \
+        device/rockchip/common/sepolicy/camera_virtual
+endif
