@@ -17,16 +17,13 @@
 # DRM service opt-in
 PRODUCT_VENDOR_PROPERTIES += drm.service.enabled=true
 
-ifeq ($(ROCKCHIP_USE_LAZY_HAL),true)
-PRODUCT_PACKAGES += \
-    android.hardware.cas-service.example-lazy
-
-# Media Drm clearkey
-$(call inherit-product, frameworks/av/drm/mediadrm/plugins/clearkey/service-lazy.mk)
-else
 PRODUCT_PACKAGES += \
     com.android.hardware.cas
 
+ifeq ($(ROCKCHIP_USE_LAZY_HAL),true)
+# Media Drm clearkey
+$(call inherit-product, frameworks/av/drm/mediadrm/plugins/clearkey/service-lazy.mk)
+else
 # Media Drm clearkey
 $(call inherit-product, frameworks/av/drm/mediadrm/plugins/clearkey/service.mk)
 endif
