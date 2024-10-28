@@ -27,6 +27,9 @@ endif
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.has_HDR_display=false
 
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    ro.surface_flinger.game_default_frame_rate_override=60
+
 # For EGL
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.egl=${TARGET_BOARD_HARDWARE_EGL}
