@@ -38,9 +38,9 @@ else
 PRODUCT_PACKAGES += \
     com.google.android.widevine.nonupdatable
 endif
-PRODUCT_PROPERTY_OVERRIDES += \
-     ro.vendor.wv_prov=4
 ifeq ($(BOARD_WIDEVINE_OEMCRYPTO_LEVEL), 1)
+    PRODUCT_PROPERTY_OVERRIDES += \
+        ro.vendor.wv_prov=4
     PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
         vendor/widevine/libwvdrmengine/apex/device/linker.config.json
     PRODUCT_PACKAGES += \
