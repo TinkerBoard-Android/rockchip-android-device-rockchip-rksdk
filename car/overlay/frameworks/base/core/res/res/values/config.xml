@@ -65,7 +65,7 @@
         <item>"rndis\\d"</item>
     </string-array>
     <!-- Regex of wired ethernet ifaces -->
-    <string translatable="false" name="config_ethernet_iface_regex">eth\\d|usb\\d</string>
+    <string translatable="false" name="config_ethernet_iface_regex">eth\\d|usb\\d|veth0(\\.\\d+)?</string>
 
     <!-- This is the default launcher package with an activity to use on secondary displays that
         support system decorations.
