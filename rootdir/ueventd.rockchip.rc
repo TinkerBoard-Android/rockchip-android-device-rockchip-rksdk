@@ -208,3 +208,13 @@ import /vendor/etc/ueventd.car.rc
 /dev/dma_heap/cma			0444   system     system
 /dev/dma_heap/system-dma32		0444   system     system
 /dev/dma_heap/system-uncached-dma32	0444   system     system
+
+# rkauth emmc
+/dev/block/mmcblk0 0660 root root
+/dev/block/mmcblk1 0660 root root
+/dev/block/mmcblk2 0660 root root
+/dev/block/mmcblk0boot0 0660 root root
+/dev/block/mmcblk1boot0 0660 root root
+/dev/block/mmcblk2boot0 0660 root root
+# rkauth ufs
+/dev/block/sda 0660 root root
