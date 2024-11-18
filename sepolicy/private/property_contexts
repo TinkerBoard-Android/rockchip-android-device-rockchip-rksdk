@@ -62,3 +62,6 @@ sys.gmali.version                        u:object_r:debug_prop:s0
 
 # for HWC
 sys.hwc.                                 u:object_r:debug_prop:s0
+
+# RkAuth
+persist.sys.rk.auth.                     u:object_r:debug_prop:s0
