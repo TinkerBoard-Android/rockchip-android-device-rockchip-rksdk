@@ -70,7 +70,8 @@ PRODUCT_COPY_FILES += \
 
 # Override heap growth limit due to high display density on device
 PRODUCT_PROPERTY_OVERRIDES += \
-            dalvik.vm.heapgrowthlimit=256m
+            dalvik.vm.heapgrowthlimit=512m \
+	    dalvik.vm.heapsize=768m
 
 ifneq ($(PORTRAIT_UI), true)
         # Enable landscape
