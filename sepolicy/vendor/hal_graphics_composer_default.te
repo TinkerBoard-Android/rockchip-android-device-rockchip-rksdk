@@ -35,6 +35,7 @@ allow hal_graphics_composer_default sysfs_dmc:lnk_file read;
 allow hal_graphics_composer_default storage_device:chr_file { read write open ioctl };
 allow hal_graphics_composer_default sysfs_hdmi:dir search;
 allow hal_graphics_composer_default sysfs_dev:file r_file_perms;
+allow hal_graphics_composer_default sysfs_nvmem:file r_file_perms;
 
 # vendor storage access
 allow hal_graphics_composer_default uboot_block_device:blk_file { read write open ioctl };
