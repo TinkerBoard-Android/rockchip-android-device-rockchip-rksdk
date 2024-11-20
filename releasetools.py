@@ -181,7 +181,7 @@ def FullOTA_InstallEnd(info):
 #    return
 
   try:
-    loader_bin = info.input_zip.read("RKLoader.bin")
+    loader_bin = info.input_zip.read("IMAGES/RKLoader.bin")
     InstallRKLoader(loader_bin, info.input_zip, info)
   except KeyError:
     print("no RKLoader.bin, ignore it.")
@@ -316,13 +316,13 @@ def IncrementalOTA_InstallEnd(info):
     print("resource unchanged; skipping")
 
   try:
-    target_loader = info.target_zip.read("RKLoader.bin")
+    target_loader = info.target_zip.read("IMAGES/RKLoader.bin")
   except KeyError:
     print("warning: rk loader bin missing from target; not flashing loader")
     target_loader = None
 
   try:
-    source_loader = info.source_zip.read("RKLoader.bin")
+    source_loader = info.source_zip.read("IMAGES/RKLoader.bin")
   except KeyError:
     print("warning: rk loader bin missing from source; not flashing loader")
     source_loader = None
