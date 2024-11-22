@@ -11,3 +11,5 @@ persist.ebook.                 u:object_r:debug_prop:s0
 persist.sys.idle-wakeup        u:object_r:debug_prop:s0
 persist.sys.idle-delay         u:object_r:debug_prop:s0
 debug.sf.gamma.gamma           u:object_r:debug_prop:s0
+persist.vendor.rkcfa.          u:object_r:debug_prop:s0
+vendor.rkcfa.                  u:object_r:debug_prop:s0
