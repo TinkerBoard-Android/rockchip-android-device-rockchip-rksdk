@@ -50,6 +50,10 @@ genfscon sysfs /devices/platform/rt5651-sound/extcon	u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/rt5651-sound/uevent	u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/es8388-sound/extcon	u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/es8388-sound/uevent	u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/platform/rk809-sound/extcon     u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/platform/rk809-sound/uevent     u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/platform/rk817-sound/extcon     u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/platform/rk817-sound/uevent     u:object_r:sysfs_extcon:s0
 
 genfscon sysfs /devices/platform/gpio-keys/wakeup       u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/power_supply/test_ac    u:object_r:sysfs_batteryinfo:s0
