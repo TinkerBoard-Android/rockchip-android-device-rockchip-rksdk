@@ -59,3 +59,6 @@ sys.svep.                                u:object_r:debug_prop:s0
 ro.vendor.svep.                          u:object_r:debug_prop:s0
 ro.vendor.memc.                          u:object_r:debug_prop:s0
 sys.gmali.version                        u:object_r:debug_prop:s0
+
+# for HWC
+sys.hwc.                                 u:object_r:debug_prop:s0
