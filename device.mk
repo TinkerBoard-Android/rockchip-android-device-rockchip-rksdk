@@ -117,6 +117,11 @@ $(call inherit-product, device/rockchip/common/rootdir/rootdir.mk)
 # swap fstab files
 $(call inherit-product, device/rockchip/common/rootdir/swap/swap.mk)
 
+ifeq ($(strip $(BOARD_RKAI_SUPPORT)), true)
+    $(call inherit-product, device/rockchip/common/modules/ai.mk)
+    BOARD_VENDOR_STORAGE_SERVICE := true
+endif
+
 ifeq ($(strip $(BOARD_VENDOR_STORAGE_SERVICE)), true)
 # Provides read and write vendor storage services
 $(call inherit-product, hardware/rockchip/vendor_storage_service/vendorstorage_service.mk)
