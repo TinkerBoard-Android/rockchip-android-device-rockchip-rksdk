@@ -22,6 +22,7 @@ allow system_server sysfs_hdmi:file { read open getattr };
 
 allow system_server cgroup:dir create_dir_perms;
 allow system_server cgroup:file setattr;
+allow system_server media_rw_data_file:file { map open read getattr };
 
 add_service(system_server,drm_device_management_service)
 add_service(system_server,rkbox_management_service)
