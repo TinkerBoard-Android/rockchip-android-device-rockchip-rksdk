@@ -24,3 +24,19 @@ get_prop(hal_tv_input_default,vendor_tv_input_prop)
 set_prop(hal_tv_input_default,vendor_tv_input_prop)
 get_prop(hal_tv_input_default,vendor_hwc_prop)
 get_prop(hal_tv_input_default,vendor_system_public_prop)
+
+# rk auth access
+allow hal_tv_input_default storage_device:chr_file { read write open ioctl };
+allow hal_tv_input_default sysfs_hdmi:dir search;
+allow hal_tv_input_default sysfs_hdmi:file rw_file_perms;
+allow hal_tv_input_default sysfs_dev:file r_file_perms;
+allow hal_tv_input_default sysfs_nvmem:file r_file_perms;
+allow hal_tv_input_default uboot_block_device:blk_file { read write open ioctl };
+allow hal_tv_input_default proc_interrupts:file { read write open ioctl getattr};
+allow hal_tv_input_default sysfs_dev:file { getattr map open read };
+allow hal_tv_input_default system_data_file:dir search;
+allow hal_tv_input_default proc_cmdline:file r_file_perms;
+allow hal_tv_input_default bootanim_system_prop:file { getattr map open read };
+allow hal_tv_input_default sysfs_dmc:lnk_file read;
+allow hal_tv_input_default vendor_storage_data_file:dir { search };
+allow hal_tv_input_default vendor_storage_data_file:file r_file_perms;
