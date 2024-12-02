@@ -14,6 +14,9 @@
 # limitations under the License.
 #
 
+PRODUCT_COPY_FILES += \
+    device/rockchip/common/permissions/rockchip.software.ai.xml:system/etc/permissions/rockchip.software.ai.xml
+
 # RkAuth
 PRODUCT_PACKAGES += \
     RkAuth

@@ -27,6 +27,7 @@ allow system_server media_rw_data_file:file { map open read getattr };
 add_service(system_server,drm_device_management_service)
 add_service(system_server,rkbox_management_service)
 add_service(system_server,rkhandwrite_management_service)
+add_service(system_server,rkai_management_service)
 
 binder_call(system_server, rk_output_hal)
 binder_call(system_server, zygote)
