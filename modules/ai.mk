@@ -17,6 +17,15 @@
 PRODUCT_COPY_FILES += \
     device/rockchip/common/permissions/rockchip.software.ai.xml:system/etc/permissions/rockchip.software.ai.xml
 
+PRODUCT_PACKAGES += \
+    RkAiLauncher \
+    RkAiService
+
+
+# SR and MEMC
+BOARD_USES_LIBSVEP_SR := true
+BOARD_USES_LIBSVEP_MEMC := true
+
 # RkAuth
 PRODUCT_PACKAGES += \
     RkAuth
