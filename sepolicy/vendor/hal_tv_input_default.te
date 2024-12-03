@@ -38,5 +38,3 @@ allow hal_tv_input_default system_data_file:dir search;
 allow hal_tv_input_default proc_cmdline:file r_file_perms;
 allow hal_tv_input_default bootanim_system_prop:file { getattr map open read };
 allow hal_tv_input_default sysfs_dmc:lnk_file read;
-allow hal_tv_input_default vendor_storage_data_file:dir { search };
-allow hal_tv_input_default vendor_storage_data_file:file r_file_perms;
