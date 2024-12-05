@@ -30,4 +30,5 @@ BOARD_USES_LIBSVEP_MEMC := true
 PRODUCT_PACKAGES += \
     RkAuth
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.svep.json_path=/vendor/etc/rkauth_config.json
+    vendor.svep.json_path=/vendor/etc/rkauth_config.json \
+    sys.svep.json_path=/system/etc/rkauth_config.json
