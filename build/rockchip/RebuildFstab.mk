@@ -30,7 +30,8 @@ fstab_init_boot := none
 endif
 
 # metadata partition
-ifeq ($(call math_gt_or_eq,$(ROCKCHIP_LUNCHING_API_LEVEL),34),true)
+# Should be f2fs on devices shipping api 34+, Required by VSR-34
+ifeq ($(call math_gt_or_eq,$(PRODUCT_SHIPPING_API_LEVEL),34),true)
 fstab_metadata := "/dev/block/by-name/metadata /metadata f2fs noatime,nosuid,nodev,sync wait,check,formattable,first_stage_mount"
 else
 fstab_metadata := "/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev,discard,sync wait,check,formattable,first_stage_mount"

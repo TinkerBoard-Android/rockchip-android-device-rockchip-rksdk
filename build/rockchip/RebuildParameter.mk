@@ -26,7 +26,9 @@ partition_list := $(partition_list),dtbo:$(BOARD_DTBOIMG_PARTITION_SIZE),vbmeta:
 endif # BOARD_USES_AB_IMAGE
 
 partition_list := $(partition_list),backup:384M,cache:$(BOARD_CACHEIMAGE_PARTITION_SIZE)
-ifeq ($(call math_gt_or_eq,$(ROCKCHIP_LUNCHING_API_LEVEL),34),true)
+
+# Should be 64M on devices shipping api 34+, Required by VSR-34
+ifeq ($(call math_gt_or_eq,$(PRODUCT_SHIPPING_API_LEVEL),34),true)
 partition_list := $(partition_list),metadata:64M
 else
 partition_list := $(partition_list),metadata:16M
