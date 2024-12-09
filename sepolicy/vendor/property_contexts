@@ -87,3 +87,10 @@ vendor.tvinput.           u:object_r:vendor_tv_input_prop:s0
 
 # zram configs
 vendor.ext_ram              u:object_r:vendor_base_prop:s0
+
+# for aipq
+vendor.xpp.                 u:object_r:vendor_xpp_prop:s0
+vendor.vpp.                 u:object_r:vendor_vpp_prop:s0
+persist.vendor.swpq.        u:object_r:vendor_swpq_prop:s0
+persist.vendor.sculptor.    u:object_r:vendor_sculptor_prop:s0
+vendor.sculptor.            u:object_r:vendor_sculptor_prop:s0
