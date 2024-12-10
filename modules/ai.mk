@@ -21,11 +21,6 @@ PRODUCT_PACKAGES += \
     RkAiLauncher \
     RkAiService
 
-
-# SR and MEMC
-BOARD_USES_LIBSVEP_SR := true
-BOARD_USES_LIBSVEP_MEMC := true
-
 # RkAuth
 PRODUCT_PACKAGES += \
     RkAuth
