@@ -15,7 +15,7 @@
 #
 PRODUCT_PACKAGES += \
     RKDeviceTest \
-    Lightning \
+    Chromium \
     LiveWallpapersPicker \
     RkVideoPlayer \
     RkExplorer \
