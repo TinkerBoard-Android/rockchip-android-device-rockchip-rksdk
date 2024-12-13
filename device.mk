@@ -867,6 +867,11 @@ ifeq ($(strip $(BOARD_SHOW_PICTURE_SETTING)), true)
     ro.vendor.picture_settings=true
 endif
 
+# sr settings
+ifeq ($(strip $(BOARD_USES_LIBSVEP_SR)), true)
+        PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.sr_settings=true
+endif
 
 # SVEP
 ifneq (,$(filter true, $(strip $(BOARD_USES_LIBSVEP_SR)) $(strip $(BOARD_USES_LIBSVEP_MEMC)) $(strip $(BOARD_USES_LIBSVEP))))
