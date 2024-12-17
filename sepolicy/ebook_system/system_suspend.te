@@ -6,3 +6,7 @@ allow system_suspend sysfs_net:lnk_file read;
 allow system_suspend sysfs_net:file read;
 allow system_suspend sysfs_net:file open;
 allow system_suspend sysfs_net:file getattr;
+allow system_suspend bluetooth_prop:file open;
+allow system_suspend bluetooth_prop:file read;
+allow system_suspend bluetooth_prop:file getattr;
+allow system_suspend bluetooth_prop:file map;
