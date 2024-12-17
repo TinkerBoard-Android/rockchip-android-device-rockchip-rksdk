@@ -122,7 +122,7 @@ ifeq ($(strip $(BOARD_RKAI_SUPPORT)), true)
     BOARD_VENDOR_STORAGE_SERVICE := true
     # SR and MEMC
     BOARD_USES_LIBSVEP_SR := true
-    BOARD_USES_LIBSVEP_MEMC := true
+    #BOARD_USES_LIBSVEP_MEMC := true
 endif
 
 ifeq ($(strip $(BOARD_VENDOR_STORAGE_SERVICE)), true)
