@@ -10,5 +10,6 @@ allow hal_usb_impl functionfs:dir r_dir_perms;
 allow hal_usb_impl sysfs_batteryinfo:dir r_dir_perms;
 allow hal_usb_impl sysfs_udc:dir r_dir_perms;
 
+get_prop(hal_usb_impl, usb_control_prop)
 set_prop(hal_usb_impl, vendor_usb_config_prop)
 get_prop(hal_usb_impl, vendor_usb_prop)
