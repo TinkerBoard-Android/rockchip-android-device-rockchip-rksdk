@@ -6,3 +6,6 @@ import /vendor/etc/init/ueventd.rvcam.rc
 # for rk cluster dma/rpmsg
 /dev/dma_heap/cma-uncached		0660   system     system
 /dev/rpmsg*		0660   system     system
+
+# for MOS Virtual Disk
+/dev/rvd*                0660   root        root
