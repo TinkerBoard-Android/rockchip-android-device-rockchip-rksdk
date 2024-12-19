@@ -56,9 +56,15 @@ persist.sys.vivid.hdr_mode  u:object_r:debug_prop:s0
 persist.sys.svep.                        u:object_r:debug_prop:s0
 persist.sys.memc.                        u:object_r:debug_prop:s0
 sys.svep.                                u:object_r:debug_prop:s0
+sys.memc.                                u:object_r:debug_prop:s0
 ro.vendor.svep.                          u:object_r:debug_prop:s0
 ro.vendor.memc.                          u:object_r:debug_prop:s0
 sys.gmali.version                        u:object_r:debug_prop:s0
+vendor.svep.                             u:object_r:debug_prop:s0
+vendor.memc.                             u:object_r:debug_prop:s0
+debug.svep.                              u:object_r:debug_prop:s0
+debug.memc.                              u:object_r:debug_prop:s0
+sys.video.                               u:object_r:debug_prop:s0
 
 # for HWC
 sys.hwc.                                 u:object_r:debug_prop:s0
