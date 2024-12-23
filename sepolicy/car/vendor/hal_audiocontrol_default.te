@@ -3,6 +3,9 @@ allow hal_audiocontrol_default carpowerpolicyd_service:service_manager find;
 allow hal_audiocontrol_default carpowerpolicyd:binder call;
 allow hal_audiocontrol_default carpowerpolicyd:binder transfer;
 allow hal_audiocontrol_default audio_spi_device:chr_file { open read write ioctl getattr };
+
+allow hal_audiocontrol_default sysfs:file { getattr setattr open read write };
+allow hal_audiocontrol_default vendor_audio_data_file:dir { rw_dir_perms search };
 allow hal_audiocontrol_default vendor_audio_data_file:fifo_file { create open read write unlink };
 
 allow carpowerpolicyd hal_audiocontrol_default:binder call;
