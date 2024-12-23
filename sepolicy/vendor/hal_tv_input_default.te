@@ -26,6 +26,7 @@ get_prop(hal_tv_input_default,vendor_hwc_prop)
 get_prop(hal_tv_input_default,vendor_system_public_prop)
 get_prop(hal_tv_input_default,vendor_vpp_prop)
 set_prop(hal_tv_input_default,vendor_vpp_prop)
+get_prop(hal_tv_input_default,vendor_pq_prop)
 
 # rk auth access
 allow hal_tv_input_default storage_device:chr_file { read write open ioctl };
