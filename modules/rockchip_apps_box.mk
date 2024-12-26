@@ -20,13 +20,7 @@ PRODUCT_PACKAGES := \
     RKUpdateService \
     RKDeviceTest \
     RKTvLauncher \
-    PinyinIME \
     DLNA
-
-ifneq ($(strip $(BUILD_WITH_GOOGLE_MARKET)), true)
-    PRODUCT_PACKAGES += \
-        Lightning
-endif
 
 ifeq ($(strip $(BOARD_HAS_STRESSTEST_APP)), true)
     PRODUCT_PACKAGES += \
