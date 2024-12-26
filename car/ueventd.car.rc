@@ -9,3 +9,18 @@ import /vendor/etc/init/ueventd.rvcam.rc
 
 # for MOS Virtual Disk
 /dev/rvd*                0660   root        root
+
+# for Audio debug
+data/vendor/audio/                  0660   audioserver      audioserver
+
+# for Audio DSP SPI control
+/dev/spidev0.0                      0660   audioserver      audioserver
+/dev/spidev1.0                      0660   audioserver      audioserver
+
+# for Audio DSP OTA upgrade
+write /sys/class/gpio/export 130
+write /sys/class/gpio/export 132
+/sys/class/gpio/gpio130/direction   0660   audioserver      audioserver
+/sys/class/gpio/gpio132/direction   0660   audioserver      audioserver
+/sys/class/gpio/gpio130/value       0660   audioserver      audioserver
+/sys/class/gpio/gpio132/value       0660   audioserver      audioserver
