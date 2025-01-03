@@ -45,3 +45,5 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # Build libiep
 PRODUCT_PACKAGES += \
     libiep
+
+$(call inherit-product, hardware/rockchip/libpq/libpq.mk)
