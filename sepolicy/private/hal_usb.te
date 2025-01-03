@@ -1,0 +1,2 @@
+allow hal_usb_server sysfs_udc:dir r_dir_perms;
+allow hal_usb_gadget_server sysfs_udc:dir r_dir_perms;
