@@ -18,7 +18,6 @@
 ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),box)
 PRODUCT_PACKAGES := \
     RKUpdateService \
-    RKDeviceTest \
     RKTvLauncher \
     DLNA
 
@@ -30,6 +29,12 @@ endif
 ifeq ($(BOARD_TV_LOW_MEMOPT), false)
     PRODUCT_PACKAGES += \
         ChangeLedStatus
+
+ifeq ($(strip $(BOARD_HAS_STRESSTEST_APP)), true)
+PRODUCT_PACKAGES += \
+    RKDeviceTest
+endif
+
 endif
 endif
 
