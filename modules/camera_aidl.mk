@@ -88,3 +88,7 @@ endif #CAMERA_SUPPORT_VIRTUAL
 ifeq ($(PRODUCT_HAVE_EPTZ),true)
 PRODUCT_VENDOR_PROPERTIES += vendor.camera.eptz.mode=1
 endif
+
+#cpu faceDetection
+PRODUCT_PACKAGES += \
+	libcam_facedetection
