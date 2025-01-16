@@ -116,8 +116,10 @@ ifneq ($(filter true yes, $(BUILD_WITH_GOOGLE_MARKET) $(PRODUCT_USE_PREBUILT_GTV
   endif
 endif
 
+ifdef BOARD_SHIPPING_API_LEVEL
 ifeq ($(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),34),true)
   PRODUCT_COPY_FILES += \
         frameworks/native/data/etc/android.software.telecom.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.telecom.xml \
         frameworks/native/data/etc/android.software.credentials.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.credentials.xml
+endif
 endif
