@@ -31,7 +31,13 @@ ifeq ($(PLATFORM_VERSION), UpsideDownCake)
     BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-v14
 endif
 
+ifeq ($(PLATFORM_VERSION), 15)
+    BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-v15
+endif
 
+ifeq ($(PLATFORM_VERSION), VanillaIceCream)
+    BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-v15
+endif
 
 ifeq (1, 1)
     BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-firmware
