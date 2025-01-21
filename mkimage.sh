@@ -272,15 +272,20 @@ echo "done."
 fi
 
 IS_EBOOK=`get_build_var BUILD_WITH_RK_EBOOK`
-ebook_logo_tool=rkbin/tools/bmp2gray16
+ebook_logo_py="device/rockchip/common/ebook_logo/ebook_logo.py"
+rkcfa_core_py="device/rockchip/common/ebook_logo/rkcfa_core.py"
+ebook_logo_tool="python $ebook_logo_py"
 if [ $IS_EBOOK == "true" ]; then
     if [ -f ${TARGET_DEVICE_DIR}/waveform.img ]; then
         cp ${TARGET_DEVICE_DIR}/waveform.img $IMAGE_PATH/
     fi
-    if [ -f $ebook_logo_tool ]; then
+    if [ -f $ebook_logo_py ] && [ -f $rkcfa_core_py ]; then
+        EBOOK_PANEL_WIDTH=`get_build_var EBOOK_PANEL_WIDTH`; EBOOK_PANEL_WIDTH=${EBOOK_PANEL_WIDTH:-0}
+        EBOOK_PANEL_HEIGHT=`get_build_var EBOOK_PANEL_HEIGHT`; EBOOK_PANEL_HEIGHT=${EBOOK_PANEL_HEIGHT:-0}
+        EBOOK_PANEL_COLOR=`get_build_var EBOOK_PANEL_COLOR`; EBOOK_PANEL_COLOR=${EBOOK_PANEL_COLOR:-0}
         EINK_LOGO_PATH=${TARGET_DEVICE_DIR}/eink_logo/
-        echo -n "create logo.img for uboot/charging/kernel logo"
-        $ebook_logo_tool --uboot-logo $EINK_LOGO_PATH/uboot_logo/uboot.bmp --kernel-logo $EINK_LOGO_PATH/kernel_logo/kernel.bmp --charge-logo $EINK_LOGO_PATH/uboot_logo/battery_0.bmp $EINK_LOGO_PATH/uboot_logo/battery_1.bmp $EINK_LOGO_PATH/uboot_logo/battery_2.bmp $EINK_LOGO_PATH/uboot_logo/battery_3.bmp $EINK_LOGO_PATH/uboot_logo/battery_4.bmp $EINK_LOGO_PATH/uboot_logo/battery_5.bmp $EINK_LOGO_PATH/uboot_logo/battery_fail.bmp --poweroff-logo $EINK_LOGO_PATH/uboot_logo/poweroff.bmp --output $IMAGE_PATH/logo.img
+        echo "create logo.img for uboot/charging/kernel logo"
+        $ebook_logo_tool --uboot-logo $EINK_LOGO_PATH/uboot_logo/uboot.bmp --kernel-logo $EINK_LOGO_PATH/kernel_logo/kernel.bmp --charge-logo $EINK_LOGO_PATH/uboot_logo/battery_0.bmp $EINK_LOGO_PATH/uboot_logo/battery_1.bmp $EINK_LOGO_PATH/uboot_logo/battery_2.bmp $EINK_LOGO_PATH/uboot_logo/battery_3.bmp $EINK_LOGO_PATH/uboot_logo/battery_4.bmp $EINK_LOGO_PATH/uboot_logo/battery_5.bmp $EINK_LOGO_PATH/uboot_logo/battery_fail.bmp --poweroff-logo $EINK_LOGO_PATH/uboot_logo/poweroff.bmp --output $IMAGE_PATH/logo.img --screen-width $EBOOK_PANEL_WIDTH --screen-height $EBOOK_PANEL_HEIGHT --platform $EBOOK_PANEL_COLOR
     fi
 fi
 
