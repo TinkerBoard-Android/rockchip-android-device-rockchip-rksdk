@@ -16,6 +16,7 @@
 
 #begin Add Rockchip BOX/ATV Apps
 ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),box)
+ifneq ($(PRODUCT_USE_PREBUILT_GTVS),yes)
 PRODUCT_PACKAGES := \
     RKUpdateService \
     RKTvLauncher \
@@ -35,6 +36,7 @@ PRODUCT_PACKAGES += \
     RKDeviceTest
 endif
 
+endif
 endif
 endif
 

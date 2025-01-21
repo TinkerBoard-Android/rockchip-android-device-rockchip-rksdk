@@ -86,8 +86,12 @@ endif
 
 # GTVS
 ifeq ($(strip $(PRODUCT_USE_PREBUILT_GTVS)), yes)
-  $(call inherit-product-if-exists, vendor/google_gtvs/gms.mk.sample)
-  $(call inherit-product-if-exists, vendor/google_gtvs/mainline_modules_atv.mk.sample)
+ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),box)
+  $(call inherit-product-if-exists, vendor/google_gtvs/products/gtvs_mini.mk)
+else
+  $(call inherit-product-if-exists, vendor/google_gtvs/products/gtvs.mk)
+endif
+  $(call inherit-product-if-exists, vendor/google_gtvs/products/mainline_modules_atv.mk)
   $(call inherit-product-if-exists, vendor/widevine/widevine.mk)
 endif
 

@@ -675,9 +675,17 @@ PRODUCT_PACKAGES += \
 #######for target product ########
 ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),box)
   DEVICE_PACKAGE_OVERLAYS += device/rockchip/common/overlay_screenoff
+ifeq ($(strip $(PRODUCT_USE_PREBUILT_GTVS)), yes)
+  PRODUCT_PROPERTY_OVERRIDES += \
+       ro.com.google.clientidbase=android-rockchip-tv
+  PRODUCT_COPY_FILES += \
+       device/google/atv/products/bootanimations/bootanimation.zip:/system/media/bootanimation.zip
+  # Copy .kl file for generic voice remotes
+  PRODUCT_COPY_FILES += \
+       device/google/atv/Generic.kl:system/usr/keylayout/Generic.kl
 
+endif
   $(call inherit-product, device/rockchip/common/modules/rockchip_apps_box.mk)
-
 else ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),atv)
   PRODUCT_PROPERTY_OVERRIDES += \
        ro.com.google.clientidbase=android-rockchip-tv
