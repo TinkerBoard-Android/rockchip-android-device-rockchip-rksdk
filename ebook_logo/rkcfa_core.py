@@ -29,7 +29,7 @@ g_cfa_support_platforms = {
     'EC070KC1': RkCfaPlatformInfo('EC070KC1',  4, [[1, 2, 0], [2, 0, 1], [0, 1, 2]], False, [[0, 0, 3], [7, 0, 5]], 16),
     'EC078KH6': RkCfaPlatformInfo('EC078KH6',  6, [[1, 2, 0], [2, 0, 1], [0, 1, 2]], False, [[0, 0, 3], [7, 0, 5]], 16),
     'EC103KH3': RkCfaPlatformInfo('EC103KH3',  7, [[0, 2, 1], [1, 0, 2], [2, 1, 0]], False, [[0, 0, 4], [0, 4, 7]], 16),
-    'OPM103E5': RkCfaPlatformInfo('OPM103E5',  9, [[0, 1],[3, 2]], True,  [[0, 0, 0, 4, 4], [1, 2, 2, 2, 1]], 16),
+    'OPM103E5': RkCfaPlatformInfo('OPM103E5',  9, [[2, 3],[1, 0]], True,  [[0, 0, 0, 4, 4], [1, 2, 2, 2, 1]], 16),
     'OPM133C1': RkCfaPlatformInfo('OPM133C1', 10, [[2, 3],[1, 0]], False, [[0, 0, 0, 4, 4], [1, 2, 2, 2, 1]], 16),
     }
 
