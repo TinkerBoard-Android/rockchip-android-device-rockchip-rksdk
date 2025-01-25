@@ -57,8 +57,13 @@ logo_pic = {
     logo_type.EINK_LOGO_CHARGING_LOWPOWER: "eink_logo/uboot_logo/battery_fail.bmp"
 }
 logo_count = 0
+
 screen_w = 0
 screen_h = 0
+logo_o = 0
+logo_w = 0
+logo_h = 0
+
 data_size = 0
 out_file = "logo.img"
 platform = cfa_support_platforms[0]
@@ -99,15 +104,16 @@ def write_aligned(f, data):
     f.write(padding)
 
 def parse_args():
-    global logo_pic, screen_w, screen_h, out_file, platform
+    global logo_pic, screen_w, screen_h, logo_o, logo_w, logo_h, out_file, platform
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--uboot-logo", type=str, help="Pack uboot logo to logo.img from given path", default=logo_pic[logo_type.EINK_LOGO_UBOOT])
     parser.add_argument("--kernel-logo", type=str, help="Pack kernel logo to logo.img from given path", default=logo_pic[logo_type.EINK_LOGO_KERNEL])
     parser.add_argument("--poweroff-logo", type=str, help="Pack power off logo to logo.img from given path", default=logo_pic[logo_type.EINK_LOGO_POWEROFF])
     parser.add_argument("--charge-logo", nargs='+', help="Pack charge logos to logo.img from given path", default=[path for key, path in logo_pic.items() if logo_type.EINK_LOGO_CHARGING_0 <= key <= logo_type.EINK_LOGO_CHARGING_LOWPOWER])
-    parser.add_argument("--screen-width", type=int, help="Set the width of logo", default=screen_w)
-    parser.add_argument("--screen-height", type=int, help="Set the height of logo", default=screen_h)
+    parser.add_argument("--orientation", type=int, help="Set the orientation of logo", default=logo_o)
+    parser.add_argument("--screen-width", type=int, help="Set the width of screen", default=screen_w)
+    parser.add_argument("--screen-height", type=int, help="Set the height of screen", default=screen_h)
     parser.add_argument("--output", type=str, help="Output logo.img to given path", default=out_file)
     parser.add_argument("--platform", type=int, help="Set platform name", default=0)
     args = parser.parse_args()
@@ -138,6 +144,11 @@ def parse_args():
         i += 1
     screen_w = args.screen_width
     screen_h = args.screen_height
+    logo_o = args.orientation
+    if (logo_o == 90 or logo_o == 270):
+        logo_w, logo_h = screen_h, screen_w
+    else:
+        logo_w, logo_h = screen_w, screen_h
     out_file = args.output
     platform = cfa_support_platforms[args.platform]
 
@@ -150,10 +161,14 @@ if __name__ == "__main__":
     grayscale_headers = []
     data_offset = logo_info_size
     for type, path in logo_pic_items:
-        if (screen_w == 0 or screen_h == 0):
+        if (logo_w == 0 or logo_h == 0):
             img = Image.open(path)
-            screen_w = img.size[0]
-            screen_h = img.size[1]
+            logo_w = img.size[0]
+            logo_h = img.size[1]
+            if (logo_o == 90 or logo_o == 270):
+                screen_w, screen_h = logo_h, logo_w
+            else:
+                screen_w, screen_h = logo_w, logo_h
 
         if (data_size == 0):
             data_size = int(screen_w * screen_h / 2)
@@ -184,7 +199,7 @@ if __name__ == "__main__":
             #     print(type, path, len(binary))
             #     write_aligned(f, binary)
 
-            img = Image.open(path).resize((screen_w, screen_h))
+            img = Image.open(path).rotate(angle=(logo_o - 180 if logo_o >= 180 else logo_o + 180), expand=True).resize((screen_w, screen_h))
             dither8to4 = 0
             img =  c2p_input2pattern(np.array(img), platform, dither8to4)
             # with open("{type}_{width}x{height}_y4.bin".format(type=type.name, width=screen_w, height=screen_h), "wb") as f1:
