@@ -41,6 +41,8 @@ PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
 PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/config/boot-image-profile.txt
 #PRODUCT_PACKAGES += InProcessNetworkStack
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+ifneq ($(strip $(PRODUCT_USE_PREBUILT_GTVS)), yes)
 PRODUCT_SUPPORTS_CAMERA := true
+endif
 MALLOC_SVELTE := false
 endif
