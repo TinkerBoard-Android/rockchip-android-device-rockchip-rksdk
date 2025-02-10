@@ -267,7 +267,7 @@ PRODUCT_PACKAGES += \
     libjni_pinyinime
 
 ifeq ($(filter atv, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
-ifeq ($(filter rk3528_box_32 rk3562_projector_32, $(TARGET_PRODUCT)), )
+ifeq ($(filter rk3518_box_32 rk3528_box_32 rk3562_projector_32, $(TARGET_PRODUCT)), )
 # Include sensor module for tablet
 $(call inherit-product, device/rockchip/common/modules/sensors.mk)
 endif
