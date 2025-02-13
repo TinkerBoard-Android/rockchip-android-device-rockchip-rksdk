@@ -281,3 +281,5 @@
 
 #for pq
 /data/vendor/rkalgo(/.*)?               u:object_r:vendor_rkalgo_data_file:s0
+
+/vendor/bin/init\.box_early\.sh                                         u:object_r:init-box_early-sh_exec:s0

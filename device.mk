@@ -523,6 +523,7 @@ ifeq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), box)
     #include device/rockchip/common/samba/rk31_samba.mk
     PRODUCT_COPY_FILES += \
       $(LOCAL_PATH)/init.box.samba.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.box.samba.rc \
+      device/rockchip/common/rootdir/init.box_early.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.box_early.sh \
       device/rockchip/common/cifsmanager.sh:system/bin/cifsmanager.sh
 
     PRODUCT_PROPERTY_OVERRIDES += \
