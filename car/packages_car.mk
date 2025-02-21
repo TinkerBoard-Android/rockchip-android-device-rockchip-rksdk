@@ -296,3 +296,7 @@ endif # USE_CAR_FRAMEWORK_APEX
 # Disable Prime Shader Cache in SurfaceFlinger to make it available faster
 PRODUCT_PROPERTY_OVERRIDES += \
     service.sf.prime_shader_cache=0
+
+# force GPU compose for HDR video in VP1 VP2 VP3, bacause only vp0 support HDR overlay.
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.hwc.hdr_video_force_overlay=0
