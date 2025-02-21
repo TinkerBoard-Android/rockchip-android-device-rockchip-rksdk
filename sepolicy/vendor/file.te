@@ -24,3 +24,6 @@ type sysfs_rpmsg_device, fs_type, sysfs_type, mlstrustedobject;
 
 # for pq
 type vendor_rkalgo_data_file, file_type, data_file_type;
+
+# For cached
+type vendor_storage_data_file, file_type, data_file_type;

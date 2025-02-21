@@ -284,3 +284,5 @@
 /data/vendor/rkalgo(/.*)?               u:object_r:vendor_rkalgo_data_file:s0
 
 /vendor/bin/init\.box_early\.sh                                         u:object_r:init-box_early-sh_exec:s0
+# For cached
+/data/vendor/vendorstorage(/.*)?                u:object_r:vendor_storage_data_file:s0
