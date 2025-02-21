@@ -24,8 +24,10 @@ BOARD_VENDOR_GPU_PLATFORM := midgard
 endif
 
 #For CTS
+ifneq ($(BOARD_HDR_SUPPORT),true)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.has_HDR_display=false
+endif
 
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.game_default_frame_rate_override=60
