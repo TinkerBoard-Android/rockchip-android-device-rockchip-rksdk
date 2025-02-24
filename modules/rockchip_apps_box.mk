@@ -20,6 +20,7 @@ ifneq ($(PRODUCT_USE_PREBUILT_GTVS),yes)
 PRODUCT_PACKAGES := \
     RKUpdateService \
     RKTvLauncher \
+    WifiDisplay \
     DLNA
 
 ifeq ($(strip $(BOARD_HAS_STRESSTEST_APP)), true)
