@@ -157,7 +157,9 @@ endif
 
 # To enable access to /dev/dvb*
 BOARD_SEPOLICY_DIRS += device/google/atv/sepolicy
-
+BOARD_SEPOLICY_DIRS += device/google/atv/sepolicy/vendor
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/atv/sepolicy/system_ext/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/atv/sepolicy/system_ext/private
 
 # Copy .kl file for generic voice remotes
 PRODUCT_COPY_FILES += \
