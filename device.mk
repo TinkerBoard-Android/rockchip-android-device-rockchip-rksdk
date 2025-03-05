@@ -863,7 +863,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 ifneq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), box)
     # enable retriever during video playing
     PRODUCT_PRODUCT_PROPERTIES += \
-        rt_retriever_enable=1
+        rt_retriever_enable=1 \
+        rt_player_mem_policy=3
 
     ifneq ($(filter rk3576, $(TARGET_BOARD_PLATFORM)), )
         PRODUCT_PRODUCT_PROPERTIES += \
