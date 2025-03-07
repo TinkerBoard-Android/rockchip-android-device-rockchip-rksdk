@@ -12,3 +12,4 @@ dontaudit hal_power_default self:capability dac_override;
 
 get_prop(hal_power_default, vendor_boot_complete_prop)
 get_prop(hal_power_default, vendor_power_prop)
+get_prop(hal_power_default, vendor_sculptor_prop)
