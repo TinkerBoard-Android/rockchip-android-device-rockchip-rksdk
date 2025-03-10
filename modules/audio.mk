@@ -121,7 +121,7 @@ $(call inherit-product-if-exists, external/alsa-lib/copy.mk)
 $(call inherit-product-if-exists, external/alsa-utils/copy.mk)
 
 #only box and atv using our audio policy(write by rockchip)
-ifneq ($(filter atv, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
+ifneq ($(filter box atv, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
 USE_CUSTOM_AUDIO_POLICY := 1
 PRODUCT_PACKAGES += \
     libaudiopolicymanagercustom
