@@ -79,3 +79,7 @@ rt_vdec_fbc_min_stride                   u:object_r:debug_prop:s0
 
 # for mos
 ro.rockchip.vehicle.mos                 u:object_r:debug_prop:s0
+
+# health
+persist.sys.heartbeatalign_enable        u:object_r:debug_prop:s0
+persist.sys.heartbeatalign_interval      u:object_r:debug_prop:s0
