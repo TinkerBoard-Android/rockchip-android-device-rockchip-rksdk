@@ -37,8 +37,13 @@ PRODUCT_COPY_FILES += \
 endif
 
 # SDK Version
+ifneq ($(filter atv box, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_MS_RKR1
+else
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_RKR6
+endif
 
 # CPU Name
 PRODUCT_VENDOR_PROPERTIES += ro.soc.model=$(TARGET_BOARD_CPU)
