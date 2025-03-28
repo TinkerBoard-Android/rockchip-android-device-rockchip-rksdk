@@ -28,11 +28,19 @@ partition_list := $(partition_list),pvmfw_a:$(BOARD_PVMFWIMAGE_PARTITION_SIZE)
 endif
 endif # Header V4
 endif # Header V3
-ifeq ($(strip $(BOARD_ROCKCHIP_VEHICLE_MOS)), true)
+
+#move baseparmeter to front for both mos and aaos
 ifneq ($(strip $(BOARD_WITH_SPECIAL_PARTITIONS)), )
 partition_list := $(partition_list),$(BOARD_WITH_SPECIAL_PARTITIONS)
 endif
+
+#add amp partition only for aaos
+ifneq ($(strip $(BOARD_ROCKCHIP_VEHICLE_MOS)), true)
+ifneq ($(strip $(BOARD_WITH_AMP_PARTITIONS)), )
+partition_list := $(partition_list),$(BOARD_WITH_AMP_PARTITIONS)
 endif
+endif
+
 partition_list := $(partition_list),dtbo_a:$(BOARD_DTBOIMG_PARTITION_SIZE),vbmeta_a:1M,boot_a:$(BOARD_BOOTIMAGE_PARTITION_SIZE)
 else # None-A/B
 partition_list := $(partition_list),dtbo:$(BOARD_DTBOIMG_PARTITION_SIZE),vbmeta:1M,boot:$(BOARD_BOOTIMAGE_PARTITION_SIZE),recovery:$(BOARD_RECOVERYIMAGE_PARTITION_SIZE)
@@ -49,12 +57,6 @@ endif
 
 ifeq ($(strip $(BUILD_WITH_GOOGLE_FRP)), true)
 partition_list := $(partition_list),frp:512K
-endif
-
-ifneq ($(strip $(BOARD_ROCKCHIP_VEHICLE_MOS)), true)
-ifneq ($(strip $(BOARD_WITH_SPECIAL_PARTITIONS)), )
-partition_list := $(partition_list),$(BOARD_WITH_SPECIAL_PARTITIONS)
-endif
 endif
 
 ifeq ($(strip $(BOARD_SUPER_PARTITION_GROUPS)),rockchip_dynamic_partitions)
