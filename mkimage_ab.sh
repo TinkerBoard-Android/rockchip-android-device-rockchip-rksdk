@@ -148,6 +148,13 @@ cp -a rkst/Image/pcba_small_misc.img $IMAGE_PATH/pcba_small_misc.img
 cp -a rkst/Image/pcba_whole_misc.img $IMAGE_PATH/pcba_whole_misc.img
 echo "done."
 
+if [ -f rkbin/img/amp/amp.img ]
+then
+echo -n "create amp.img.... "
+cp -a rkbin/img/amp/amp.img $IMAGE_PATH/amp.img
+echo "done."
+fi
+
 if [ -f $UBOOT_PATH/uboot.img ]
 then
 	echo -n "create uboot.img..."
