@@ -90,7 +90,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 # Enable headless system user mode
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.fw.mu.headless_system_user?=true
+    ro.fw.mu.headless_system_user?=true \
+    persist.fw.car.test.disable_mu_imms=false
 
 # Enable User HAL integration
 # NOTE: when set to true, VHAL must also implement the user-related properties,
