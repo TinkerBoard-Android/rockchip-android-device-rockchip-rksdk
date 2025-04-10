@@ -36,6 +36,11 @@ PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.enable_rkpd=true \
     remote_provisioning.hostname=remoteprovisioning.googleapis.com
 
+  ifeq (,$(strip $(wildcard vendor/widevine)))
+    $(error Missing Widevine repository! \
+    Please refer to RKDocs/android/Rockchip_User_Guide_Android_GMS_Configuration_CN.pdf integrate vendor/widevine)
+  endif
+
   ifeq ($(strip $(TARGET_BUILD_VARIANT)), user)
     ifneq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)),true)
       $(warning ****************************************)
