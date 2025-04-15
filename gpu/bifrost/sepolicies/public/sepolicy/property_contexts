@@ -42,6 +42,54 @@ ro.vendor.arm.egl.configs.r16_g16_b16_a16_64bit_float.framebuffer_target u:objec
 # r8_g8_b8_a0_24bit_yuv_special (implicitly recordable)
 ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_yuv_special.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
 ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_yuv_special.framebuffer_target u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+# yuyv
+ro.vendor.arm.egl.configs.yuyv.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.yuyv.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.yuyv.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# nv12
+ro.vendor.arm.egl.configs.nv12.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.nv12.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.nv12.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# nv21
+ro.vendor.arm.egl.configs.nv21.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.nv21.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.nv21.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# nv16
+ro.vendor.arm.egl.configs.nv16.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.nv16.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.nv16.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# yuv420
+ro.vendor.arm.egl.configs.yuv420.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.yuv420.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.yuv420.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# yvu420
+ro.vendor.arm.egl.configs.yvu420.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.yvu420.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.yvu420.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# y410
+ro.vendor.arm.egl.configs.y410.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.y410.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.y410.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# y210
+ro.vendor.arm.egl.configs.y210.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.y210.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.y210.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# y0l2
+ro.vendor.arm.egl.configs.y0l2.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.y0l2.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.y0l2.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# p210
+ro.vendor.arm.egl.configs.p210.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.p210.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.p210.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# p010
+ro.vendor.arm.egl.configs.p010.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.p010.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.p010.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
+# q410
+ro.vendor.arm.egl.configs.q410.hal_format u:object_r:vendor_arm_egl_configs_prop:s0 exact int
+ro.vendor.arm.egl.configs.q410.recordable u:object_r:vendor_arm_egl_configs_prop:s0 exact bool
+ro.vendor.arm.egl.configs.q410.dataspaces_to_exclude u:object_r:vendor_arm_egl_configs_prop:s0 exact string
 
 #
 # Usage properties for the Arm reference Gralloc

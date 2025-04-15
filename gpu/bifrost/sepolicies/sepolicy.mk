@@ -19,10 +19,6 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-icompression
 
-ifeq ($(PLATFORM_VERSION), 12)
-    BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-v12
-endif
-
 ifeq ($(PLATFORM_VERSION), 13)
     BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-v13
 endif
@@ -35,7 +31,13 @@ ifeq ($(PLATFORM_VERSION), UpsideDownCake)
     BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-v14
 endif
 
-ifeq (0, 1)
+
+
+ifeq (1, 1)
     BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-firmware
+endif
+
+ifeq (0, 1)
+    BOARD_VENDOR_SEPOLICY_DIRS += $(THIS_DIR)/public/sepolicy-module-params
 endif
 
