@@ -4,6 +4,8 @@ allow mediacodec sysfs:dir { read open getattr };
 allow mediacodec sysfs_dev:file { open read getattr write };
 allow mediacodec tee_device:chr_file rw_file_perms;
 allow mediacodec proc_version:file r_file_perms;
+allow mediacodec sysfs_dmc:dir r_dir_perms;
+allow mediacodec sysfs_dmc:file rw_file_perms;
 
 rw_rockchip_graphic_device(mediacodec)
 get_prop(mediacodec,vendor_base_prop);
