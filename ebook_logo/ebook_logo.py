@@ -199,7 +199,7 @@ if __name__ == "__main__":
             #     print(type, path, len(binary))
             #     write_aligned(f, binary)
 
-            img = Image.open(path).rotate(angle=(logo_o - 180 if logo_o >= 180 else logo_o + 180), expand=True).resize((screen_w, screen_h))
+            img = Image.open(path).rotate(angle=-logo_o, expand=True).resize((screen_w, screen_h))
             dither8to4 = 0
             img =  c2p_input2pattern(np.array(img), platform, dither8to4)
             # with open("{type}_{width}x{height}_y4.bin".format(type=type.name, width=screen_w, height=screen_h), "wb") as f1:
