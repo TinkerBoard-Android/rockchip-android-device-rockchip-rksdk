@@ -70,3 +70,6 @@ sys.hwc.                                 u:object_r:debug_prop:s0
 
 # RkAuth
 persist.sys.rk.auth.                     u:object_r:debug_prop:s0
+
+# for mos
+ro.rockchip.vehicle.mos                 u:object_r:debug_prop:s0

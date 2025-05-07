@@ -89,6 +89,9 @@
 /dev/block/by-name/dtbo_[ab]                    u:object_r:uboot_block_device:s0
 /dev/block/by-name/vbmeta_[ab]                  u:object_r:vbmeta_block_device:s0
 
+# bootctl for mos
+/sys/devices/platform/rockchip-amp/reboot/misc_ab      u:object_r:sysfs_bootctl_device:s0
+
 #for vpu
 /dev/rkvdec                                     u:object_r:video_device:s0
 /dev/dri(/.*)?                                  u:object_r:gpu_device:s0

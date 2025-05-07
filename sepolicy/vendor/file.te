@@ -27,3 +27,6 @@ type vendor_rkalgo_data_file, file_type, data_file_type;
 
 # For cached
 type vendor_storage_data_file, file_type, data_file_type;
+
+# for bootctl write ram misc
+type sysfs_bootctl_device, fs_type, sysfs_type;
