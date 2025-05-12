@@ -24,6 +24,7 @@ allow mediacodec system_data_file:dir search;
 allow mediacodec proc_cmdline:file r_file_perms;
 allow mediacodec bootanim_system_prop:file { getattr map open read };
 allow mediacodec sysfs_dmc:lnk_file read;
+allow mediacodec mediacodec:process execmem;
 # pq
 allow mediacodec vendor_rkalgo_data_file:dir create_dir_perms;
 allow mediacodec vendor_rkalgo_data_file:file create_file_perms;

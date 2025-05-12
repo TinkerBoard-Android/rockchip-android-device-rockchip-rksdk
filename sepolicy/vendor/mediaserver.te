@@ -17,6 +17,7 @@ allow mediaserver sysfs_dmc:file rw_file_perms;
 allow mediaserver sysfs_dmc:lnk_file r_file_perms;
 allow mediaserver proc_version:file r_file_perms;
 allow mediaserver sysfs_nvmem:file r_file_perms;
+allow mediaserver mediaserver:process execmem;
 
 rw_rockchip_graphic_device(mediaserver)
 
