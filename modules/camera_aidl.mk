@@ -92,3 +92,10 @@ endif
 #cpu faceDetection
 PRODUCT_PACKAGES += \
 	libcam_facedetection
+
+#RKCamera
+ifeq ($(BOARD_ENABLE_AICAMERA_PRODUCT),true)
+	PRODUCT_PACKAGES += \
+	RKCamera \
+	libOpenCL-system
+endif
