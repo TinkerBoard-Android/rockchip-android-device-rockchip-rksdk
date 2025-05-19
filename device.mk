@@ -900,3 +900,7 @@ endif
 ifeq ($(strip $(BOARD_BIOMETRICS_FACE)), true)
 $(call inherit-product, device/rockchip/common/modules/biometrics.mk)
 endif
+
+# Treat SMPTE 170M as sRGB for GPU Composite
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.sf.treat_170m_as_sRGB=1
