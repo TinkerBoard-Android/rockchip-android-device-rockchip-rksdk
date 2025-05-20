@@ -62,4 +62,9 @@ PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.foreground-heap-growth-multiplier=2.0 \
     ro.zram.mark_idle_delay_mins=60
+
+# set default ring
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.config.notification_sound=Canopus.ogg \
+    ro.config.ringtone=Ring_Synth_04.ogg
 endif
