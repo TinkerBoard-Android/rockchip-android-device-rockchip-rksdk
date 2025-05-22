@@ -27,6 +27,7 @@ allow system_server media_rw_data_file:file { map open read getattr };
 binder_call(system_server, rk_output_hal)
 binder_call(system_server, zygote)
 binder_call(system_server, hal_sensors_default)
+binder_call(system_server, hal_camera_default)
 
 rw_rockchip_graphic_device(system_server)
 
