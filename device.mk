@@ -889,6 +889,16 @@ ifeq ($(strip $(BOARD_USES_LIBSVEP_SR)), true)
     ro.vendor.sr_settings=true
 endif
 
+# memc settings
+ifeq ($(strip $(BOARD_USES_LIBSVEP_MEMC)), true)
+        PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.memc_settings=true
+endif
+
+ifneq (,$(filter true, $(strip $(BOARD_ENABLE_AIPQ_SDSR)) $(strip $(BOARD_ENABLE_AIPQ_PROJECTOR_PRODUCT))))
+    PRODUCT_PROPERTY_OVERRIDES += ro.vendor.aipq_settings=true
+endif
+
 # SVEP
 ifneq (,$(filter true, $(strip $(BOARD_USES_LIBSVEP_SR)) $(strip $(BOARD_USES_LIBSVEP_MEMC)) $(strip $(BOARD_USES_LIBSVEP))))
     # will disable frame pending by svep running
