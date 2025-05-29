@@ -15,6 +15,7 @@ type sysfs_dmc, fs_type, sysfs_type;
 type sysfs_mmc, fs_type, sysfs_type;
 type sysfs_nvmem, fs_type, sysfs_type;
 type sysfs_udc, fs_type, sysfs_type;
+type debugfs_gpu_mem, fs_type, debugfs_type, tracefs_type;
 
 # Audio
 type vendor_audio_data_file, file_type, data_file_type;
