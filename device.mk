@@ -148,41 +148,6 @@ PRODUCT_COPY_FILES += \
     device/rockchip/common/alarm_filter.xml:system/etc/alarm_filter.xml \
     device/rockchip/common/ff420030_pwm.kl:system/usr/keylayout/ff420030_pwm.kl
 
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/wpa_config.txt:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_config.txt \
-    hardware/broadcom/wlan/bcmdhd/config/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
-    hardware/broadcom/wlan/bcmdhd/config/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
-    hardware/realtek/wlan/supplicant_overlay_config/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_rtk.conf \
-    hardware/realtek/wlan/supplicant_overlay_config/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_rtk.conf
-
-#for ssv6051
-PRODUCT_COPY_FILES += \
-    vendor/rockchip/common/wifi/ssv6xxx/p2p_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_ssv.conf \
-
-PRODUCT_COPY_FILES += \
-    external/wifi_driver/wifi.load:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wifi.load
-
-PRODUCT_PACKAGES += \
-    iperf \
-    libiconv \
-    libwpa_client \
-    hostapd \
-    wificond \
-    wifilogd \
-    wpa_supplicant \
-    wpa_cli \
-    wpa_supplicant.conf \
-    libwifi-hal-package \
-    dhcpcd.conf
-
-ifeq ($(ROCKCHIP_USE_LAZY_HAL),true)
-PRODUCT_PACKAGES += \
-    android.hardware.wifi-service-lazy
-else
-PRODUCT_PACKAGES += \
-    android.hardware.wifi-service
-endif
-
 ifeq ($(PRODUCT_HAVE_DLNA),true)
 PRODUCT_PACKAGES += \
     MediaCenter \
@@ -217,14 +182,6 @@ endif
 
 # Bluetooth
 $(call inherit-product, device/rockchip/common/modules/bluetooth.mk)
-
-ifeq ($(BOARD_WIFI_SUPPORT),true)
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
-    frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
-    frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
-    frameworks/native/data/etc/android.software.ipsec_tunnels.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.xml
-endif
 
 ifeq ($(BOARD_HAS_GPS),true)
 PRODUCT_COPY_FILES += \
@@ -380,11 +337,6 @@ ifeq ($(strip $(BOARD_SUPPORT_HDMI)), true)
 else
     PRODUCT_PROPERTY_OVERRIDES += ro.rk.hdmi_enable=false
 endif
-
-ifeq ($(strip $(MT7601U_WIFI_SUPPORT)),true)
-    PRODUCT_PROPERTY_OVERRIDES += ro.rk.wifichip=mt7601u
-endif
-
 
 PRODUCT_TAGS += dalvik.gc.type-precise
 
@@ -904,3 +856,7 @@ endif
 # Treat SMPTE 170M as sRGB for GPU Composite
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.sf.treat_170m_as_sRGB=1
+
+# Wifi
+$(call inherit-product, device/rockchip/common/modules/wifi.mk)
+
