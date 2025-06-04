@@ -20,6 +20,11 @@
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.oem_unlock_supported=1
 
+ifeq ($(PRODUCT_BUILDING_GRF), true)
+BUILD_WITH_GOOGLE_FRP := true
+BUILD_WITH_GOOGLE_MARKET := true
+endif
+
 # For FRP
 ifeq ($(strip $(BUILD_WITH_GOOGLE_FRP)), true)
   PRODUCT_PROPERTY_OVERRIDES += \
@@ -74,8 +79,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     TMP_GMS_VAR := $(TMP_GMS_VAR)_64bit_only
   endif
   PRODUCT_PACKAGE_OVERLAYS += vendor/rockchip/common/gms/gms_overlay
+ifneq ($(PRODUCT_BUILDING_GRF), true)
   $(call inherit-product, vendor/partner_gms/products/$(TMP_GMS_VAR).mk)
   $(call inherit-product, vendor/partner_modules/build/$(TMP_MAINLINE_VAR).mk)
+endif
   # add this for zerotouch warpper.
   #$(call inherit-product, vendor/rockchip/common/gms/zerotouch.mk)
   $(call inherit-product, vendor/rockchip/common/gms/gms.mk)
@@ -132,3 +139,5 @@ ifeq ($(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),34),true)
         frameworks/native/data/etc/android.software.credentials.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.credentials.xml
 endif
 endif
+
+

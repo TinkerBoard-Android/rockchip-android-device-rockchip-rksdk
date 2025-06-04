@@ -23,53 +23,54 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 endif
 endif
 
+# GRF Build
+# Skip building system/system_ext/product
+ifeq ($(PRODUCT_BUILDING_GRF), true)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_vendor.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/default_art_config.mk)
+TARGET_SKIP_OTA_PACKAGE := true
+TARGET_SKIP_OTATOOLS_PACKAGE := true
+
+# Base system for dist packages
+PRODUCT_PACKAGES += \
+    fs_config_dirs_system \
+    fs_config_files_system \
+    group_system \
+    selinux_policy_system \
+    fs_config_dirs_system_ext \
+    fs_config_files_system_ext \
+    group_system_ext \
+    selinux_policy_system_ext \
+    fs_config_dirs_product \
+    fs_config_files_product \
+    group_product \
+    selinux_policy_product \
+    init.environ.rc
+else # Normal build
 PRODUCT_AAPT_CONFIG ?= normal large xlarge hdpi tvdpi xhdpi xxhdpi
 PRODUCT_AAPT_PREF_CONFIG ?= xhdpi
+
+# Window Extensions
+ifneq ($(strip $(BUILD_WITH_GO_OPT)),true)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)
+endif
 
 PRODUCT_PACKAGES += \
     ExactCalculator \
     wakeup-alarmalign-whitelist.xml
 
-ifdef TARGET_PREBUILT_KERNEL
-# Copy kernel if exists
-PRODUCT_COPY_FILES += \
-    $(TARGET_PREBUILT_KERNEL):kernel
-endif
-
-# SDK Version
-ifneq ($(filter atv box, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_MS_RKR2
-else
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_RKR6
-endif
-
-# CPU Name
-PRODUCT_VENDOR_PROPERTIES += ro.soc.model=$(TARGET_BOARD_CPU)
-
 TARGET_SYSTEM_PROP += device/rockchip/common/build/rockchip/rksdk.prop
-
-# Set system properties identifying the chipset
-PRODUCT_VENDOR_PROPERTIES += ro.soc.manufacturer=Rockchip
 
 # Filesystem management tools
 PRODUCT_PACKAGES += \
     fsck.f2fs \
     mkfs.f2fs \
     fsck_f2fs
-PRODUCT_PACKAGES += \
-    vndservicemanager
 
-$(call inherit-product, device/rockchip/common/modules/audio.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
+
 # Prebuild apps
 $(call inherit-product, device/rockchip/common/modules/preinstall.mk)
-$(call inherit-product, device/rockchip/common/modules/optimize.mk)
-$(call inherit-product, device/rockchip/common/modules/build_dm.mk)
-
-# HWC/Gralloc
-$(call inherit-product, device/rockchip/common/modules/graphics.mk)
 
 # Inherit product config
 ifeq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), atv)
@@ -99,6 +100,104 @@ else
   PRODUCT_PACKAGES += Launcher3QuickStep
 endif
 
+PRODUCT_COPY_FILES += \
+    device/rockchip/common/rk29-keypad.kl:system/usr/keylayout/rk29-keypad.kl \
+    device/rockchip/common/ff680030_pwm.kl:system/usr/keylayout/ff680030_pwm.kl \
+    device/rockchip/common/alarm_filter.xml:system/etc/alarm_filter.xml \
+    device/rockchip/common/ff420030_pwm.kl:system/usr/keylayout/ff420030_pwm.kl
+
+ifeq ($(PRODUCT_HAVE_DLNA),true)
+PRODUCT_PACKAGES += \
+    MediaCenter \
+    DLNA
+endif
+
+# Live Wallpapers
+PRODUCT_PACKAGES += \
+    NoiseField \
+    PhaseBeam \
+    librs_jni \
+    libjni_pinyinime
+
+# Filesystem management tools
+# EXT3/4 support
+PRODUCT_PACKAGES += \
+    mke2fs \
+    e2fsck \
+    tune2fs \
+    resize2fs
+
+PRODUCT_TAGS += dalvik.gc.type-precise
+
+PRODUCT_PACKAGES += \
+    com.android.future.usb.accessory
+
+ifeq ($(strip $(BOARD_CONNECTIVITY_MODULE)), ap6xxx_nfc)
+#NFC packages
+PRODUCT_PACKAGES += \
+    nfc_nci.$(TARGET_BOARD_HARDWARE) \
+    NfcNci \
+    Tag \
+    com.android.nfc_extras
+
+# NFCEE access control
+ifeq ($(TARGET_BUILD_VARIANT),user)
+NFCEE_ACCESS_PATH := $(LOCAL_PATH)/nfc/nfcee_access.xml
+else
+NFCEE_ACCESS_PATH := $(LOCAL_PATH)/nfc/nfcee_access_debug.xml
+endif
+
+copyNfcFirmware = $(subst XXXX,$(strip $(1)),hardware/broadcom/nfc/firmware/XXXX:/system/vendor/firmware/XXXX)
+# NFC access control + feature files + configuration
+PRODUCT_COPY_FILES += \
+    $(NFCEE_ACCESS_PATH):system/etc/nfcee_access.xml \
+    frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.android.nfc_extras.xml \
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
+    $(LOCAL_PATH)/nfc/libnfc-brcm.conf:system/etc/libnfc-brcm.conf \
+    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b03.conf:system/etc/libnfc-brcm-20791b03.conf \
+    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b04.conf:system/etc/libnfc-brcm-20791b04.conf \
+    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b05.conf:system/etc/libnfc-brcm-20791b05.conf \
+    $(LOCAL_PATH)/nfc/libnfc-brcm-43341b00.conf:system/etc/libnfc-brcm-43341b00.conf \
+    $(call copyNfcFirmware, BCM20791B3_002.004.010.0161.0000_Generic_I2CLite_NCD_Signed_configdata.ncd) \
+    $(call copyNfcFirmware, BCM20791B3_002.004.010.0161.0000_Generic_PreI2C_NCD_Signed_configdata.ncd) \
+    $(call copyNfcFirmware, BCM20791B5_002.006.013.0011.0000_Generic_I2C_NCD_Unsigned_configdata.ncd) \
+    $(call copyNfcFirmware, BCM43341NFCB0_002.001.009.0021.0000_Generic_I2C_NCD_Signed_configdata.ncd) \
+    $(call copyNfcFirmware, BCM43341NFCB0_002.001.009.0021.0000_Generic_PreI2C_NCD_Signed_configdata.ncd)
+endif
+
+endif # PRODUCT_BUILDING_GRF end
+
+ifdef TARGET_PREBUILT_KERNEL
+# Copy kernel if exists
+PRODUCT_COPY_FILES += \
+    $(TARGET_PREBUILT_KERNEL):kernel
+endif
+
+# SDK Version
+ifneq ($(filter atv box, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_MS_RKR2
+else
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_RKR6
+endif
+
+# CPU Name
+PRODUCT_VENDOR_PROPERTIES += ro.soc.model=$(TARGET_BOARD_CPU)
+
+# Set system properties identifying the chipset
+PRODUCT_VENDOR_PROPERTIES += ro.soc.manufacturer=Rockchip
+
+PRODUCT_PACKAGES += \
+    vndservicemanager
+
+$(call inherit-product, device/rockchip/common/modules/audio.mk)
+$(call inherit-product, device/rockchip/common/modules/optimize.mk)
+$(call inherit-product, device/rockchip/common/modules/build_dm.mk)
+
+# HWC/Gralloc
+$(call inherit-product, device/rockchip/common/modules/graphics.mk)
 # PCBA tools
 $(call inherit-product, device/rockchip/common/modules/pcba.mk)
 # Optee
@@ -140,18 +239,6 @@ ifeq ($(strip $(BOARD_HDMI_IN_SUPPORT)), true)
 endif
 ifeq ($(strip $(BOARD_HAVE_SUB_LINUX)), true)
     $(call inherit-product, device/rockchip/common/asl/asl.mk)
-endif
-
-PRODUCT_COPY_FILES += \
-    device/rockchip/common/rk29-keypad.kl:system/usr/keylayout/rk29-keypad.kl \
-    device/rockchip/common/ff680030_pwm.kl:system/usr/keylayout/ff680030_pwm.kl \
-    device/rockchip/common/alarm_filter.xml:system/etc/alarm_filter.xml \
-    device/rockchip/common/ff420030_pwm.kl:system/usr/keylayout/ff420030_pwm.kl
-
-ifeq ($(PRODUCT_HAVE_DLNA),true)
-PRODUCT_PACKAGES += \
-    MediaCenter \
-    DLNA
 endif
 
 ifeq ($(filter MediaTek_mt7601 MediaTek RealTek Espressif, $(strip $(BOARD_CONNECTIVITY_VENDOR))), )
@@ -220,13 +307,6 @@ endif
     PRODUCT_PROPERTY_OVERRIDES += \
         ro.boot.vr=0
 endif
-
-# Live Wallpapers
-PRODUCT_PACKAGES += \
-    NoiseField \
-    PhaseBeam \
-    librs_jni \
-    libjni_pinyinime
 
 ifeq ($(filter atv, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
 ifeq ($(filter rk3518_box_32 rk3528_box_32 rk3562_projector_32, $(TARGET_PRODUCT)), )
@@ -315,14 +395,6 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 PRODUCT_CHARACTERISTICS := $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))
 
-# Filesystem management tools
-# EXT3/4 support
-PRODUCT_PACKAGES += \
-    mke2fs \
-    e2fsck \
-    tune2fs \
-    resize2fs
-
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.strictmode.visual=false
 
@@ -337,8 +409,6 @@ ifeq ($(strip $(BOARD_SUPPORT_HDMI)), true)
 else
     PRODUCT_PROPERTY_OVERRIDES += ro.rk.hdmi_enable=false
 endif
-
-PRODUCT_TAGS += dalvik.gc.type-precise
 
 ########################################################
 # build with UMS? CDROM?
@@ -422,9 +492,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.factory.without_battery=false
 endif
 
-PRODUCT_PACKAGES += \
-    com.android.future.usb.accessory
-
 #device recovery ui
 #PRODUCT_PACKAGES += \
     librecovery_ui_$(TARGET_PRODUCT)
@@ -439,40 +506,6 @@ endif
 ifeq ($(strip $(BOARD_RECORD_COMMIT_ID)),true)
 PRODUCT_COPY_FILES += \
     $(OUT_DIR)/commit_id.xml:$(TARGET_COPY_OUT_VENDOR)/commit_id.xml
-endif
-
-ifeq ($(strip $(BOARD_CONNECTIVITY_MODULE)), ap6xxx_nfc)
-#NFC packages
-PRODUCT_PACKAGES += \
-    nfc_nci.$(TARGET_BOARD_HARDWARE) \
-    NfcNci \
-    Tag \
-    com.android.nfc_extras
-
-# NFCEE access control
-ifeq ($(TARGET_BUILD_VARIANT),user)
-NFCEE_ACCESS_PATH := $(LOCAL_PATH)/nfc/nfcee_access.xml
-else
-NFCEE_ACCESS_PATH := $(LOCAL_PATH)/nfc/nfcee_access_debug.xml
-endif
-
-copyNfcFirmware = $(subst XXXX,$(strip $(1)),hardware/broadcom/nfc/firmware/XXXX:/system/vendor/firmware/XXXX)
-# NFC access control + feature files + configuration
-PRODUCT_COPY_FILES += \
-    $(NFCEE_ACCESS_PATH):system/etc/nfcee_access.xml \
-    frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.android.nfc_extras.xml \
-    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
-    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
-    $(LOCAL_PATH)/nfc/libnfc-brcm.conf:system/etc/libnfc-brcm.conf \
-    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b03.conf:system/etc/libnfc-brcm-20791b03.conf \
-    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b04.conf:system/etc/libnfc-brcm-20791b04.conf \
-    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b05.conf:system/etc/libnfc-brcm-20791b05.conf \
-    $(LOCAL_PATH)/nfc/libnfc-brcm-43341b00.conf:system/etc/libnfc-brcm-43341b00.conf \
-    $(call copyNfcFirmware, BCM20791B3_002.004.010.0161.0000_Generic_I2CLite_NCD_Signed_configdata.ncd) \
-    $(call copyNfcFirmware, BCM20791B3_002.004.010.0161.0000_Generic_PreI2C_NCD_Signed_configdata.ncd) \
-    $(call copyNfcFirmware, BCM20791B5_002.006.013.0011.0000_Generic_I2C_NCD_Unsigned_configdata.ncd) \
-    $(call copyNfcFirmware, BCM43341NFCB0_002.001.009.0021.0000_Generic_I2C_NCD_Signed_configdata.ncd) \
-    $(call copyNfcFirmware, BCM43341NFCB0_002.001.009.0021.0000_Generic_PreI2C_NCD_Signed_configdata.ncd)
 endif
 
 
@@ -544,10 +577,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += hw_output.default
 
 PRODUCT_COPY_FILES += \
-    device/rockchip/common/permissions/rockchip.software.display.xml:system/etc/permissions/rockchip.software.display.xml
+    device/rockchip/common/permissions/rockchip.software.display.xml:vendor/etc/permissions/rockchip.software.display.xml
 
 #PRODUCT_COPY_FILES += \
-#    device/rockchip/common/permissions/rockchip.software.rkhandwrite.xml:system/etc/permissions/rockchip.software.rkhandwrite.xml
+#    device/rockchip/common/permissions/rockchip.software.rkhandwrite.xml:vendor/etc/permissions/rockchip.software.rkhandwrite.xml
 endif
 
 PRODUCT_PACKAGES += \
@@ -822,11 +855,6 @@ ifneq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), box)
         PRODUCT_PRODUCT_PROPERTIES += \
             rt_vdec_fbc_min_stride=4096
     endif
-endif
-
-# Window Extensions
-ifneq ($(strip $(BUILD_WITH_GO_OPT)),true)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)
 endif
 
 # picture settings
