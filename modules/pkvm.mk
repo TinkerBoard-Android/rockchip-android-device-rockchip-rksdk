@@ -20,9 +20,13 @@ BOARD_BOOTCONFIG += \
     androidboot.hypervisor.protected_vm.supported=0 \
     androidboot.hypervisor.vm.supported=1 \
     androidboot.hypervisor.version=1.0.0
-# pKVM
-$(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
 
+ifneq ($(PRODUCT_BUILDING_GRF), true)
+# pKVM bundle
+$(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
+endif
+
+PRODUCT_PACKAGES += soc_com.android.virt.xml
 ifneq ($(BOARD_AVB_ENABLE), true)
 $(error pKVM required gki and avb (BOARD_AVB_ENABLE))
 endif
