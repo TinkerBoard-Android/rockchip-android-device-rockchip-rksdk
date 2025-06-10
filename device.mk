@@ -261,6 +261,9 @@ ifeq ($(strip $(BOARD_HAVE_SUB_LINUX)), true)
     $(call inherit-product, device/rockchip/common/asl/asl.mk)
 endif
 
+# rk1820 modules
+$(call inherit-product, hardware/rockchip/rk1820/rk1820.mk)
+
 ifeq ($(filter MediaTek_mt7601 MediaTek RealTek Espressif, $(strip $(BOARD_CONNECTIVITY_VENDOR))), )
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init.connectivity.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.connectivity.rc
