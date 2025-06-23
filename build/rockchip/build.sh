@@ -18,21 +18,20 @@ usage()
     exit 1
 }
 
-source build/envsetup.sh >/dev/null
 BUILD_UBOOT=false
 BUILD_KERNEL_WITH_CLANG=false
 BUILD_KERNEL=false
 BUILD_ANDROID=false
-BUILD_AB_IMAGE=`get_build_var BOARD_USES_AB_IMAGE`
 BUILD_UPDATE_IMG=false
 BUILD_OTA=false
 BUILD_PACKING=false
-BUILD_VARIANT=`get_build_var TARGET_BUILD_VARIANT`
-BUILD_GKI=`get_build_var BOARD_BUILD_GKI`
 KERNEL_DTS=""
 BUILD_VERSION=""
 BUILD_JOBS=16
 NEW_SPL=""
+
+BUILD_VARIANT=$TARGET_BUILD_VARIANT
+TARGET_PRODUCT=$TARGET_PRODUCT
 
 # check pass argument
 while getopts "USCKABpouv:d:V:J:" arg
@@ -92,9 +91,7 @@ do
     esac
 done
 
-TARGET_PRODUCT=`get_build_var TARGET_PRODUCT`
-TARGET_BOARD_PLATFORM=`get_build_var TARGET_BOARD_PLATFORM`
-FLASH_TYPE=`get_build_var BOARD_ROCKCHIP_FLASH_TYPE`
+source build/envsetup.sh >/dev/null
 
 #set jdk version
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
@@ -111,6 +108,12 @@ UBOOT_DEFCONFIG=`get_build_var PRODUCT_UBOOT_CONFIG`
 KERNEL_VERSION=`get_build_var PRODUCT_KERNEL_VERSION`
 KERNEL_ARCH=`get_build_var PRODUCT_KERNEL_ARCH`
 KERNEL_DEFCONFIG=`get_build_var PRODUCT_KERNEL_CONFIG`
+
+BUILD_AB_IMAGE=`get_build_var BOARD_USES_AB_IMAGE`
+BUILD_GKI=`get_build_var BOARD_BUILD_GKI`
+TARGET_BOARD_PLATFORM=`get_build_var TARGET_BOARD_PLATFORM`
+FLASH_TYPE=`get_build_var BOARD_ROCKCHIP_FLASH_TYPE`
+
 if [ "$KERNEL_DTS" = "" ] ; then
 KERNEL_DTS=`get_build_var PRODUCT_KERNEL_DTS`
 fi
