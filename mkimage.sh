@@ -3,18 +3,32 @@ set -e
 
 . build/envsetup.sh >/dev/null
 
+# Returns the value of ENV if set,
+# Otherwise returns the value of get_build_var
+get_env_or_build_var() {
+    local name="$1"
+    local value
+    if [ -n "${!name}" ]; then
+        value="${!name}"
+        echo "+++++ Received $name=$value +++++" >&2
+    else
+        value=$(get_build_var "$name")
+    fi
+    printf '%s\n' "$value"
+}
+
 export PATH=$ANDROID_BUILD_PATHS:$PATH
-TARGET_PRODUCT=`get_build_var TARGET_PRODUCT`
-TARGET_DEVICE_DIR=`get_build_var TARGET_DEVICE_DIR`
-PRODUCT_KERNEL_ARCH=`get_build_var PRODUCT_KERNEL_ARCH`
-TARGET_BASE_PARAMETER_IMAGE=`get_build_var TARGET_BASE_PARAMETER_IMAGE`
-TARGET_AUTO_PQ_IMAGE=`get_build_var TARGET_AUTO_PQ_IMAGE`
-HIGH_RELIABLE_RECOVERY_OTA=`get_build_var HIGH_RELIABLE_RECOVERY_OTA`
-BOARD_AVB_ENABLE=`get_build_var BOARD_AVB_ENABLE`
-PRODUCT_USE_DYNAMIC_PARTITIONS=`get_build_var PRODUCT_USE_DYNAMIC_PARTITIONS`
-KERNEL_SRC_PATH=`get_build_var TARGET_PREBUILT_KERNEL`
-KERNEL_PATH=`get_build_var PRODUCT_KERNEL_PATH`
-BUILD_GKI=`get_build_var BOARD_BUILD_GKI`
+TARGET_PRODUCT=`get_env_or_build_var TARGET_PRODUCT`
+TARGET_DEVICE_DIR=`get_env_or_build_var TARGET_DEVICE_DIR`
+PRODUCT_KERNEL_ARCH=`get_env_or_build_var PRODUCT_KERNEL_ARCH`
+TARGET_BASE_PARAMETER_IMAGE=`get_env_or_build_var TARGET_BASE_PARAMETER_IMAGE`
+TARGET_AUTO_PQ_IMAGE=`get_env_or_build_var TARGET_AUTO_PQ_IMAGE`
+HIGH_RELIABLE_RECOVERY_OTA=`get_env_or_build_var HIGH_RELIABLE_RECOVERY_OTA`
+BOARD_AVB_ENABLE=`get_env_or_build_var BOARD_AVB_ENABLE`
+PRODUCT_USE_DYNAMIC_PARTITIONS=`get_env_or_build_var PRODUCT_USE_DYNAMIC_PARTITIONS`
+KERNEL_SRC_PATH=`get_env_or_build_var TARGET_PREBUILT_KERNEL`
+KERNEL_PATH=`get_env_or_build_var PRODUCT_KERNEL_PATH`
+BUILD_GKI=`get_env_or_build_var BOARD_BUILD_GKI`
 
 echo TARGET_PRODUCT=$TARGET_PRODUCT
 echo TARGET_BASE_PARAMETER_IMAGE==$TARGET_BASE_PARAMETER_IMAGE
@@ -278,7 +292,7 @@ fi
 echo "done."
 fi
 
-IS_EBOOK=`get_build_var BUILD_WITH_RK_EBOOK`
+IS_EBOOK=`get_env_or_build_var BUILD_WITH_RK_EBOOK`
 ebook_logo_py="device/rockchip/common/ebook_logo/ebook_logo.py"
 rkcfa_core_py="device/rockchip/common/ebook_logo/rkcfa_core.py"
 ebook_logo_tool="python $ebook_logo_py"
@@ -287,23 +301,23 @@ if [ $IS_EBOOK == "true" ]; then
         cp ${TARGET_DEVICE_DIR}/waveform.img $IMAGE_PATH/
     fi
     if [ -f $ebook_logo_py ] && [ -f $rkcfa_core_py ]; then
-        EBOOK_PANEL_WIDTH=`get_build_var EBOOK_PANEL_WIDTH`; EBOOK_PANEL_WIDTH=${EBOOK_PANEL_WIDTH:-0}
-        EBOOK_PANEL_HEIGHT=`get_build_var EBOOK_PANEL_HEIGHT`; EBOOK_PANEL_HEIGHT=${EBOOK_PANEL_HEIGHT:-0}
-        EBOOK_PANEL_COLOR=`get_build_var EBOOK_PANEL_COLOR`; EBOOK_PANEL_COLOR=${EBOOK_PANEL_COLOR:-0}
-        EBOOK_PANEL_ORIENTATION=`get_build_var EBOOK_PANEL_ORIENTATION`; EBOOK_PANEL_ORIENTATION=${EBOOK_PANEL_ORIENTATION:-0}
+        EBOOK_PANEL_WIDTH=`get_env_or_build_var EBOOK_PANEL_WIDTH`; EBOOK_PANEL_WIDTH=${EBOOK_PANEL_WIDTH:-0}
+        EBOOK_PANEL_HEIGHT=`get_env_or_build_var EBOOK_PANEL_HEIGHT`; EBOOK_PANEL_HEIGHT=${EBOOK_PANEL_HEIGHT:-0}
+        EBOOK_PANEL_COLOR=`get_env_or_build_var EBOOK_PANEL_COLOR`; EBOOK_PANEL_COLOR=${EBOOK_PANEL_COLOR:-0}
+        EBOOK_PANEL_ORIENTATION=`get_env_or_build_var EBOOK_PANEL_ORIENTATION`; EBOOK_PANEL_ORIENTATION=${EBOOK_PANEL_ORIENTATION:-0}
         EINK_LOGO_PATH=${TARGET_DEVICE_DIR}/eink_logo/
         echo "create logo.img for uboot/charging/kernel logo"
         $ebook_logo_tool --uboot-logo $EINK_LOGO_PATH/uboot_logo/uboot.bmp --kernel-logo $EINK_LOGO_PATH/kernel_logo/kernel.bmp --charge-logo $EINK_LOGO_PATH/uboot_logo/battery_0.bmp $EINK_LOGO_PATH/uboot_logo/battery_1.bmp $EINK_LOGO_PATH/uboot_logo/battery_2.bmp $EINK_LOGO_PATH/uboot_logo/battery_3.bmp $EINK_LOGO_PATH/uboot_logo/battery_4.bmp $EINK_LOGO_PATH/uboot_logo/battery_5.bmp $EINK_LOGO_PATH/uboot_logo/battery_fail.bmp --poweroff-logo $EINK_LOGO_PATH/uboot_logo/poweroff.bmp --orientation $EBOOK_PANEL_ORIENTATION --output $IMAGE_PATH/logo.img --screen-width $EBOOK_PANEL_WIDTH --screen-height $EBOOK_PANEL_HEIGHT --platform $EBOOK_PANEL_COLOR
     fi
 fi
 
-IS_SUPPORT_LOGO_OTA=`get_build_var BOARD_SUPPORT_LOGO_OTA`
+IS_SUPPORT_LOGO_OTA=`get_env_or_build_var BOARD_SUPPORT_LOGO_OTA`
 if [ "$IS_SUPPORT_LOGO_OTA" = "true" ]; then
     echo "Logo OTA Support Enable"
     cp -rf $IMAGE_PATH/logo.img ${TARGET_DEVICE_DIR}/ota/logo.img
 fi
 
-IS_SUPPORT_WAVEFORM_OTA=`get_build_var BOARD_SUPPORT_WAVEFORM_OTA`
+IS_SUPPORT_WAVEFORM_OTA=`get_env_or_build_var BOARD_SUPPORT_WAVEFORM_OTA`
 if [ "$IS_SUPPORT_WAVEFORM_OTA" = "true" ]; then
     echo "Waveform OTA Support Enable"
     cp -rf $IMAGE_PATH/waveform.img ${TARGET_DEVICE_DIR}/ota/waveform.img
