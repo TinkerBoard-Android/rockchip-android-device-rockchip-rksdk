@@ -18,6 +18,21 @@ usage()
     exit 1
 }
 
+# Returns the value of ENV if set,
+# Otherwise returns the value of get_build_var
+get_env_or_build_var() {
+    local name="$1"
+    local value
+    if [ -n "${!name}" ]; then
+        value="${!name}"
+        echo "+++++ Received $name=$value +++++" >&2
+    else
+        value=$(get_build_var "$name")
+        echo "+++++ Get var $name=$value +++++" >&2
+    fi
+    printf '%s\n' "$value"
+}
+
 BUILD_UBOOT=false
 BUILD_KERNEL_WITH_CLANG=false
 BUILD_KERNEL=false
@@ -99,27 +114,37 @@ export PATH=$JAVA_HOME/bin:$PATH
 export PATH=$ANDROID_BUILD_TOP/prebuilts/clang/host/linux-x86/clang-r487747c/bin:$PATH
 export CLASSPATH=.:$JAVA_HOME/lib:$JAVA_HOME/lib/tools.jar
 
+if [ "$BUILD_ANDROID" = true ] ; then
 # source environment and chose target product
-BUILD_NUMBER=`get_build_var BUILD_NUMBER`
-BUILD_ID=`get_build_var BUILD_ID`
+BUILD_NUMBER=`get_env_or_build_var BUILD_NUMBER`
+BUILD_ID=`get_env_or_build_var BUILD_ID`
 # only save the version code
-SDK_VERSION=`get_build_var CURRENT_SDK_VERSION`
-UBOOT_DEFCONFIG=`get_build_var PRODUCT_UBOOT_CONFIG`
-KERNEL_VERSION=`get_build_var PRODUCT_KERNEL_VERSION`
-KERNEL_ARCH=`get_build_var PRODUCT_KERNEL_ARCH`
-KERNEL_DEFCONFIG=`get_build_var PRODUCT_KERNEL_CONFIG`
-
-BUILD_AB_IMAGE=`get_build_var BOARD_USES_AB_IMAGE`
-BUILD_GKI=`get_build_var BOARD_BUILD_GKI`
-TARGET_BOARD_PLATFORM=`get_build_var TARGET_BOARD_PLATFORM`
-FLASH_TYPE=`get_build_var BOARD_ROCKCHIP_FLASH_TYPE`
-
-if [ "$KERNEL_DTS" = "" ] ; then
-KERNEL_DTS=`get_build_var PRODUCT_KERNEL_DTS`
+SDK_VERSION=`get_env_or_build_var CURRENT_SDK_VERSION`
+BUILD_AB_IMAGE=`get_env_or_build_var BOARD_USES_AB_IMAGE`
 fi
+
+KERNEL_VERSION=`get_env_or_build_var PRODUCT_KERNEL_VERSION`
 LOCAL_KERNEL_PATH=kernel-$KERNEL_VERSION
+
+if [ "$BUILD_KERNEL" = true ] ; then
+BUILD_GKI=`get_env_or_build_var BOARD_BUILD_GKI`
+KERNEL_ARCH=`get_env_or_build_var PRODUCT_KERNEL_ARCH`
+KERNEL_DEFCONFIG=`get_env_or_build_var PRODUCT_KERNEL_CONFIG`
+if [ "$KERNEL_DTS" = "" ] ; then
+KERNEL_DTS=`get_env_or_build_var PRODUCT_KERNEL_DTS`
+fi
 echo "-------------------KERNEL_VERSION:$KERNEL_VERSION"
 echo "-------------------KERNEL_DTS:$KERNEL_DTS"
+fi
+
+if [ "$BUILD_UBOOT" = true ] ; then
+UBOOT_DEFCONFIG=`get_env_or_build_var PRODUCT_UBOOT_CONFIG`
+fi
+
+if [ "$BUILD_UPDATE_IMG" = true ] ; then
+TARGET_BOARD_PLATFORM=`get_env_or_build_var TARGET_BOARD_PLATFORM`
+FLASH_TYPE=`get_env_or_build_var BOARD_ROCKCHIP_FLASH_TYPE`
+fi
 
 PACK_TOOL_DIR=RKTools/linux/Linux_Pack_Firmware
 IMAGE_PATH=rockdev/Image-$TARGET_PRODUCT
@@ -222,13 +247,15 @@ fi
 cp -rf $KERNEL_DEBUG $OUT/kernel
 fi
 
+if [ "$BUILD_UBOOT" = true ] ; then
 echo "package resoure.img with charger images"
 cd u-boot && ./scripts/pack_resource.sh ../$LOCAL_KERNEL_PATH/resource.img && cp resource.img ../$LOCAL_KERNEL_PATH/resource.img && cd -
 
-IS_VEHICLE=`get_build_var BOARD_ROCKCHIP_VEHICLE`
-LOGO_VEHICLE_PATH=`get_build_var TARGET_DEVICE_DIR`
+IS_VEHICLE=`get_env_or_build_var BOARD_ROCKCHIP_VEHICLE`
+LOGO_VEHICLE_PATH=`get_env_or_build_var TARGET_DEVICE_DIR`
 if [ "$IS_VEHICLE" = true ]; then
 ./$LOGO_VEHICLE_PATH/pack_resource.sh ./$LOCAL_KERNEL_PATH/resource.img && cp resource.img ./$LOCAL_KERNEL_PATH/resource.img
+fi
 fi
 
 # build android
@@ -308,14 +335,21 @@ if [ "$BUILD_ANDROID" = true ] ; then
         fi
     fi
 else # repack boot
+if [ "$BUILD_KERNEL" = true ] ; then
+if [ "$BUILD_GKI" = "true"] ; then
+    make vendorbootimage
+    make vendorbootimage_debug
+else
     make bootimage
     make bootimage_debug
+fi
+fi
 fi
 
 if [ "$BUILD_OTA" != true ] ; then
 	# mkimage.sh
 	echo "make and copy android images"
-	./mkimage.sh
+	PRODUCT_KERNEL_ARCH=$KERNEL_ARCH PRODUCT_KERNEL_PATH=$LOCAL_KERNEL_PATH BOARD_BUILD_GKI=$BUILD_GKI ./mkimage.sh
 	if [ $? -eq 0 ]; then
 		echo "Make image ok!"
 	else
