@@ -195,6 +195,8 @@ fi
 fi
 
 # build rvcam driver
+export BOARD_ROCKCHIP_VEHICLE=`get_build_var BOARD_ROCKCHIP_VEHICLE`
+export BOARD_ROCKCHIP_VEHICLE_MOS=`get_build_var BOARD_ROCKCHIP_VEHICLE_MOS`
 LOCAL_EXT_RVCAM_DRIVER_PATH=$PROJECT_TOP/hardware/rockchip/rvcam/drivers
 if [ -d $LOCAL_EXT_RVCAM_DRIVER_PATH ]; then
 echo "Start build exteranl rvcam driver"
@@ -209,6 +211,8 @@ else
     # exit 1
 fi
 fi
+unset BOARD_ROCKCHIP_VEHICLE
+unset export BOARD_ROCKCHIP_VEHICLE_MOS
 
 if [ "$KERNEL_ARCH" = "arm64" ]; then
     KERNEL_DEBUG=$LOCAL_KERNEL_PATH/arch/arm64/boot/Image
