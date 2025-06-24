@@ -23,6 +23,14 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 endif
 endif
 
+# GRF enable:  sys_core = empty
+# GRF disable: sys_core = gms
+$(call grf-skip-var, PRODUCT_BUILD_GMS_SYS_CORE, $(BUILD_WITH_GOOGLE_MARKET))
+
+# GRF enable:  vnd_core = true
+# GRF disable: vnd_core = gms
+$(call grf-override-var, PRODUCT_BUILD_GMS_VND_CORE, $(BUILD_WITH_GOOGLE_MARKET))
+
 # GRF Build
 # Skip building system/system_ext/product
 ifeq ($(PRODUCT_BUILDING_GRF), true)
@@ -686,6 +694,7 @@ else ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),atv)
   $(call inherit-product, device/rockchip/common/modules/rockchip_apps_box.mk)
 
 else # tablet
+ifneq ($(strip $(PRODUCT_BUILDING_GRF)),true)
   PRODUCT_PACKAGES += \
         SoundRecorder
 ifneq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)),true)
@@ -697,7 +706,8 @@ $(call inherit-product, device/rockchip/common/modules/rockchip_apps.mk)
 
 # Setup brightness for AOSP devices
 DEVICE_PACKAGE_OVERLAYS += device/rockchip/common/overlay_brightness
-endif
+endif # GMS Express
+endif # GRF disable
 endif # tablet without GMS-Express
 
 # By default, enable zram; experiment can toggle the flag,

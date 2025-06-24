@@ -21,7 +21,7 @@ ifeq ($(strip $(PRODUCT_HAVE_OPTEE)),true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
 
-ifeq ($(strip $(BUILD_WITH_GOOGLE_MARKET)),true)
+ifeq ($(strip $(PRODUCT_BUILD_GMS_VND_CORE)),true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml \
     frameworks/native/data/etc/android.hardware.device_unique_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.device_unique_attestation.xml

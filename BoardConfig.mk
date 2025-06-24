@@ -13,6 +13,33 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+# Skip this key value if PRODUCT_BUILDING_GRF is true
+define grf-skip-var
+  $(if $(filter true,$(PRODUCT_BUILDING_GRF)),, \
+    $(eval grf_key := $(strip $(1))) \
+    $(if $(grf_mark.$(grf_key)),, \
+      $(eval $(grf_key) := $(strip $(2))) \
+      $(eval grf_mark.$(grf_key) := $(strip $(2))) \
+      $(eval grf_set_history += $(grf_key)) \
+    ) \
+  )
+endef
+
+# Set key=true if PRODUCT_BUILDING_GRF is true,
+# Set key=value if PRODUCT_BUILDING_GRF is false
+define grf-override-var
+  $(eval grf_key := $(strip $(1)))
+  $(eval grf_value := $(strip $(2)))
+  $(if $(filter true,$(PRODUCT_BUILDING_GRF)), \
+    $(if $(grf_mark.$(grf_key)),, \
+      $(eval $(grf_key) := true) \
+      $(eval grf_mark.$(grf_key) := true) \
+      $(eval grf_set_history += $(grf_key)) \
+    ), \
+    $(eval $(grf_key) := $(grf_value)) \
+  )
+endef
+
 #binder protocol(8)
 TARGET_USES_64_BIT_BINDER := true
 TARGET_BOARD_PLATFORM ?= rk3288
