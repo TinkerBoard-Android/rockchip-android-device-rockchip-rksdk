@@ -69,3 +69,6 @@ allow system_app sysfs_rpmsg_device:file r_file_perms;
 allow system_app sysfs_rpmsg_device:dir { search read open getattr };
 allow system_app sysfs_rpmsg_device:lnk_file r_file_perms;
 allow system_app device:dir { search read open getattr };
+
+allow system_app debugfs_gpu_mem:file r_file_perms;
+allow system_app debugfs_gpu_mem:dir r_dir_perms;
