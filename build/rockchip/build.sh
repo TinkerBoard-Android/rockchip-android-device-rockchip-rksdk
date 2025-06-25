@@ -114,6 +114,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 export PATH=$ANDROID_BUILD_TOP/prebuilts/clang/host/linux-x86/clang-r487747c/bin:$PATH
 export CLASSPATH=.:$JAVA_HOME/lib:$JAVA_HOME/lib/tools.jar
 
+# GRF
+PRODUCT_BUILDING_GRF=`get_env_or_build_var PRODUCT_BUILDING_GRF`
+
 if [ "$BUILD_ANDROID" = true ] ; then
 # source environment and chose target product
 BUILD_NUMBER=`get_env_or_build_var BUILD_NUMBER`
@@ -219,6 +222,9 @@ else
 fi
 fi
 
+if [ "$PRODUCT_BUILDING_GRF" = true ] ; then
+    echo "Skip building rvcam on GRF..."
+else
 # build rvcam driver
 export BOARD_ROCKCHIP_VEHICLE=`get_build_var BOARD_ROCKCHIP_VEHICLE`
 export BOARD_ROCKCHIP_VEHICLE_MOS=`get_build_var BOARD_ROCKCHIP_VEHICLE_MOS`
@@ -236,6 +242,7 @@ else
     # exit 1
 fi
 fi
+fi # GRF
 unset BOARD_ROCKCHIP_VEHICLE
 unset export BOARD_ROCKCHIP_VEHICLE_MOS
 
@@ -247,7 +254,7 @@ fi
 cp -rf $KERNEL_DEBUG $OUT/kernel
 fi
 
-if [ "$BUILD_UBOOT" = true ] ; then
+if [ "$BUILD_KERNEL" = true ] ; then
 echo "package resoure.img with charger images"
 cd u-boot && ./scripts/pack_resource.sh ../$LOCAL_KERNEL_PATH/resource.img && cp resource.img ../$LOCAL_KERNEL_PATH/resource.img && cd -
 
@@ -323,16 +330,23 @@ if [ "$BUILD_ANDROID" = true ] ; then
         cp $OUT/$INTERNAL_OTA_PACKAGE_TARGET $IMAGE_PATH/
         cp $OUT/$INTERNAL_OTA_PACKAGE_OBJ_TARGET $IMAGE_PATH/
     else # regular build without OTA
+      if [ "$PRODUCT_BUILDING_GRF" = true ] ; then
+        echo "start build grf target file"
+        rm -rf out/dist
+        make installclean
+        make dist
+      else
         echo "start build android"
         make installclean
         make -j$BUILD_JOBS
-        # check the result of make
-        if [ $? -eq 0 ]; then
-            echo "Build android ok!"
-        else
-            echo "Build android failed!"
-            exit 1
-        fi
+      fi
+      # check the result of make
+      if [ $? -eq 0 ]; then
+          echo "Build android ok!"
+      else
+          echo "Build android failed!"
+          exit 1
+      fi
     fi
 else # repack boot
 if [ "$BUILD_KERNEL" = true ] ; then
@@ -344,8 +358,9 @@ else
     make bootimage_debug
 fi
 fi
-fi
+fi # Android
 
+if [ "$PRODUCT_BUILDING_GRF" != true ] ; then
 if [ "$BUILD_OTA" != true ] ; then
 	# mkimage.sh
 	echo "make and copy android images"
@@ -356,6 +371,7 @@ if [ "$BUILD_OTA" != true ] ; then
 		echo "Make image failed!"
 		exit 1
 	fi
+fi
 fi
 
 if [ "$BUILD_UPDATE_IMG" = true ] ; then
