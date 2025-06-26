@@ -898,3 +898,5 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Wifi
 $(call inherit-product, device/rockchip/common/modules/wifi.mk)
 
+# memtrack
+$(call inherit-product, hardware/rockchip/libmemtrack/libmemtrack.mk)
