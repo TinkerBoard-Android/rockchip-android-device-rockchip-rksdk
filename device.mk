@@ -34,6 +34,16 @@ $(call grf-override-var, PRODUCT_BUILD_GMS_VND_CORE, $(BUILD_WITH_GOOGLE_MARKET)
 # GRF Build
 # Skip building system/system_ext/product
 ifeq ($(PRODUCT_BUILDING_GRF), true)
+  ifdef PRODUCT_SHIPPING_API_LEVEL_OVERRIDE
+    override PRODUCT_SHIPPING_API_LEVEL := $(PRODUCT_SHIPPING_API_LEVEL_OVERRIDE)
+  endif
+  ifdef BOARD_SUPER_PARTITION_SIZE_OVERRIDE
+    override BOARD_SUPER_PARTITION_SIZE := $(BOARD_SUPER_PARTITION_SIZE_OVERRIDE)
+  endif
+  ifdef BOARD_BUILD_GKI_OVERRIDE
+    override BOARD_BUILD_GKI := $(BOARD_BUILD_GKI_OVERRIDE)
+  endif
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_vendor.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/default_art_config.mk)
 TARGET_SKIP_OTA_PACKAGE := true
