@@ -12,6 +12,3 @@ allow priv_app vr_manager_service:service_manager find;
 
 binder_call(priv_app, zygote)
 rw_rockchip_graphic_device(priv_app)
-
-allow priv_app debugfs_gpu_mem:file r_file_perms;
-allow priv_app debugfs_gpu_mem:dir r_dir_perms;

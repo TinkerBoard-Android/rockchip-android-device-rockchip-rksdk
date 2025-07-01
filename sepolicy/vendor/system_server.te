@@ -35,6 +35,3 @@ get_prop(system_server, vendor_base_prop)
 get_prop(system_server, vendor_system_public_prop)
 get_prop(system_server, vendor_security_patch_level_prop)
 get_prop(system_server, qemu_sf_lcd_density_prop)
-
-allow system_server debugfs_gpu_mem:file r_file_perms;
-allow system_server debugfs_gpu_mem:dir r_dir_perms;
