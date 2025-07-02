@@ -350,7 +350,7 @@ if [ "$BUILD_ANDROID" = true ] ; then
     fi
 else # repack boot
 if [ "$BUILD_KERNEL" = true ] ; then
-if [ "$BUILD_GKI" = "true"] ; then
+if [ "$BUILD_GKI" = true ] ; then
     make vendorbootimage
     make vendorbootimage_debug
 else
