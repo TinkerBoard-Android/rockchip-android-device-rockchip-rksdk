@@ -25,9 +25,11 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     Settings \
     SoundRecorder
 
+ifeq ($(filter rk3576 box, $(TARGET_BOARD_PLATFORM) $(TARGET_BOARD_PLATFORM_PRODUCT)),)
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.boot-dex2oat-threads=4 \
     dalvik.vm.dex2oat-threads=4
+endif
 
 # Task profile
 PRODUCT_PACKAGES += vendor_cgroups.json
