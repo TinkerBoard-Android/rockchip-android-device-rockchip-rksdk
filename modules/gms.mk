@@ -60,18 +60,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
   # add this for zerotouch warpper.
   #$(call inherit-product, vendor/rockchip/common/gms/zerotouch.mk)
   $(call inherit-product, vendor/rockchip/common/gms/gms.mk)
-
-#GOOGLE EXPRESS PLUS CONFIGURATION
-ifeq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)),true)
-PRODUCT_COPY_FILES += \
-    vendor/rockchip/common/gms-express.xml:system/etc/sysconfig/gms-express.xml
-
-$(call inherit-product, vendor/partner_gms/express/express_plus_configs.mk)
-endif
 endif
 
 # GMS vendor
-ifeq ($(strip $(PRODUCT_BUILD_GMS_VND_CORE)), true)
+ifeq ($(strip $(BUILD_WITH_GOOGLE_MARKET)), true)
 # RKP service
 $(call inherit-product, hardware/rockchip/keymaster4/rockchip_rkp_service/rockchip_rkp_service.mk)
 
@@ -79,13 +71,21 @@ $(call inherit-product, hardware/rockchip/keymaster4/rockchip_rkp_service/rockch
     $(error Missing Widevine repository! \
     Please refer to RKDocs/android/Rockchip_User_Guide_Android_GMS_Configuration_CN.pdf integrate vendor/widevine)
   endif
-  ifeq ($(strip $(TARGET_BUILD_VARIANT)), user)
-    ifneq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)),true)
+
+  ifeq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)), true)
+    $(call inherit-product, vendor/partner_gms/express/express_plus_configs.mk)
+    PRODUCT_COPY_FILES += \
+      vendor/rockchip/common/gms-express.xml:system/etc/sysconfig/gms-express.xml
+  else
+    ifeq ($(strip $(TARGET_BUILD_VARIANT)), user)
       $(warning ****************************************)
       $(error Please note that all your apps MUST be able to get permissions, Otherwise android cannot boot!)
       $(warning After confirming your apps, please remove the above error line!)
       $(warning ****************************************)
-    endif
+    endif # TARGET_BUILD_VARIANT
+  endif # BUILD_WITH_GOOGLE_GMS_EXPRESS
+
+  ifeq ($(strip $(TARGET_BUILD_VARIANT)), user)
     # Enforce privapp-permissions whitelist only for user build.
     PRODUCT_PROPERTY_OVERRIDES += \
       ro.control_privapp_permissions=enforce
@@ -103,7 +103,7 @@ endif
   $(call inherit-product-if-exists, vendor/widevine/widevine.mk)
 endif
 
-ifneq ($(filter true yes, $(PRODUCT_BUILD_GMS_VND_CORE) $(PRODUCT_USE_PREBUILT_GTVS)),)
+ifneq ($(filter true yes, $(BUILD_WITH_GOOGLE_MARKET) $(PRODUCT_USE_PREBUILT_GTVS)),)
   PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.opengles.deqp.level-2022-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level-2022-03-01.xml
   ifeq ($(strip $(TARGET_ARCH)), arm64)

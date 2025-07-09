@@ -27,10 +27,6 @@ endif
 # GRF disable: sys_core = gms
 $(call grf-skip-var, PRODUCT_BUILD_GMS_SYS_CORE, $(BUILD_WITH_GOOGLE_MARKET))
 
-# GRF enable:  vnd_core = true
-# GRF disable: vnd_core = gms
-$(call grf-override-var, PRODUCT_BUILD_GMS_VND_CORE, $(BUILD_WITH_GOOGLE_MARKET))
-
 # GRF Build
 # Skip building system/system_ext/product
 ifeq ($(PRODUCT_BUILDING_GRF), true)
@@ -42,6 +38,12 @@ ifeq ($(PRODUCT_BUILDING_GRF), true)
   endif
   ifdef BOARD_BUILD_GKI_OVERRIDE
     override BOARD_BUILD_GKI := $(BOARD_BUILD_GKI_OVERRIDE)
+  endif
+  ifdef BUILD_WITH_GOOGLE_MARKET_OVERRIDE
+    override BUILD_WITH_GOOGLE_MARKET := $(BUILD_WITH_GOOGLE_MARKET_OVERRIDE)
+  endif
+  ifdef BUILD_WITH_GOOGLE_GMS_EXPRESS_OVERRIDE
+    override BUILD_WITH_GOOGLE_GMS_EXPRESS := $(BUILD_WITH_GOOGLE_GMS_EXPRESS_OVERRIDE)
   endif
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_vendor.mk)
