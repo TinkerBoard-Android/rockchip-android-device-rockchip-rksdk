@@ -66,6 +66,16 @@ PRODUCT_PACKAGES += \
     group_product \
     selinux_policy_product \
     init.environ.rc
+
+# Generate RockchipOverlayFrameworkRes_***.apk for GRF+SSI firmware
+PRODUCT_PACKAGES += \
+    RockchipOverlayFrameworkRes_common \
+    RockchipOverlayFrameworkRes_$(TARGET_BOARD_PLATFORM)
+ifeq ($(strip $(BUILD_WITH_GO_OPT)), true)
+PRODUCT_PACKAGES += \
+    RockchipOverlayFrameworkRes_common_go
+endif
+
 else # Normal build
 PRODUCT_AAPT_CONFIG ?= normal large xlarge hdpi tvdpi xhdpi xxhdpi
 PRODUCT_AAPT_PREF_CONFIG ?= xhdpi
