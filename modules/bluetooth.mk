@@ -28,7 +28,7 @@ PRODUCT_PACKAGES += \
 
 
 # Set supported Bluetooth profiles to enabled
-PRODUCT_PRODUCT_PROPERTIES += \
+PRODUCT_VENDOR_PROPERTIES += \
 	bluetooth.profile.asha.central.enabled?=true \
 	bluetooth.profile.a2dp.source.enabled?=true \
 	bluetooth.profile.avrcp.target.enabled?=true \
