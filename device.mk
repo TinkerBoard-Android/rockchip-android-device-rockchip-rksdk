@@ -880,14 +880,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.sf.color_saturation=1.0
 
+# property settings for rockit player
 ifneq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), box)
     # enable retriever during video playing
-    PRODUCT_PRODUCT_PROPERTIES += \
+    PRODUCT_VENDOR_PROPERTIES += \
         rt_retriever_enable=1 \
         rt_player_mem_policy=3
 
     ifneq ($(filter rk3576, $(TARGET_BOARD_PLATFORM)), )
-        PRODUCT_PRODUCT_PROPERTIES += \
+        PRODUCT_VENDOR_PROPERTIES += \
             rt_vdec_fbc_min_stride=4096
     endif
 endif
