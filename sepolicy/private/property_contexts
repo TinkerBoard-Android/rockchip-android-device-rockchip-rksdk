@@ -71,5 +71,11 @@ sys.hwc.                                 u:object_r:debug_prop:s0
 # RkAuth
 persist.sys.rk.auth.                     u:object_r:debug_prop:s0
 
+
+# Rockit
+rt_retriever_enable                      u:object_r:debug_prop:s0
+rt_player_mem_policy                     u:object_r:debug_prop:s0
+rt_vdec_fbc_min_stride                   u:object_r:debug_prop:s0
+
 # for mos
 ro.rockchip.vehicle.mos                 u:object_r:debug_prop:s0
