@@ -33,6 +33,22 @@ g_cfa_support_platforms = {
     'OPM133C1': RkCfaPlatformInfo('OPM133C1', 10, [[2, 3],[1, 0]], False, [[0, 0, 0, 4, 4], [1, 2, 2, 2, 1]], 16),
     }
 
+class RkCfaPatternInfo:
+    def __init__(self, name, enum_idx, pattern, ed_coefs=[[0, 0, 7], [2, 4, 1]], ed_factor=16):
+        self.name = name
+        self.enum_idx = enum_idx
+        self.pattern = np.array(pattern)
+        self.ed_coefs = np.array(ed_coefs)
+        self.ed_factor = ed_factor
+
+g_cfa_support_patterns = {
+    'GRAY':             RkCfaPatternInfo('COMMON',        0x0000, [[4, 4, 4], [4, 4, 4], [4, 4, 4]], [[0, 0, 7], [2, 4, 1]], 16),
+    '3X3_RGBGBRBRG':    RkCfaPatternInfo('3X3_RGBGBRBRG', 0x1000, [[0, 1, 2], [1, 2, 0], [2, 0, 1]], [[0, 0, 3], [7, 0, 5]], 16),
+    '3X3_GBRBRGRGB':    RkCfaPatternInfo('3X3_GBRBRGRGB', 0x1001, [[1, 2, 0], [2, 0, 1], [0, 1, 2]], [[0, 0, 3], [7, 0, 5]], 16),
+    '3x3_RBGGRBBGR':    RkCfaPatternInfo('3x3_RBGGRBBGR', 0x1002, [[0, 2, 1], [1, 0, 2], [2, 1, 0]], [[0, 0, 4], [0, 4, 7]], 16),
+    '2x2_BWGR':         RkCfaPatternInfo('2x2_BWGR',      0x2000, [[2, 3],[1, 0]], [[0, 0, 0, 4, 4], [1, 2, 2, 2, 1]], 16),
+    '2x2_RGWB':         RkCfaPatternInfo('2x2_RGWB',      0x2001, [[0, 1],[3, 2]], [[0, 0, 0, 4, 4], [1, 2, 2, 2, 1]], 16),
+}
 
 def dither_ec(img: np.ndarray, ed_coefs, ed_factor, target_bit=4):
     step = 255 / ((1 << target_bit) - 1)
@@ -79,23 +95,23 @@ def dither_ec(img: np.ndarray, ed_coefs, ed_factor, target_bit=4):
     return img
 
 
-def c2p_input2pattern(img: np.ndarray, platform: str, dither8to4=True):
+def c2p_input2pattern(img: np.ndarray, pattern: str, dither8to4=True):
     '''
     color/gray image to pattern image
     support image format: rgba(U8C4), rgb(U8C3), gray(U8C1)
     return pattern image(U8C1) with the low 4bits cleared
     '''
 
-    if platform in g_cfa_support_platforms:
-        pf_info = g_cfa_support_platforms[platform]
+    if pattern in g_cfa_support_patterns:
+        pf_info = g_cfa_support_patterns[pattern]
     else:
-        print(f'Error: platform {platform} is not supported!')
+        print(f'Error: pattern {pattern} is not supported!')
         return None
 
     H, W, C = img.shape[0], img.shape[1], img.shape[2]
     PH, PW = pf_info.pattern.shape[0], pf_info.pattern.shape[1]
 
-    # COMMON(grayscale) platform
+    # COMMON(grayscale) pattern
     if pf_info.name == 'COMMON':
         if C == 1:
             dst = img.copy()
@@ -104,7 +120,7 @@ def c2p_input2pattern(img: np.ndarray, platform: str, dither8to4=True):
             dst = np.round(dst).astype(np.uint8)
 
     # 2x2 RGBW CFA pattern
-    elif pf_info.name in ['OPM103E5', 'OPM133C1']:
+    elif pf_info.name.startswith('2x2'):
         assert(PH == 2 and PW == 2)
         assert(np.max(pf_info.pattern) <= 3)
         white = np.min(img, axis=2)
@@ -136,13 +152,13 @@ if __name__ == '__main__':
     if len(sys.argv) > 2:
         try:
             img = Image.open(sys.argv[1])
-            platform = sys.argv[2]
+            pattern = sys.argv[2]
             dither8to4 = int(sys.argv[3]) if len(sys.argv) > 3 else 1
-            dst = c2p_input2pattern(np.array(img), platform, dither8to4)
+            dst = c2p_input2pattern(np.array(img), pattern, dither8to4)
             outfile = sys.argv[4] if len(sys.argv) > 4 else 'output.png'
             Image.fromarray(dst, mode='L').save(outfile)
             print(f'save result to {outfile}.')
         except Exception as err:
             print(f'Error: {err}!')
     else:
-        print(f'Usage: python {__file__} <input_image> <platform_name> [dither8to4]')
+        print(f'Usage: python {__file__} <input_image> <pattern_name> [dither8to4]')

@@ -21,14 +21,34 @@ def ALIGN(x, y):
     return (x + y - 1) & ~(y - 1)
 
 cfa_support_platforms = {
-    0: "COMMON",
-    1: "EC060KC1",
-    4: "EC070KC1",
-    6: "EC078KH6",
-    7: "EC103KH3",
-    9: "OPM103E5",
+    0:  "GRAY",
+    1:  "EC060KC1",
+    4:  "EC070KC1",
+    6:  "EC078KH6",
+    7:  "EC103KH3",
+    9:  "OPM103E5",
     10: "OPM133C1",
+    0x1000: "3X3_RGBGBRBRG",
+    0x1001: "3X3_GBRBRGRGB",
+    0x1002: "3x3_RBGGRBBGR",
+    0x2000: "2x2_BWGR",
+    0x2001: "2x2_RGWB"
 }
+
+def cfa_support_platform_by_index(idx):
+    if idx == 1:
+        return cfa_support_platforms[0x1000]
+    elif idx == 4 or idx == 6:
+        return cfa_support_platforms[0x1001]
+    elif idx == 7:
+        return cfa_support_platforms[0x1002]
+    elif idx == 9 or idx == 10:
+        return cfa_support_platforms[0x2000]
+    elif idx in cfa_support_platforms:
+        return cfa_support_platforms[idx]
+    else:
+        print("unsupport panel color: {}({}), choose default panel color: {}".format(idx, hex(idx), cfa_support_platforms[0]))
+        return cfa_support_platforms[0]
 
 class logo_type(IntEnum):
     EINK_LOGO_RESET = 0
@@ -103,6 +123,18 @@ def write_aligned(f, data):
     f.write(data)
     f.write(padding)
 
+def int_or_hex(value):
+    try:
+        return int(value)
+    except ValueError:
+        if value.startswith('0x') or value.startswith('0X'):
+            try:
+                return int(value, 16)
+            except ValueError:
+                raise argparse.ArgumentTypeError("Invalid integer or hex value: {}".format(value))
+        else:
+            raise argparse.ArgumentTypeError("Invalid integer or hex value: {}".format(value))
+
 def parse_args():
     global logo_pic, screen_w, screen_h, logo_o, logo_w, logo_h, out_file, platform
 
@@ -115,7 +147,7 @@ def parse_args():
     parser.add_argument("--screen-width", type=int, help="Set the width of screen", default=screen_w)
     parser.add_argument("--screen-height", type=int, help="Set the height of screen", default=screen_h)
     parser.add_argument("--output", type=str, help="Output logo.img to given path", default=out_file)
-    parser.add_argument("--platform", type=int, help="Set platform name", default=0)
+    parser.add_argument("--platform", type=int_or_hex, help="Set platform name", default=0)
     args = parser.parse_args()
 
     if (os.path.exists(args.uboot_logo) == False):
@@ -150,7 +182,11 @@ def parse_args():
     else:
         logo_w, logo_h = screen_w, screen_h
     out_file = args.output
-    platform = cfa_support_platforms[args.platform]
+    out_dir = os.path.abspath(os.path.dirname(out_file))
+    if not os.path.exists(out_dir):
+        os.makedirs(out_dir)
+    out_file = os.path.join(out_dir, os.path.basename(out_file))
+    platform = cfa_support_platform_by_index(args.platform)
 
 if __name__ == "__main__":
     parse_args()
@@ -176,7 +212,7 @@ if __name__ == "__main__":
 
             logo_part_header = create_logo_part_header("RKEL", total_size, screen_w, screen_h, logo_count, version)
 
-            print("screen_width:", screen_w, "screen_height:", screen_h, "output_path:", out_file, "platform:", platform)
+            print("screen_width:", screen_w, "screen height:", screen_h, "output path:", out_file, "panel color:", platform)
 
         print("type: {type}, offset: {offset}, size: {size}".format(type=type.name, offset=data_offset, size=data_size))
         grayscale_headers.append(create_grayscale_header("GR04", 0, 0, screen_w, screen_h, type, data_offset, data_size))
@@ -208,3 +244,4 @@ if __name__ == "__main__":
             print(type, path, len(binary))
             write_aligned(f, binary)
             print("pack {type}: {path} success".format(type=type.name, path=path))
+    print("pack logo to {} success".format(out_file))
