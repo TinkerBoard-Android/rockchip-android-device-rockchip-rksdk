@@ -30,5 +30,7 @@ PRODUCT_KERNEL_CONFIG := rockchip_defconfig android-14.config
 ifeq ($(TARGET_BUILD_VARIANT), user)
 PRODUCT_KERNEL_CONFIG += non_debuggable.config
 endif
+ifeq ($(filter atv box, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
 PRODUCT_KERNEL_CONFIG += $(TARGET_BOARD_PLATFORM).config
+endif
 endif
