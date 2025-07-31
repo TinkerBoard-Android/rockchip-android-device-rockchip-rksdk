@@ -67,6 +67,10 @@ PRODUCT_PACKAGES += \
     selinux_policy_product \
     init.environ.rc
 
+PRODUCT_PACKAGES += \
+    product_sepolicy_and_mapping.sha256 \
+    precompiled_sepolicy.product_sepolicy_and_mapping.sha256
+
 # Generate RockchipOverlayFrameworkRes_***.apk for GRF+SSI firmware
 PRODUCT_PACKAGES += \
     RockchipOverlayFrameworkRes_common \
