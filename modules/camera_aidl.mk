@@ -99,3 +99,6 @@ ifeq ($(BOARD_ENABLE_AICAMERA_PRODUCT),true)
 	RKCamera \
 	libOpenCL-system
 endif
+
+#RKCamera configurations
+$(call soong_config_set,camera_rockchip,ai_camera_enabled,$(BOARD_ENABLE_AICAMERA_PRODUCT))
