@@ -51,6 +51,17 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/default_art_config.mk)
 TARGET_SKIP_OTA_PACKAGE := true
 TARGET_SKIP_OTATOOLS_PACKAGE := true
 
+# Additional settings used in GRF+SSI firmware
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.apex.updatable=true \
+    ro.carrier?=unknown \
+    ro.config.alarm_alert?=Alarm_Classic.ogg \
+    ro.config.notification_sound?=OnTheHunt.ogg \
+    ro.config.ringtone?=Ring_Synth_04.ogg \
+    ro.logd.size.stats=64K \
+    ro.zygote?=zygote32 \
+    log.tag.stats_log=I
+
 # Base system for dist packages
 PRODUCT_PACKAGES += \
     fs_config_dirs_system \
