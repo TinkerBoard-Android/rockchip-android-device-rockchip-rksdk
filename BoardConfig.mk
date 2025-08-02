@@ -99,15 +99,6 @@ BOARD_TWRP_ENABLE ?= false
 # Android T requires thermal HAL.
 BOARD_ROCKCHIP_THERMAL ?= true
 
-ifeq ($(PRODUCT_BUILDING_GRF), true)
-  ifdef BOARD_AVB_ENABLE_OVERRIDE
-    override BOARD_AVB_ENABLE := $(BOARD_AVB_ENABLE_OVERRIDE)
-  endif
-  ifdef BOARD_BUILD_GKI_OVERRIDE
-    override BOARD_BUILD_GKI := $(BOARD_BUILD_GKI_OVERRIDE)
-  endif
-endif
-
 ifeq ($(PRODUCT_FS_COMPRESSION), 1)
 include device/rockchip/common/build/rockchip/F2fsCompression.mk
 endif
