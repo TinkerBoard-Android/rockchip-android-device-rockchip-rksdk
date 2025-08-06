@@ -682,6 +682,7 @@ ifeq ($(strip $(PRODUCT_USE_PREBUILT_GTVS)), yes)
        device/google/atv/Generic.kl:system/usr/keylayout/Generic.kl
 
 endif
+
   $(call inherit-product, device/rockchip/common/modules/rockchip_apps_box.mk)
 else ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),atv)
   PRODUCT_PROPERTY_OVERRIDES += \
@@ -909,3 +910,6 @@ $(call inherit-product, device/rockchip/common/modules/wifi.mk)
 
 # memtrack
 $(call inherit-product, hardware/rockchip/libmemtrack/libmemtrack.mk)
+
+# remote control
+$(call inherit-product, device/rockchip/common/modules/focus.mk)
