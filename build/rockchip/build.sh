@@ -1,7 +1,7 @@
 #!/bin/bash
 usage()
 {
-    echo "USAGE: [-U] [-CK] [-A] [-p] [-o] [-u] [-S] [-v VERSION_NAME]  "
+    echo "USAGE: [-U] [-CK] [-A] [-p] [-o] [-u] [-S] [-v VERSION_NAME] [-R ROLLBACK] "
     echo "No ARGS means use default build option                  "
     echo "WHERE: -U = build uboot                                 "
     echo "       -C = build kernel with Clang                     "
@@ -15,9 +15,10 @@ usage()
     echo "       -V = build version    "
     echo "       -J = build jobs    "
     echo "       -S = spl-new    "
+    echo "       -R = --version-uboot 1 --rollback-index-uboot 1   "
     exit 1
 }
-
+source build/envsetup.sh >/dev/null
 # Returns the value of ENV if set,
 # Otherwise returns the value of get_build_var
 get_env_or_build_var() {
@@ -44,12 +45,14 @@ KERNEL_DTS=""
 BUILD_VERSION=""
 BUILD_JOBS=16
 NEW_SPL=""
+ANTI_ROLLBACK=""
 
 BUILD_VARIANT=$TARGET_BUILD_VARIANT
 TARGET_PRODUCT=$TARGET_PRODUCT
+AVB_ENABLE=`get_env_or_build_var BOARD_AVB_ENABLE`
 
 # check pass argument
-while getopts "USCKABpouv:d:V:J:" arg
+while getopts "USCKABpouv:d:V:J:R:" arg
 do
     case $arg in
         U)
@@ -101,6 +104,12 @@ do
 	S)
             NEW_SPL="--spl-new"
             ;;
+	R)
+	    if [ "$AVB_ENABLE" = true ] ; then
+	    echo "will anti-rollback because of avb enable"
+	    ANTI_ROLLBACK=$OPTARG
+	    fi
+	    ;;
         ?)
             usage ;;
     esac
@@ -164,9 +173,9 @@ export STUB_PATCH_PATH=$STUB_PATH/PATCHES
 # build uboot
 if [ "$BUILD_UBOOT" = true ] ; then
 echo "start build uboot: $UBOOT_DEFCONFIG"
-cd u-boot && make clean &&  make mrproper &&  make distclean && make $UBOOT_DEFCONFIG && ./make.sh $NEW_SPL && cd -
+cd u-boot && make clean &&  make mrproper &&  make distclean && make $UBOOT_DEFCONFIG && ./make.sh $NEW_SPL $ANTI_ROLLBACK && cd -
 if [ $? -eq 0 ]; then
-    echo "Build uboot ok! $NEW_SPL"
+    echo "Build uboot ok! $NEW_SPL $ANTI_ROLLBACK"
 else
     echo "Build uboot failed!"
     exit 1
