@@ -350,10 +350,15 @@ $(call inherit-product, device/rockchip/common/modules/recovery.mk)
 # rknn modules
 $(call inherit-product, device/rockchip/common/modules/rknn.mk)
 
-# Power AIDL
+# Power AIDL, old one
 PRODUCT_PACKAGES += \
     android.hardware.power \
     android.hardware.power-service.rockchip
+
+# Rockchip power extensions apex
+# the new one
+PRODUCT_PACKAGES += \
+    com.rockchip.power_ext
 
 PRODUCT_PACKAGES += \
     akmd
