@@ -203,6 +203,8 @@ $(call inherit-product, device/rockchip/common/modules/build_dm.mk)
 $(call inherit-product, device/rockchip/common/modules/graphics.mk)
 # PCBA tools
 $(call inherit-product, device/rockchip/common/modules/pcba.mk)
+# Audio sonic
+$(call inherit-product, device/rockchip/common/modules/sonic.mk)
 # Optee
 $(call inherit-product, device/rockchip/common/modules/optee.mk)
 # Check optee
