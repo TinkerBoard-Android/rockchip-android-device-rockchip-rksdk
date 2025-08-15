@@ -89,6 +89,8 @@ ifeq ($(PRODUCT_HAVE_EPTZ),true)
 PRODUCT_VENDOR_PROPERTIES += vendor.camera.eptz.mode=1
 endif
 
+$(call soong_config_set,camera_rockchip,camera_aidl_version,$(CAMERA_AIDL_VERSION))
+
 #cpu faceDetection
 PRODUCT_PACKAGES += \
 	libcam_facedetection
