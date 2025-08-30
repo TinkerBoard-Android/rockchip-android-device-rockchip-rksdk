@@ -180,7 +180,7 @@ endif
 # SDK Version
 ifneq ($(filter atv box, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_MS_RKR2
+    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_MS_RKR3
 else
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_RKR7
