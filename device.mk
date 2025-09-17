@@ -72,9 +72,6 @@ PRODUCT_PACKAGES += \
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
-# Prebuild apps
-$(call inherit-product, device/rockchip/common/modules/preinstall.mk)
-
 # Inherit product config
 ifeq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), atv)
   $(call inherit-product, device/google/atv/products/atv_base.mk)
@@ -203,6 +200,8 @@ $(call inherit-product, device/rockchip/common/modules/build_dm.mk)
 $(call inherit-product, device/rockchip/common/modules/graphics.mk)
 # PCBA tools
 $(call inherit-product, device/rockchip/common/modules/pcba.mk)
+# Prebuild apps
+$(call inherit-product, device/rockchip/common/modules/preinstall.mk)
 # Audio sonic
 $(call inherit-product, device/rockchip/common/modules/sonic.mk)
 # Optee
