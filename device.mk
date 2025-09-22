@@ -923,3 +923,9 @@ $(call inherit-product, hardware/rockchip/libmemtrack/libmemtrack.mk)
 
 # remote control
 $(call inherit-product, device/rockchip/common/modules/focus.mk)
+
+#for pc_mode
+ifeq ($(strip $(BOARD_ENABLE_PC_MODE)), true)
+$(call inherit-product, device/rockchip/common/modules/pc_mode.mk)
+endif
+
