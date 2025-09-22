@@ -291,3 +291,7 @@
 /vendor/bin/init\.box_early\.sh                                         u:object_r:init-box_early-sh_exec:s0
 # For cached
 /data/vendor/vendorstorage(/.*)?                u:object_r:vendor_storage_data_file:s0
+
+#for pc_mode
+/vendor/media(/.*)?             u:object_r:same_process_hal_file:s0
+
