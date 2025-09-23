@@ -233,6 +233,10 @@ ifeq ($(strip $(BOARD_RKAI_SUPPORT)), true)
     #BOARD_USES_LIBSVEP_MEMC := true
 endif
 
+ifeq ($(strip $(BOARD_RK1820_SUPPORT)), true)
+    $(call inherit-product, device/rockchip/common/modules/rk182x.mk)
+endif
+
 ifeq ($(strip $(BOARD_VENDOR_STORAGE_SERVICE)), true)
 # Provides read and write vendor storage services
 $(call inherit-product, hardware/rockchip/vendor_storage_service/vendorstorage_service.mk)
