@@ -354,14 +354,17 @@ $(call inherit-product, device/rockchip/common/modules/recovery.mk)
 $(call inherit-product, device/rockchip/common/modules/rknn.mk)
 
 # Rockchip power extensions apex
-## Power AIDL, old one
-#PRODUCT_PACKAGES += \
-#    android.hardware.power \
-#    android.hardware.power-service.rockchip
 
+ifneq ($(strip $(PRODUCT_BUILDING_GRF)),true)
+## Power AIDL, old one
+PRODUCT_PACKAGES += \
+    android.hardware.power \
+    android.hardware.power-service.rockchip
+else
 # the new one
 PRODUCT_PACKAGES += \
     com.rockchip.power_ext
+endif
 
 PRODUCT_PACKAGES += \
     akmd
