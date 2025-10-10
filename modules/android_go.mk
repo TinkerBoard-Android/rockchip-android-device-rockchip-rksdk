@@ -67,4 +67,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_VENDOR_PROPERTIES += \
     ro.config.notification_sound=Canopus.ogg \
     ro.config.ringtone=Ring_Synth_04.ogg
+
+# Go device use memory_stat_from_procfs
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.config.per_app_memcg=false
 endif
