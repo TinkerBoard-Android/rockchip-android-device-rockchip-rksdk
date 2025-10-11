@@ -26,6 +26,8 @@ ifeq ($(BOARD_BUILD_GKI),true)
 BOARD_USES_RECOVERY_AS_BOOT :=
 endif
 
+PRODUCT_UBOOT_CONFIG += gki.config
+
 USE_AB_PARAMETER := $(shell test -f $(TARGET_DEVICE_DIR)/parameter_ab.txt && echo true)
 ifeq ($(strip $(USE_AB_PARAMETER)), true)
     ifeq ($(PRODUCT_USE_DYNAMIC_PARTITIONS), true)
