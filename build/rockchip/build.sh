@@ -329,7 +329,7 @@ if [ "$BUILD_ANDROID" = true ] ; then
         echo "start build grf target file"
         rm -rf out/dist
         make installclean
-        make dist
+        make dist -j$BUILD_JOBS
       else
         echo "start build android"
         make installclean
