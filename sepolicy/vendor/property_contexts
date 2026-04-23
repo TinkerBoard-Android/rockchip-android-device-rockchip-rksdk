@@ -6,6 +6,9 @@ vendor.vts_test                         u:object_r:vendor_vts_status_prop:s0
 # hwc
 vendor.hwc.                             u:object_r:vendor_hwc_prop:s0
 vendor.ghwc.                            u:object_r:vendor_hwc_prop:s0
+vendor.svep.                            u:object_r:vendor_hwc_prop:s0
+vendor.memc.                            u:object_r:vendor_hwc_prop:s0
+
 # omx
 vendor.use_mpp_mode                     u:object_r:vendor_omx_prop:s0
 vendor.dump.omx.log                     u:object_r:vendor_omx_prop:s0
@@ -37,6 +40,9 @@ persist.vendor.video.cvrs               u:object_r:vendor_system_public_prop:s0
 persist.vendor.saveconfig               u:object_r:vendor_system_public_prop:s0
 vendor.hdmi_status.                     u:object_r:vendor_system_public_prop:s0
 vendor.xxx.                             u:object_r:vendor_system_public_prop:s0
+vendor.rga_api.                         u:object_r:vendor_system_public_prop:s0
+vendor.hwc.svep_state                   u:object_r:vendor_system_public_prop:s0
+vendor.hwc.accelerate_matched           u:object_r:vendor_system_public_prop:s0
 
 ro.vendor.ethernet_settings             u:object_r:vendor_system_public_prop:s0
 ro.vendor.frameratelock                 u:object_r:vendor_system_public_prop:s0
@@ -44,6 +50,9 @@ ro.vendor.hdmi_settings                 u:object_r:vendor_system_public_prop:s0
 ro.vendor.hdmirotationlock              u:object_r:vendor_system_public_prop:s0
 ro.vendor.mpp_buf_type                  u:object_r:vendor_system_public_prop:s0
 ro.vendor.picture_settings              u:object_r:vendor_system_public_prop:s0
+ro.vendor.sr_settings                   u:object_r:vendor_system_public_prop:s0
+ro.vendor.memc_settings                 u:object_r:vendor_system_public_prop:s0
+ro.vendor.aipq_settings                 u:object_r:vendor_system_public_prop:s0
 ro.vendor.rk_sdk                        u:object_r:vendor_system_public_prop:s0
 ro.vendor.sdkversion                    u:object_r:vendor_system_public_prop:s0
 
@@ -81,3 +90,12 @@ vendor.tvinput.           u:object_r:vendor_tv_input_prop:s0
 
 # zram configs
 vendor.ext_ram              u:object_r:vendor_base_prop:s0
+
+# for aipq
+vendor.xpp.                 u:object_r:vendor_xpp_prop:s0
+vendor.vpp.                 u:object_r:vendor_vpp_prop:s0
+persist.vendor.swpq.        u:object_r:vendor_swpq_prop:s0
+persist.vendor.sculptor.    u:object_r:vendor_sculptor_prop:s0
+vendor.sculptor.            u:object_r:vendor_sculptor_prop:s0
+persist.vendor.rkpq.        u:object_r:vendor_pq_prop:s0
+vendor.rkpq.                u:object_r:vendor_pq_prop:s0

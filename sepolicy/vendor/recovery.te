@@ -44,6 +44,7 @@ recovery_only(`
 
     allow recovery proc_meminfo:file {open read};
     allow recovery self:capability { fsetid };
+    allow recovery self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
     set_prop(recovery,boottime_prop)
     rw_rockchip_graphic_device(recovery)
 ')

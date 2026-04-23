@@ -1,0 +1,4 @@
+type drm_device_management_service,  service_manager_type;
+type rkbox_management_service,  service_manager_type;
+type rkhandwrite_management_service,  service_manager_type;
+type rkai_management_service,  service_manager_type;

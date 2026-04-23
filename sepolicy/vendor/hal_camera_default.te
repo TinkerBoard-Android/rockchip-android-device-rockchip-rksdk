@@ -12,10 +12,12 @@ allow hal_camera_default hal_hdmi_hwservice:hwservice_manager { find };
 
 allow hal_camera_default sysfs_dev:file r_file_perms;
 allow hal_camera_default proc_version:file r_file_perms;
+allow hal_camera_default debugfs_sw_sync:dir r_dir_perms;
 
 hal_client_domain(hal_camera_default, hal_graphics_allocator)
 binder_call(hal_camera_default,hal_graphics_allocator_default)
 binder_call(hal_camera_default,hal_hdmi_default)
+binder_call(hal_camera_default,system_server)
 
 rw_rockchip_graphic_device(hal_camera_default)
 

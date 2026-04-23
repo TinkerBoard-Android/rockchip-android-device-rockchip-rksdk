@@ -4,8 +4,35 @@ allow mediacodec sysfs:dir { read open getattr };
 allow mediacodec sysfs_dev:file { open read getattr write };
 allow mediacodec tee_device:chr_file rw_file_perms;
 allow mediacodec proc_version:file r_file_perms;
+allow mediacodec sysfs_dmc:dir r_dir_perms;
+allow mediacodec sysfs_dmc:file rw_file_perms;
 
 rw_rockchip_graphic_device(mediacodec)
 get_prop(mediacodec,vendor_base_prop);
 get_prop(mediacodec,test_harness_prop);
 get_prop(mediacodec,vendor_omx_prop);
+# rk auth access
+allow mediacodec storage_device:chr_file { read write open ioctl };
+allow mediacodec sysfs_hdmi:dir search;
+allow mediacodec sysfs_hdmi:file rw_file_perms;
+allow mediacodec sysfs_dev:file r_file_perms;
+allow mediacodec sysfs_nvmem:file r_file_perms;
+allow mediacodec uboot_block_device:blk_file { read write open ioctl };
+allow mediacodec proc_interrupts:file { read write open ioctl getattr};
+allow mediacodec sysfs_dev:file { getattr map open read };
+allow mediacodec system_data_file:dir search;
+allow mediacodec proc_cmdline:file r_file_perms;
+allow mediacodec bootanim_system_prop:file { getattr map open read };
+allow mediacodec sysfs_dmc:lnk_file read;
+allow mediacodec mediacodec:process execmem;
+# pq
+allow mediacodec vendor_rkalgo_data_file:dir create_dir_perms;
+allow mediacodec vendor_rkalgo_data_file:file create_file_perms;
+get_prop(mediacodec,vendor_xpp_prop)
+set_prop(mediacodec,vendor_xpp_prop)
+get_prop(mediacodec,vendor_vpp_prop)
+set_prop(mediacodec,vendor_vpp_prop)
+get_prop(mediacodec,vendor_sculptor_prop)
+set_prop(mediacodec,vendor_sculptor_prop)
+get_prop(mediacodec,vendor_swpq_prop)
+get_prop(mediacodec,vendor_pq_prop)

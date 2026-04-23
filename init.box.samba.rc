@@ -1,3 +1,14 @@
+
+on early-init
+    start vendor.box_early_sh
+
+service vendor.box_early_sh /vendor/bin/init.box_early.sh
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+
 service cifsmanager /system/bin/cifsmanager.sh
      disabled
      oneshot

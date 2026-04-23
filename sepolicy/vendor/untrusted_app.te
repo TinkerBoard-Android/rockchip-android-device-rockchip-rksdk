@@ -3,8 +3,12 @@ allow untrusted_app  ota_data_file:dir rw_dir_perms;
 allow untrusted_app  ota_data_file:file rw_file_perms;
 allow untrusted_app  userdata_block_device:blk_file { getattr };
 allow untrusted_app  oemfs:file {execmod};
+allow untrusted_app  hal_hdmi_hwservice:hwservice_manager {find};
 
 dontaudit untrusted_app mnt_vendor_file:dir { search };
 
 rw_rockchip_graphic_device(untrusted_app)
 get_prop(untrusted_app,vendor_security_patch_level_prop)
+binder_call(hal_hdmi_default, untrusted_app)
+binder_call(untrusted_app, hal_hdmi_default)
+

@@ -20,33 +20,19 @@
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.oem_unlock_supported=1
 
-# For FRP
+# Add for function frp
 ifeq ($(strip $(BUILD_WITH_GOOGLE_FRP)), true)
   PRODUCT_PROPERTY_OVERRIDES += \
     ro.frp.pst=/dev/block/by-name/frp
 endif
 
-# Add for function frp
-ifeq ($(strip $(BUILD_WITH_GOOGLE_MARKET)), true)
-# RKP service
-$(call inherit-product, hardware/rockchip/keymaster4/rockchip_rkp_service/rockchip_rkp_service.mk)
-
+# GMS System
+ifeq ($(strip $(PRODUCT_BUILD_GMS_SYS_CORE)), true)
 # RKPD
 PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.enable_rkpd=true \
     remote_provisioning.hostname=remoteprovisioning.googleapis.com
 
-  ifeq ($(strip $(TARGET_BUILD_VARIANT)), user)
-    ifneq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)),true)
-      $(warning ****************************************)
-      $(error Please note that all your apps MUST be able to get permissions, Otherwise android cannot boot!)
-      $(warning After confirming your apps, please remove the above error line!)
-      $(warning ****************************************)
-    endif
-    # Enforce privapp-permissions whitelist only for user build.
-    PRODUCT_PROPERTY_OVERRIDES += \
-      ro.control_privapp_permissions=enforce
-  endif
   $(warning Please set client id with your own MADA ID!)
   TARGET_SYSTEM_PROP += vendor/rockchip/common/gms/gms.prop
   TMP_GMS_VAR := gms
@@ -76,18 +62,44 @@ PRODUCT_PRODUCT_PROPERTIES += \
   $(call inherit-product, vendor/rockchip/common/gms/gms.mk)
 endif
 
-#GOOGLE EXPRESS PLUS CONFIGURATION
-ifeq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)),true)
-PRODUCT_COPY_FILES += \
-    vendor/rockchip/common/gms-express.xml:system/etc/sysconfig/gms-express.xml
+# GMS vendor
+ifeq ($(strip $(BUILD_WITH_GOOGLE_MARKET)), true)
+# RKP service
+$(call inherit-product, hardware/rockchip/keymaster4/rockchip_rkp_service/rockchip_rkp_service.mk)
 
-$(call inherit-product, vendor/partner_gms/express/express_plus_configs.mk)
+  ifeq (,$(strip $(wildcard vendor/widevine)))
+    $(error Missing Widevine repository! \
+    Please refer to RKDocs/android/Rockchip_User_Guide_Android_GMS_Configuration_CN.pdf integrate vendor/widevine)
+  endif
+
+  ifeq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)), true)
+    $(call inherit-product, vendor/partner_gms/express/express_plus_configs.mk)
+    PRODUCT_COPY_FILES += \
+      vendor/rockchip/common/gms-express.xml:system/etc/sysconfig/gms-express.xml
+  else
+    ifeq ($(strip $(TARGET_BUILD_VARIANT)), user)
+      $(warning ****************************************)
+      $(error Please note that all your apps MUST be able to get permissions, Otherwise android cannot boot!)
+      $(warning After confirming your apps, please remove the above error line!)
+      $(warning ****************************************)
+    endif # TARGET_BUILD_VARIANT
+  endif # BUILD_WITH_GOOGLE_GMS_EXPRESS
+
+  ifeq ($(strip $(TARGET_BUILD_VARIANT)), user)
+    # Enforce privapp-permissions whitelist only for user build.
+    PRODUCT_PROPERTY_OVERRIDES += \
+      ro.control_privapp_permissions=enforce
+  endif
 endif
 
 # GTVS
 ifeq ($(strip $(PRODUCT_USE_PREBUILT_GTVS)), yes)
-  $(call inherit-product-if-exists, vendor/google_gtvs/gms.mk.sample)
-  $(call inherit-product-if-exists, vendor/google_gtvs/mainline_modules_atv.mk.sample)
+ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),box)
+  $(call inherit-product-if-exists, vendor/google_gtvs/products/gtvs_mini.mk)
+else
+  $(call inherit-product-if-exists, vendor/google_gtvs/products/gtvs.mk)
+endif
+  $(call inherit-product-if-exists, vendor/google_gtvs/products/mainline_modules_atv.mk)
   $(call inherit-product-if-exists, vendor/widevine/widevine.mk)
 endif
 
@@ -114,4 +126,14 @@ ifneq ($(filter true yes, $(BUILD_WITH_GOOGLE_MARKET) $(PRODUCT_USE_PREBUILT_GTV
         frameworks/native/data/etc/android.software.vulkan.deqp.level-2023-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
     endif
   endif
+
+ifdef BOARD_SHIPPING_API_LEVEL
+ifeq ($(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),34),true)
+  PRODUCT_COPY_FILES += \
+        frameworks/native/data/etc/android.software.telecom.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.telecom.xml \
+        frameworks/native/data/etc/android.software.credentials.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.credentials.xml
 endif
+endif
+
+endif
+

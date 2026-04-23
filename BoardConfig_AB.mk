@@ -26,6 +26,8 @@ ifeq ($(BOARD_BUILD_GKI),true)
 BOARD_USES_RECOVERY_AS_BOOT :=
 endif
 
+PRODUCT_UBOOT_CONFIG += gki.config
+
 USE_AB_PARAMETER := $(shell test -f $(TARGET_DEVICE_DIR)/parameter_ab.txt && echo true)
 ifeq ($(strip $(USE_AB_PARAMETER)), true)
     ifeq ($(PRODUCT_USE_DYNAMIC_PARTITIONS), true)
@@ -65,16 +67,16 @@ else
             ifeq ($(BOARD_ROCKCHIP_VIRTUAL_AB_ENABLE), true)
                 ifeq ($(BUILD_WITH_GO_OPT), true)
                     ifeq ($(strip $(TARGET_ARCH)), arm64) # arm64 go
-                        BOARD_SUPER_PARTITION_SIZE := 2390753280
+                        $(call grf-skip-var, BOARD_SUPER_PARTITION_SIZE, 2390753280)
                     else # arm go
-                        BOARD_SUPER_PARTITION_SIZE := 1971322880
+                        $(call grf-skip-var, BOARD_SUPER_PARTITION_SIZE, 1971322880)
                     endif
                 else # non-go
-                    BOARD_SUPER_PARTITION_SIZE := 3263168512
+                    $(call grf-skip-var, BOARD_SUPER_PARTITION_SIZE, 3263168512)
                 endif
-                BOARD_ROCKCHIP_DYNAMIC_PARTITIONS_SIZE := $(shell expr $(BOARD_SUPER_PARTITION_SIZE) - 4194304)
+                $(call grf-skip-var, BOARD_ROCKCHIP_DYNAMIC_PARTITIONS_SIZE, $(shell expr $(BOARD_SUPER_PARTITION_SIZE) - 4194304))
             else
-                BOARD_SUPER_PARTITION_SIZE := 5372903424
+                $(call grf-skip-var, BOARD_SUPER_PARTITION_SIZE, 5372903424)
                 BOARD_ROCKCHIP_DYNAMIC_PARTITIONS_SIZE := $(shell expr $(BOARD_SUPER_PARTITION_SIZE) / 2 - 4194304)
             endif
             ifneq ($(BOARD_BUILD_GKI),true)

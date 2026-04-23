@@ -102,6 +102,11 @@ DEVICE_PACKAGE_OVERLAYS += packages/services/Car/tests/SampleRearViewCamera/over
 
 endif  # ENABLE_EVS_SERVICE
 
+# ENABLE_AUDIO_DYNAMIC car dynamic audio enble
+ifeq ($(strip $(BOARD_SUPPORT_AUTOMOTIVE_AUDIO_DYNAMIC)), false)
+PRODUCT_PACKAGE_OVERLAYS += device/rockchip/common/car/overlay_audio_legacy
+endif
+
 # Device running Android is a car
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.type.automotive.xml:system/etc/permissions/android.hardware.type.automotive.xml

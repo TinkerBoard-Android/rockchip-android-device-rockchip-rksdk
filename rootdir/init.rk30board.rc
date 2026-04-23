@@ -13,7 +13,7 @@ on post-fs-data
     chmod 0666 /dev/teepriv0
 
     mkdir /data/vendor/logs 0755 root shell
-    mkdir /data/vendor/audio 0755 system system
+    mkdir /data/vendor/audio 0755 audioserver audioserver
     mkdir /data/vendor/camera 0755 cameraserver cameraserver
 
 on init
@@ -287,13 +287,6 @@ on property:persist.abc_switch=1
     start abc
 on property:persist.abc_switch=0
     stop abc
-
-##$_rbox_$_modify_$_shenzhenyi_20160312
-##$_rbox_$_modify_$_begin
-service displayd /system/bin/displayd
-    class core
-    socket displayd stream 0760 system system
-##$_rbox_$_modify_$_end
 
 ##$_rbox_$_modify_$_chenzhi_20120309
 ##$_rbox_$_modify_$_begin

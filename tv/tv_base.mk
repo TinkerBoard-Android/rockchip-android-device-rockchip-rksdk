@@ -99,7 +99,6 @@ PRODUCT_PACKAGES += \
     clatd.conf \
     local_time.default \
     screenrecord \
-    Camera2 \
     Provision
 
 # From build/target/product/handheld_system.mk
@@ -115,6 +114,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_SUPPORTS_CAMERA ?= true
 ifeq ($(PRODUCT_SUPPORTS_CAMERA),true)
     PRODUCT_PACKAGES += cameraserver
+    PRODUCT_PACKAGES += Camera2
 else
     # When cameraserver is not included, we need to configure Camera API to not
     # connect to it.
@@ -157,7 +157,9 @@ endif
 
 # To enable access to /dev/dvb*
 BOARD_SEPOLICY_DIRS += device/google/atv/sepolicy
-
+BOARD_SEPOLICY_DIRS += device/google/atv/sepolicy/vendor
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/atv/sepolicy/system_ext/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/atv/sepolicy/system_ext/private
 
 # Copy .kl file for generic voice remotes
 PRODUCT_COPY_FILES += \

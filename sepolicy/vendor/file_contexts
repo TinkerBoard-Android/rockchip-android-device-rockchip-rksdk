@@ -24,6 +24,7 @@
 /dev/compass         u:object_r:sensor_device:s0
 /dev/gyrosensor      u:object_r:sensor_device:s0
 /dev/lightsensor     u:object_r:sensor_device:s0
+/dev/psensor         u:object_r:sensor_device:s0
 /dev/stune(/.*)?     u:object_r:cgroup:s0
 
 /dev/akm8963_dev        u:object_r:akmd_device:s0
@@ -45,6 +46,8 @@
 /sys/devices/platform/ff450000.syscon/ff450000.syscon:usb2-phy@100/otg_mode u:object_r:sysfs_usb:s0
 /sys/devices/platform/fe8a0000.usb2-phy/otg_mode u:object_r:sysfs_usb:s0
 /sys/devices/platform/fd5d0000.syscon/fd5d0000.syscon:usb2-phy@0/otg_mode u:object_r:sysfs_usb:s0
+/sys/devices/platform/2602e000.syscon/2602e000.syscon:usb2-phy@0/otg_mode u:object_r:sysfs_usb:s0
+/sys/devices/platform/2602e000.syscon/2602e000.syscon:usb2-phy@2000/otg_mode u:object_r:sysfs_usb:s0
 
 # sysfs_rtc
 /sys/devices/platform/rtc-fake/rtc -- u:object_r:sysfs_rtc:s0
@@ -86,6 +89,9 @@
 /dev/block/by-name/dtbo_[ab]                    u:object_r:uboot_block_device:s0
 /dev/block/by-name/vbmeta_[ab]                  u:object_r:vbmeta_block_device:s0
 
+# bootctl for mos
+/sys/devices/platform/rockchip-amp/reboot/misc_ab      u:object_r:sysfs_bootctl_device:s0
+
 #for vpu
 /dev/rkvdec                                     u:object_r:video_device:s0
 /dev/dri(/.*)?                                  u:object_r:gpu_device:s0
@@ -121,6 +127,8 @@
 /vendor/lib(64)?/arm\.graphics-V1-ndk\.so       u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/arm\.graphics-V2-ndk\.so       u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/arm\.graphics-V3-ndk\.so       u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/arm\.graphics-V4-ndk\.so       u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/arm\.graphics-V5-ndk\.so       u:object_r:same_process_hal_file:s0
 /vendor/bin/usb_dongle                          u:object_r:usb_dongle_exec:s0
 /vendor/bin/hw/rk_wifi_hal	                    u:object_r:rk_wifi_hal_exec:s0
 /vendor/bin/hw/rockchip\.hardware\.outputmanager@1\.0-service           u:object_r:rk_output_hal_exec:s0
@@ -148,6 +156,9 @@
 /vendor/lib(64)?/librga.so                      u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libiep.so                      u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libgpudataproducer\.so         u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libsvepsr.so                   u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libsvepmemc.so                 u:object_r:same_process_hal_file:s0
+
 
 # default hal
 /vendor/bin/hw/android\.hardware\.drm-service\.widevine                 u:object_r:hal_drm_widevine_exec:s0
@@ -155,6 +166,7 @@
 /vendor/bin/hw/android\.hardware\.drm-service\.clearkey                 u:object_r:hal_drm_clearkey_exec:s0
 /vendor/bin/hw/android\.hardware\.drm-service-lazy\.clearkey            u:object_r:hal_drm_clearkey_exec:s0
 /vendor/bin/hw/android\.hardware\.power-service\.rockchip               u:object_r:hal_power_default_exec:s0
+/vendor/bin/hw/android\.hardware\.power-service\.rockchip_ext           u:object_r:hal_power_default_exec:s0
 /vendor/bin/hw/android\.hardware\.lights-service\.rockchip              u:object_r:hal_light_default_exec:s0
 /vendor/bin/hw/android\.hardware\.health-service\.rockchip              u:object_r:hal_health_default_exec:s0
 
@@ -178,6 +190,7 @@
 #bluetooth
 /sys/class/rfkill(/.*)?                 u:object_r:sysfs_bluetooth_writable:s0
 /proc/bluetooth/sleep/lpm               u:object_r:sysfs_bluetooth_writable:s0
+/proc/bluetooth/btport                  u:object_r:sysfs_bluetooth_writable:s0
 
 #seekwave
 /dev/BTCMD           u:object_r:skwbt_device:s0
@@ -233,7 +246,8 @@
 #read pcie info
 /vendor/bin/read_pcie_info.sh u:object_r:read_pcie_info_exec:s0
 
-#rockchip audiosetting
+#audio
+/data/vendor/audio(/.*)?                u:object_r:vendor_audio_data_file:s0
 
 /(odm|vendor/odm)/bundled_(.*)(/.*)?    u:object_r:vendor_app_file:s0
 
@@ -244,6 +258,14 @@
 /dev/dma_heap/cma			u:object_r:dmabuf_system_heap_device:s0
 /dev/dma_heap/system-dma32		u:object_r:dmabuf_system_heap_device:s0
 /dev/dma_heap/system-uncached-dma32	u:object_r:dmabuf_system_heap_device:s0
+/dev/dma_heap/cma-uncached	u:object_r:dmabuf_system_heap_device:s0
+/dev/rpmsg-heap				u:object_r:dmabuf_system_heap_device:s0
+/dev/rpmsg[0-9]*			u:object_r:sysfs_rpmsg_device:s0
+/dev/rpmsg_ctrl[0-9]*				u:object_r:sysfs_rpmsg_device:s0
+/sys/class/rpmsg(/.*)?				u:object_r:sysfs_rpmsg_device:s0
+/sys/devices/platform/rk-remoteproc/remoteproc/remoteproc[0-9]+/rproc-virtio.[0-9]+.auto/virtio[0-9]+/virtio[0-9]+.rpmsg_ctrl.[0-9]+.[0-9]+/rpmsg/rpmsg_ctrl[0-9]+/rpmsg[0-9]+	u:object_r:sysfs_rpmsg_device:s0
+/sys/devices/platform/rk-remoteproc/remoteproc/remoteproc[0-9]+/rproc-virtio.[0-9]+.auto/virtio[0-9]+/virtio[0-9]+.rpmsg_ctrl.[0-9]+.[0-9]+/rpmsg/rpmsg_ctrl[0-9]+	u:object_r:sysfs_rpmsg_device:s0
+/sys/devices/platform/[A-Za-z0-9]{8}.rpmsg/virtio[0-9]+/virtio[0-9]+.rpmsg_ctrl.[0-9]+.[0-9]+/rpmsg/rpmsg_ctrl[0-9]+	u:object_r:sysfs_rpmsg_device:s0
 
 # vibrator aidl
 /(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator-service\.rockchip    u:object_r:hal_vibrator_default_exec:s0
@@ -262,4 +284,14 @@
 /vendor/bin/hdcp2_tx_rx   u:object_r:hdcp2_exec:s0
 /sys/devices/virtual/misc/hdmirx_hdcp/status   u:object_r:sysfs_hdmirx:s0
 /sys/devices/virtual/misc/hdmirx_hdcp/test_key1x   u:object_r:sysfs_hdmirx:s0
+
+#for pq
+/data/vendor/rkalgo(/.*)?               u:object_r:vendor_rkalgo_data_file:s0
+
+/vendor/bin/init\.box_early\.sh                                         u:object_r:init-box_early-sh_exec:s0
+# For cached
+/data/vendor/vendorstorage(/.*)?                u:object_r:vendor_storage_data_file:s0
+
+#for pc_mode
+/vendor/media(/.*)?             u:object_r:same_process_hal_file:s0
 

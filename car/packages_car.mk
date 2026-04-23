@@ -90,7 +90,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 # Enable headless system user mode
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.fw.mu.headless_system_user?=true
+    ro.fw.mu.headless_system_user?=true \
+    persist.fw.car.test.disable_mu_imms=false
 
 # Enable User HAL integration
 # NOTE: when set to true, VHAL must also implement the user-related properties,
@@ -296,3 +297,7 @@ endif # USE_CAR_FRAMEWORK_APEX
 # Disable Prime Shader Cache in SurfaceFlinger to make it available faster
 PRODUCT_PROPERTY_OVERRIDES += \
     service.sf.prime_shader_cache=0
+
+# force GPU compose for HDR video in VP1 VP2 VP3, bacause only vp0 support HDR overlay.
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.hwc.hdr_video_force_overlay=0

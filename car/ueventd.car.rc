@@ -1,4 +1,11 @@
-import /vendor/etc/init/ueventd.rvcam.rc
+import /vendor/etc/ueventd.rvcam.rc
 
 # for GPS
 /dev/ttyS7                0600   gps        gps
+
+# for rk cluster dma/rpmsg
+/dev/dma_heap/cma-uncached		0660   system     system
+/dev/rpmsg*		0660   system     system
+
+# for MOS Virtual Disk
+/dev/rvd*                0660   root        root

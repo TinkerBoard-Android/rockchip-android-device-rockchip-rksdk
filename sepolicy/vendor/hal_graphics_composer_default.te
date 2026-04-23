@@ -26,6 +26,21 @@ allow hal_graphics_composer_default kernel:fd { use };
 allow hal_graphics_composer_default vendor_data_file:dir { read open write getattr create add_name };
 allow hal_graphics_composer_default vendor_data_file:file { read open write create getattr };
 
+# svep
+allow hal_graphics_composer_default sysfs_dev:file { getattr map open read };
+allow hal_graphics_composer_default system_data_file:dir search;
+allow hal_graphics_composer_default proc_cmdline:file r_file_perms;
+allow hal_graphics_composer_default bootanim_system_prop:file { getattr map open read };
+allow hal_graphics_composer_default sysfs_dmc:lnk_file read;
+allow hal_graphics_composer_default storage_device:chr_file { read write open ioctl };
+allow hal_graphics_composer_default sysfs_hdmi:dir search;
+allow hal_graphics_composer_default sysfs_dev:file r_file_perms;
+allow hal_graphics_composer_default sysfs_nvmem:file r_file_perms;
+
+# vendor storage access
+allow hal_graphics_composer_default uboot_block_device:blk_file { read write open ioctl getattr };
+allow hal_graphics_composer_default proc_interrupts:file { read write open ioctl getattr};
+
 rw_rockchip_graphic_device(hal_graphics_composer_default)
 hal_client_domain(hal_graphics_composer_default, hal_graphics_allocator)
 vndbinder_use(hal_graphics_composer_default)
@@ -37,3 +52,4 @@ set_prop(hal_graphics_composer_default, vendor_system_public_prop)
 get_prop(hal_graphics_composer_default, vendor_tv_input_prop)
 set_prop(hal_graphics_composer_default, vendor_tv_input_prop)
 get_prop(hal_graphics_composer_default, debug_prop)
+get_prop(hal_graphics_composer_default, vendor_boot_complete_prop)

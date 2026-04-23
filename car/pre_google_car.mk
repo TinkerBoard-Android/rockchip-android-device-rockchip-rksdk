@@ -56,9 +56,7 @@ $(call inherit-product, device/rockchip/common/car/packages_generic_system.mk)
 PRODUCT_PACKAGES += \
             android.hardware.broadcastradio-service.default
 
-SOONG_CONFIG_rvcam_has_vhal := false
-
-ifneq ($(strip $(SOONG_CONFIG_rvcam_has_vhal)), true)
+ifneq ($(strip $(SOONG_CONFIG_rockchip_vehicle_vehicle_has_vhal)), true)
 PRODUCT_PACKAGES += \
             android.hardware.automotive.vehicle@V1-default-service
 endif
@@ -70,7 +68,8 @@ PRODUCT_COPY_FILES += \
 
 # Override heap growth limit due to high display density on device
 PRODUCT_PROPERTY_OVERRIDES += \
-            dalvik.vm.heapgrowthlimit=256m
+            dalvik.vm.heapgrowthlimit=512m \
+	    dalvik.vm.heapsize=768m
 
 ifneq ($(PORTRAIT_UI), true)
         # Enable landscape

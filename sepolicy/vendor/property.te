@@ -1,12 +1,18 @@
 vendor_public_prop(vendor_camera_prop)
 vendor_public_prop(vendor_system_public_prop)
 vendor_public_prop(vendor_tv_input_prop)
+vendor_public_prop(vendor_xpp_prop)
+vendor_public_prop(vendor_vpp_prop)
+vendor_public_prop(vendor_swpq_prop)
+vendor_public_prop(vendor_sculptor_prop)
+vendor_public_prop(vendor_pq_prop)
 
 vendor_internal_prop(vendor_cec_prop)
 vendor_internal_prop(vendor_hwc_prop)
 vendor_internal_prop(vendor_vts_status_prop)
 vendor_internal_prop(vendor_wifi_prop)
 vendor_internal_prop(vendor_usb_config_prop)
+vendor_internal_prop(vendor_usb_prop)
 
 vendor_restricted_prop(vendor_base_prop)
 vendor_restricted_prop(vendor_boot_complete_prop)

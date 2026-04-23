@@ -36,6 +36,7 @@ allow system_app abc_data_file:file { read getattr };
 allow system_app abc_data_file:dir { open getattr read search };
 
 set_prop(system_app, debug_prop)
+get_prop(system_app, debug_prop)
 
 rw_rockchip_graphic_device(system_app)
 
@@ -55,3 +56,16 @@ allow system_app proc_pagetypeinfo:file r_file_perms;
 
 allow system_app mnt_sdcard_file:lnk_file r_file_perms;
 allow system_app mnt_pass_through_file:dir r_file_perms;
+allow system_app media_userdir_file:dir { getattr open read };
+
+# rkauth
+allow system_app sysfs_hdmi:dir search;
+allow system_app sysfs_dev:file r_file_perms;
+allow system_app sysfs_nvmem:file r_file_perms;
+
+allow system_app dmabuf_system_heap_device:chr_file { read write };
+allow system_app sysfs:dir { search read open getattr };
+allow system_app sysfs_rpmsg_device:file r_file_perms;
+allow system_app sysfs_rpmsg_device:dir { search read open getattr };
+allow system_app sysfs_rpmsg_device:lnk_file r_file_perms;
+allow system_app device:dir { search read open getattr };

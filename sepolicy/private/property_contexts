@@ -48,6 +48,38 @@ persist.vendor.rk_vulkan                u:object_r:debug_prop:s0
 tvinput.hdmiin.type         u:object_r:debug_prop:s0
 tvinput.hdmiin.buff_type    u:object_r:debug_prop:s0
 tvinput.hdmiin.pcie_mode    u:object_r:debug_prop:s0
+tvinput.hdmiin.src.crop     u:object_r:debug_prop:s0
 
 #For hdr
 persist.sys.vivid.hdr_mode  u:object_r:debug_prop:s0
+
+# svep
+persist.sys.svep.                        u:object_r:debug_prop:s0
+persist.sys.memc.                        u:object_r:debug_prop:s0
+sys.svep.                                u:object_r:debug_prop:s0
+sys.memc.                                u:object_r:debug_prop:s0
+ro.vendor.svep.                          u:object_r:debug_prop:s0
+ro.vendor.memc.                          u:object_r:debug_prop:s0
+sys.gmali.version                        u:object_r:debug_prop:s0
+debug.svep.                              u:object_r:debug_prop:s0
+debug.memc.                              u:object_r:debug_prop:s0
+sys.video.                               u:object_r:debug_prop:s0
+
+# for HWC
+sys.hwc.                                 u:object_r:debug_prop:s0
+
+# RkAuth
+persist.sys.rk.auth.                     u:object_r:debug_prop:s0
+
+
+# Rockit
+rt_retriever_enable                      u:object_r:debug_prop:s0
+rt_player_mem_policy                     u:object_r:debug_prop:s0
+rt_vdec_fbc_min_stride                   u:object_r:debug_prop:s0
+
+# for mos
+ro.rockchip.vehicle.mos                 u:object_r:debug_prop:s0
+
+# health
+persist.sys.heartbeatalign_enable        u:object_r:debug_prop:s0
+persist.sys.heartbeatalign_interval      u:object_r:debug_prop:s0

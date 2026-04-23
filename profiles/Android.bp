@@ -12,11 +12,31 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+soong_config_module_type {
+    name: "cgroupsrockchip_cc_defaults",
+    module_type: "prebuilt_defaults",
+    config_namespace: "fstab_rockchip",
+    bool_variables: ["low_ram"],
+    properties: ["src"],
+}
+
+cgroupsrockchip_cc_defaults {
+    name: "cgroups_rockchip_defaults",
+    soong_config_variables: {
+        low_ram: {
+            src: "cgroups_lowram.json",
+            conditions_default: {
+                src: "cgroups_regular.json",
+            },
+        },
+    },
+}
+
 prebuilt_etc {
     name: "vendor_cgroups.json",
-    src: "cgroups.json",
+    defaults: ["cgroups_rockchip_defaults"],
     vendor: true,
-    filename_from_src: true,
+    filename: "cgroups.json",
     required: [
         "vendor_task_profiles.json",
     ],

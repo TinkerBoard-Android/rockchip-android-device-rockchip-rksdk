@@ -1,0 +1,6 @@
+prebuilt_etc {
+    name: "soc_com.android.virt.xml",
+    sub_dir: "permissions",
+    src: "soc_com.android.virt.xml",
+    vendor: true,
+}

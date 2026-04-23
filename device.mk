@@ -23,45 +23,54 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 endif
 endif
 
+# GRF enable:  sys_core = empty
+# GRF disable: sys_core = gms
+$(call grf-skip-var, PRODUCT_BUILD_GMS_SYS_CORE, $(BUILD_WITH_GOOGLE_MARKET))
+
+# GRF Build: skip building system/system_ext/product
+ifeq ($(PRODUCT_BUILDING_GRF), true)
+  ifdef PRODUCT_SHIPPING_API_LEVEL_OVERRIDE
+    override PRODUCT_SHIPPING_API_LEVEL := $(PRODUCT_SHIPPING_API_LEVEL_OVERRIDE)
+  endif
+  ifdef BOARD_SUPER_PARTITION_SIZE_OVERRIDE
+    override BOARD_SUPER_PARTITION_SIZE := $(BOARD_SUPER_PARTITION_SIZE_OVERRIDE)
+  endif
+  ifdef BOARD_AVB_ENABLE_OVERRIDE
+    override BOARD_AVB_ENABLE := $(BOARD_AVB_ENABLE_OVERRIDE)
+  endif
+  ifdef BOARD_BUILD_GKI_OVERRIDE
+    override BOARD_BUILD_GKI := $(BOARD_BUILD_GKI_OVERRIDE)
+  endif
+  ifdef BUILD_WITH_GOOGLE_MARKET_OVERRIDE
+    override BUILD_WITH_GOOGLE_MARKET := $(BUILD_WITH_GOOGLE_MARKET_OVERRIDE)
+  endif
+  ifdef BUILD_WITH_GOOGLE_GMS_EXPRESS_OVERRIDE
+    override BUILD_WITH_GOOGLE_GMS_EXPRESS := $(BUILD_WITH_GOOGLE_GMS_EXPRESS_OVERRIDE)
+  endif
+
+  $(call inherit-product, device/rockchip/common/modules/grf.mk)
+else # Normal build
 PRODUCT_AAPT_CONFIG ?= normal large xlarge hdpi tvdpi xhdpi xxhdpi
 PRODUCT_AAPT_PREF_CONFIG ?= xhdpi
+
+# Window Extensions
+ifneq ($(strip $(BUILD_WITH_GO_OPT)),true)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)
+endif
 
 PRODUCT_PACKAGES += \
     ExactCalculator \
     wakeup-alarmalign-whitelist.xml
 
-ifdef TARGET_PREBUILT_KERNEL
-# Copy kernel if exists
-PRODUCT_COPY_FILES += \
-    $(TARGET_PREBUILT_KERNEL):kernel
-endif
-
-# SDK Version
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_RKR5
-
 TARGET_SYSTEM_PROP += device/rockchip/common/build/rockchip/rksdk.prop
-
-# Set system properties identifying the chipset
-PRODUCT_VENDOR_PROPERTIES += ro.soc.manufacturer=Rockchip
 
 # Filesystem management tools
 PRODUCT_PACKAGES += \
     fsck.f2fs \
     mkfs.f2fs \
     fsck_f2fs
-PRODUCT_PACKAGES += \
-    vndservicemanager
 
-$(call inherit-product, device/rockchip/common/modules/audio.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
-# Prebuild apps
-$(call inherit-product, device/rockchip/common/modules/preinstall.mk)
-$(call inherit-product, device/rockchip/common/modules/optimize.mk)
-$(call inherit-product, device/rockchip/common/modules/build_dm.mk)
-
-# HWC/Gralloc
-$(call inherit-product, device/rockchip/common/modules/graphics.mk)
 
 # Inherit product config
 ifeq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), atv)
@@ -91,8 +100,110 @@ else
   PRODUCT_PACKAGES += Launcher3QuickStep
 endif
 
+PRODUCT_COPY_FILES += \
+    device/rockchip/common/rk29-keypad.kl:system/usr/keylayout/rk29-keypad.kl \
+    device/rockchip/common/ff680030_pwm.kl:system/usr/keylayout/ff680030_pwm.kl \
+    device/rockchip/common/alarm_filter.xml:system/etc/alarm_filter.xml \
+    device/rockchip/common/ff420030_pwm.kl:system/usr/keylayout/ff420030_pwm.kl
+
+ifeq ($(PRODUCT_HAVE_DLNA),true)
+PRODUCT_PACKAGES += \
+    MediaCenter \
+    DLNA
+endif
+
+# Live Wallpapers
+PRODUCT_PACKAGES += \
+    NoiseField \
+    PhaseBeam \
+    librs_jni \
+    libjni_pinyinime
+
+# Filesystem management tools
+# EXT3/4 support
+PRODUCT_PACKAGES += \
+    mke2fs \
+    e2fsck \
+    tune2fs \
+    resize2fs
+
+PRODUCT_TAGS += dalvik.gc.type-precise
+
+PRODUCT_PACKAGES += \
+    com.android.future.usb.accessory
+
+ifeq ($(strip $(BOARD_CONNECTIVITY_MODULE)), ap6xxx_nfc)
+#NFC packages
+PRODUCT_PACKAGES += \
+    nfc_nci.$(TARGET_BOARD_HARDWARE) \
+    NfcNci \
+    Tag \
+    com.android.nfc_extras
+
+# NFCEE access control
+ifeq ($(TARGET_BUILD_VARIANT),user)
+NFCEE_ACCESS_PATH := $(LOCAL_PATH)/nfc/nfcee_access.xml
+else
+NFCEE_ACCESS_PATH := $(LOCAL_PATH)/nfc/nfcee_access_debug.xml
+endif
+
+copyNfcFirmware = $(subst XXXX,$(strip $(1)),hardware/broadcom/nfc/firmware/XXXX:/system/vendor/firmware/XXXX)
+# NFC access control + feature files + configuration
+PRODUCT_COPY_FILES += \
+    $(NFCEE_ACCESS_PATH):system/etc/nfcee_access.xml \
+    frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.android.nfc_extras.xml \
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
+    $(LOCAL_PATH)/nfc/libnfc-brcm.conf:system/etc/libnfc-brcm.conf \
+    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b03.conf:system/etc/libnfc-brcm-20791b03.conf \
+    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b04.conf:system/etc/libnfc-brcm-20791b04.conf \
+    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b05.conf:system/etc/libnfc-brcm-20791b05.conf \
+    $(LOCAL_PATH)/nfc/libnfc-brcm-43341b00.conf:system/etc/libnfc-brcm-43341b00.conf \
+    $(call copyNfcFirmware, BCM20791B3_002.004.010.0161.0000_Generic_I2CLite_NCD_Signed_configdata.ncd) \
+    $(call copyNfcFirmware, BCM20791B3_002.004.010.0161.0000_Generic_PreI2C_NCD_Signed_configdata.ncd) \
+    $(call copyNfcFirmware, BCM20791B5_002.006.013.0011.0000_Generic_I2C_NCD_Unsigned_configdata.ncd) \
+    $(call copyNfcFirmware, BCM43341NFCB0_002.001.009.0021.0000_Generic_I2C_NCD_Signed_configdata.ncd) \
+    $(call copyNfcFirmware, BCM43341NFCB0_002.001.009.0021.0000_Generic_PreI2C_NCD_Signed_configdata.ncd)
+endif
+
+endif # PRODUCT_BUILDING_GRF end
+
+ifdef TARGET_PREBUILT_KERNEL
+# Copy kernel if exists
+PRODUCT_COPY_FILES += \
+    $(TARGET_PREBUILT_KERNEL):kernel
+endif
+
+# SDK Version
+ifneq ($(filter atv box, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_MS_RKR3
+else
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.rksdk.version=ANDROID$(PLATFORM_VERSION)_RKR8
+endif
+
+# CPU Name
+PRODUCT_VENDOR_PROPERTIES += ro.soc.model=$(TARGET_BOARD_CPU)
+
+# Set system properties identifying the chipset
+PRODUCT_VENDOR_PROPERTIES += ro.soc.manufacturer=Rockchip
+
+PRODUCT_PACKAGES += \
+    vndservicemanager
+
+$(call inherit-product, device/rockchip/common/modules/audio.mk)
+$(call inherit-product, device/rockchip/common/modules/optimize.mk)
+$(call inherit-product, device/rockchip/common/modules/build_dm.mk)
+
+# HWC/Gralloc
+$(call inherit-product, device/rockchip/common/modules/graphics.mk)
 # PCBA tools
 $(call inherit-product, device/rockchip/common/modules/pcba.mk)
+# Prebuild apps
+$(call inherit-product, device/rockchip/common/modules/preinstall.mk)
+# Audio sonic
+$(call inherit-product, device/rockchip/common/modules/sonic.mk)
 # Optee
 $(call inherit-product, device/rockchip/common/modules/optee.mk)
 # Check optee
@@ -113,6 +224,24 @@ $(call inherit-product, device/rockchip/common/modules/avb.mk)
 $(call inherit-product, device/rockchip/common/rootdir/rootdir.mk)
 # swap fstab files
 $(call inherit-product, device/rockchip/common/rootdir/swap/swap.mk)
+
+ifeq ($(strip $(BOARD_RKAI_SUPPORT)), true)
+    $(call inherit-product, device/rockchip/common/modules/ai.mk)
+    BOARD_VENDOR_STORAGE_SERVICE := true
+    # SR and MEMC
+    BOARD_USES_LIBSVEP_SR := true
+    #BOARD_USES_LIBSVEP_MEMC := true
+endif
+
+ifeq ($(strip $(BOARD_RK1820_SUPPORT)), true)
+    $(call inherit-product, device/rockchip/common/modules/rk182x.mk)
+endif
+
+ifeq ($(strip $(BOARD_VENDOR_STORAGE_SERVICE)), true)
+# Provides read and write vendor storage services
+$(call inherit-product, hardware/rockchip/vendor_storage_service/vendorstorage_service.mk)
+endif
+
 ifeq ($(strip $(BOARD_HDMI_IN_SUPPORT)), true)
     $(call inherit-product, device/rockchip/common/modules/hdmi_in.mk)
 endif
@@ -120,52 +249,8 @@ ifeq ($(strip $(BOARD_HAVE_SUB_LINUX)), true)
     $(call inherit-product, device/rockchip/common/asl/asl.mk)
 endif
 
-PRODUCT_COPY_FILES += \
-    device/rockchip/common/rk29-keypad.kl:system/usr/keylayout/rk29-keypad.kl \
-    device/rockchip/common/ff680030_pwm.kl:system/usr/keylayout/ff680030_pwm.kl \
-    device/rockchip/common/alarm_filter.xml:system/etc/alarm_filter.xml \
-    device/rockchip/common/ff420030_pwm.kl:system/usr/keylayout/ff420030_pwm.kl
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/wpa_config.txt:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_config.txt \
-    hardware/broadcom/wlan/bcmdhd/config/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
-    hardware/broadcom/wlan/bcmdhd/config/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
-    hardware/realtek/wlan/supplicant_overlay_config/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_rtk.conf \
-    hardware/realtek/wlan/supplicant_overlay_config/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_rtk.conf
-
-#for ssv6051
-PRODUCT_COPY_FILES += \
-    vendor/rockchip/common/wifi/ssv6xxx/p2p_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_ssv.conf \
-
-PRODUCT_COPY_FILES += \
-    external/wifi_driver/wifi.load:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wifi.load
-
-PRODUCT_PACKAGES += \
-    iperf \
-    libiconv \
-    libwpa_client \
-    hostapd \
-    wificond \
-    wifilogd \
-    wpa_supplicant \
-    wpa_cli \
-    wpa_supplicant.conf \
-    libwifi-hal-package \
-    dhcpcd.conf
-
-ifeq ($(ROCKCHIP_USE_LAZY_HAL),true)
-PRODUCT_PACKAGES += \
-    android.hardware.wifi-service-lazy
-else
-PRODUCT_PACKAGES += \
-    android.hardware.wifi-service
-endif
-
-ifeq ($(PRODUCT_HAVE_DLNA),true)
-PRODUCT_PACKAGES += \
-    MediaCenter \
-    DLNA
-endif
+# rk1820 modules
+$(call inherit-product, hardware/rockchip/rk1820/rk1820.mk)
 
 ifeq ($(filter MediaTek_mt7601 MediaTek RealTek Espressif, $(strip $(BOARD_CONNECTIVITY_VENDOR))), )
 PRODUCT_COPY_FILES += \
@@ -187,12 +272,6 @@ PRODUCT_COPY_FILES += \
 endif
 endif # Use PRODUCT_FSTAB_TEMPLATE
 
-# SDCardFS deprecate for Android R+
-# https://source.android.google.cn/devices/storage/sdcardfs-deprecate
-ifneq ($(call math_gt_or_eq,$(ROCKCHIP_LUNCHING_API_LEVEL),30),)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
-endif
-
 ifeq ($(BOARD_NFC_SUPPORT),true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
@@ -201,14 +280,6 @@ endif
 
 # Bluetooth
 $(call inherit-product, device/rockchip/common/modules/bluetooth.mk)
-
-ifeq ($(BOARD_WIFI_SUPPORT),true)
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
-    frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
-    frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
-    frameworks/native/data/etc/android.software.ipsec_tunnels.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.xml
-endif
 
 ifeq ($(BOARD_HAS_GPS),true)
 PRODUCT_COPY_FILES += \
@@ -248,16 +319,11 @@ endif
         ro.boot.vr=0
 endif
 
-# Live Wallpapers
-PRODUCT_PACKAGES += \
-    NoiseField \
-    PhaseBeam \
-    librs_jni \
-    libjni_pinyinime
-
 ifeq ($(filter atv, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
+ifeq ($(filter rk3518_box_32 rk3528_box_32 rk3562_projector_32, $(TARGET_PRODUCT)), )
 # Include sensor module for tablet
 $(call inherit-product, device/rockchip/common/modules/sensors.mk)
+endif
 endif
 
 # Include thermal HAL module
@@ -287,10 +353,18 @@ $(call inherit-product, device/rockchip/common/modules/recovery.mk)
 # rknn modules
 $(call inherit-product, device/rockchip/common/modules/rknn.mk)
 
-# Power AIDL
+# Rockchip power extensions apex
+
+ifneq ($(strip $(PRODUCT_BUILDING_GRF)),true)
+## Power AIDL, old one
 PRODUCT_PACKAGES += \
     android.hardware.power \
     android.hardware.power-service.rockchip
+else
+# the new one
+PRODUCT_PACKAGES += \
+    com.rockchip.power_ext
+endif
 
 PRODUCT_PACKAGES += \
     akmd
@@ -340,14 +414,6 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 PRODUCT_CHARACTERISTICS := $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))
 
-# Filesystem management tools
-# EXT3/4 support
-PRODUCT_PACKAGES += \
-    mke2fs \
-    e2fsck \
-    tune2fs \
-    resize2fs
-
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.strictmode.visual=false
 
@@ -362,13 +428,6 @@ ifeq ($(strip $(BOARD_SUPPORT_HDMI)), true)
 else
     PRODUCT_PROPERTY_OVERRIDES += ro.rk.hdmi_enable=false
 endif
-
-ifeq ($(strip $(MT7601U_WIFI_SUPPORT)),true)
-    PRODUCT_PROPERTY_OVERRIDES += ro.rk.wifichip=mt7601u
-endif
-
-
-PRODUCT_TAGS += dalvik.gc.type-precise
 
 ########################################################
 # build with UMS? CDROM?
@@ -452,9 +511,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.factory.without_battery=false
 endif
 
-PRODUCT_PACKAGES += \
-    com.android.future.usb.accessory
-
 #device recovery ui
 #PRODUCT_PACKAGES += \
     librecovery_ui_$(TARGET_PRODUCT)
@@ -471,45 +527,12 @@ PRODUCT_COPY_FILES += \
     $(OUT_DIR)/commit_id.xml:$(TARGET_COPY_OUT_VENDOR)/commit_id.xml
 endif
 
-ifeq ($(strip $(BOARD_CONNECTIVITY_MODULE)), ap6xxx_nfc)
-#NFC packages
-PRODUCT_PACKAGES += \
-    nfc_nci.$(TARGET_BOARD_HARDWARE) \
-    NfcNci \
-    Tag \
-    com.android.nfc_extras
-
-# NFCEE access control
-ifeq ($(TARGET_BUILD_VARIANT),user)
-NFCEE_ACCESS_PATH := $(LOCAL_PATH)/nfc/nfcee_access.xml
-else
-NFCEE_ACCESS_PATH := $(LOCAL_PATH)/nfc/nfcee_access_debug.xml
-endif
-
-copyNfcFirmware = $(subst XXXX,$(strip $(1)),hardware/broadcom/nfc/firmware/XXXX:/system/vendor/firmware/XXXX)
-# NFC access control + feature files + configuration
-PRODUCT_COPY_FILES += \
-    $(NFCEE_ACCESS_PATH):system/etc/nfcee_access.xml \
-    frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.android.nfc_extras.xml \
-    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
-    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
-    $(LOCAL_PATH)/nfc/libnfc-brcm.conf:system/etc/libnfc-brcm.conf \
-    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b03.conf:system/etc/libnfc-brcm-20791b03.conf \
-    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b04.conf:system/etc/libnfc-brcm-20791b04.conf \
-    $(LOCAL_PATH)/nfc/libnfc-brcm-20791b05.conf:system/etc/libnfc-brcm-20791b05.conf \
-    $(LOCAL_PATH)/nfc/libnfc-brcm-43341b00.conf:system/etc/libnfc-brcm-43341b00.conf \
-    $(call copyNfcFirmware, BCM20791B3_002.004.010.0161.0000_Generic_I2CLite_NCD_Signed_configdata.ncd) \
-    $(call copyNfcFirmware, BCM20791B3_002.004.010.0161.0000_Generic_PreI2C_NCD_Signed_configdata.ncd) \
-    $(call copyNfcFirmware, BCM20791B5_002.006.013.0011.0000_Generic_I2C_NCD_Unsigned_configdata.ncd) \
-    $(call copyNfcFirmware, BCM43341NFCB0_002.001.009.0021.0000_Generic_I2C_NCD_Signed_configdata.ncd) \
-    $(call copyNfcFirmware, BCM43341NFCB0_002.001.009.0021.0000_Generic_PreI2C_NCD_Signed_configdata.ncd)
-endif
-
 
 ifeq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), box)
     #include device/rockchip/common/samba/rk31_samba.mk
     PRODUCT_COPY_FILES += \
       $(LOCAL_PATH)/init.box.samba.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.box.samba.rc \
+      device/rockchip/common/rootdir/init.box_early.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.box_early.sh \
       device/rockchip/common/cifsmanager.sh:system/bin/cifsmanager.sh
 
     PRODUCT_PROPERTY_OVERRIDES += \
@@ -573,7 +596,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += hw_output.default
 
 PRODUCT_COPY_FILES += \
-    device/rockchip/common/permissions/rockchip.software.display.xml:system/etc/permissions/rockchip.software.display.xml
+    device/rockchip/common/permissions/rockchip.software.display.xml:vendor/etc/permissions/rockchip.software.display.xml
+
+#PRODUCT_COPY_FILES += \
+#    device/rockchip/common/permissions/rockchip.software.rkhandwrite.xml:vendor/etc/permissions/rockchip.software.rkhandwrite.xml
 endif
 
 PRODUCT_PACKAGES += \
@@ -659,9 +685,18 @@ PRODUCT_PACKAGES += \
 #######for target product ########
 ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),box)
   DEVICE_PACKAGE_OVERLAYS += device/rockchip/common/overlay_screenoff
+ifeq ($(strip $(PRODUCT_USE_PREBUILT_GTVS)), yes)
+  PRODUCT_PROPERTY_OVERRIDES += \
+       ro.com.google.clientidbase=android-rockchip-tv
+  PRODUCT_COPY_FILES += \
+       device/google/atv/products/bootanimations/bootanimation.zip:/system/media/bootanimation.zip
+  # Copy .kl file for generic voice remotes
+  PRODUCT_COPY_FILES += \
+       device/google/atv/Generic.kl:system/usr/keylayout/Generic.kl
+
+endif
 
   $(call inherit-product, device/rockchip/common/modules/rockchip_apps_box.mk)
-
 else ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),atv)
   PRODUCT_PROPERTY_OVERRIDES += \
        ro.com.google.clientidbase=android-rockchip-tv
@@ -671,6 +706,7 @@ else ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),atv)
   $(call inherit-product, device/rockchip/common/modules/rockchip_apps_box.mk)
 
 else # tablet
+ifneq ($(strip $(PRODUCT_BUILDING_GRF)),true)
   PRODUCT_PACKAGES += \
         SoundRecorder
 ifneq ($(strip $(BUILD_WITH_GOOGLE_GMS_EXPRESS)),true)
@@ -682,7 +718,8 @@ $(call inherit-product, device/rockchip/common/modules/rockchip_apps.mk)
 
 # Setup brightness for AOSP devices
 DEVICE_PACKAGE_OVERLAYS += device/rockchip/common/overlay_brightness
-endif
+endif # GMS Express
+endif # GRF disable
 endif # tablet without GMS-Express
 
 # By default, enable zram; experiment can toggle the flag,
@@ -718,9 +755,10 @@ PRODUCT_COPY_FILES += \
 ifneq ($(filter atv box, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
     TARGET_RECOVERY_OVERSCAN_PERCENT := 2
     TARGET_BASE_PARAMETER_IMAGE ?= device/rockchip/common/baseparameter/baseparameter.img
-    # savBaseParameter tool
+    # savBaseParameter and edid-decode tool
     ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
-        #PRODUCT_PACKAGES += saveBaseParameter
+        PRODUCT_PACKAGES += saveBaseParameter
+        PRODUCT_PACKAGES += edid-decode
     endif
     DEVICE_FRAMEWORK_MANIFEST_FILE := device/rockchip/common/manifest_framework_override.xml
 endif
@@ -783,7 +821,7 @@ ifeq ($(BOARD_MEMTRACK_SUPPORT),true)
 $(call inherit-product, device/rockchip/common/modules/memtrack.mk)
 endif
 
-ifneq (,$(filter true, $(strip $(BOARD_HDMI_IN_SUPPORT)) $(strip $(BOARD_USES_LIBPQ)))))
+ifneq (,$(filter true, $(strip $(BOARD_USES_LIBPQ)) $(strip $(BOARD_USES_LIBPQ_HWPQ))))
     #Build pq
     $(call inherit-product, hardware/rockchip/libpq/libpq.mk)
 endif
@@ -829,20 +867,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.sf.color_saturation=1.0
 
+# property settings for rockit player
 ifneq ($(strip $(TARGET_BOARD_PLATFORM_PRODUCT)), box)
     # enable retriever during video playing
-    PRODUCT_PRODUCT_PROPERTIES += \
-        rt_retriever_enable=1
+    PRODUCT_VENDOR_PROPERTIES += \
+        rt_retriever_enable=1 \
+        rt_player_mem_policy=3
 
     ifneq ($(filter rk3576, $(TARGET_BOARD_PLATFORM)), )
-        PRODUCT_PRODUCT_PROPERTIES += \
+        PRODUCT_VENDOR_PROPERTIES += \
             rt_vdec_fbc_min_stride=4096
     endif
-endif
-
-# Window Extensions
-ifneq ($(strip $(BUILD_WITH_GO_OPT)),true)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)
 endif
 
 # picture settings
@@ -851,6 +886,21 @@ ifeq ($(strip $(BOARD_SHOW_PICTURE_SETTING)), true)
     ro.vendor.picture_settings=true
 endif
 
+# sr settings
+ifeq ($(strip $(BOARD_USES_LIBSVEP_SR)), true)
+        PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.sr_settings=true
+endif
+
+# memc settings
+ifeq ($(strip $(BOARD_USES_LIBSVEP_MEMC)), true)
+        PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.memc_settings=true
+endif
+
+ifneq (,$(filter true, $(strip $(BOARD_ENABLE_AIPQ_SDSR)) $(strip $(BOARD_ENABLE_AIPQ_PROJECTOR_PRODUCT))))
+    PRODUCT_PROPERTY_OVERRIDES += ro.vendor.aipq_settings=true
+endif
 
 # SVEP
 ifneq (,$(filter true, $(strip $(BOARD_USES_LIBSVEP_SR)) $(strip $(BOARD_USES_LIBSVEP_MEMC)) $(strip $(BOARD_USES_LIBSVEP))))
@@ -862,5 +912,23 @@ endif
 # Biometrics face
 ifeq ($(strip $(BOARD_BIOMETRICS_FACE)), true)
 $(call inherit-product, device/rockchip/common/modules/biometrics.mk)
+endif
+
+# Treat SMPTE 170M as sRGB for GPU Composite
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.sf.treat_170m_as_sRGB=1
+
+# Wifi
+$(call inherit-product, device/rockchip/common/modules/wifi.mk)
+
+# memtrack
+$(call inherit-product, hardware/rockchip/libmemtrack/libmemtrack.mk)
+
+# remote control
+$(call inherit-product, device/rockchip/common/modules/focus.mk)
+
+#for pc_mode
+ifeq ($(strip $(BOARD_ENABLE_PC_MODE)), true)
+$(call inherit-product, device/rockchip/common/modules/pc_mode.mk)
 endif
 

@@ -26,7 +26,9 @@ partition_list := $(partition_list),dtbo:$(BOARD_DTBOIMG_PARTITION_SIZE),vbmeta:
 endif # BOARD_USES_AB_IMAGE
 
 partition_list := $(partition_list),backup:384M,cache:$(BOARD_CACHEIMAGE_PARTITION_SIZE)
-ifeq ($(call math_gt_or_eq,$(ROCKCHIP_LUNCHING_API_LEVEL),34),true)
+
+# Should be 64M on devices shipping api 34+, Required by VSR-34
+ifeq ($(call math_gt_or_eq,$(PRODUCT_SHIPPING_API_LEVEL),34),true)
 partition_list := $(partition_list),metadata:64M
 else
 partition_list := $(partition_list),metadata:16M
@@ -43,7 +45,11 @@ endif
 ifeq ($(strip $(BOARD_SUPER_PARTITION_GROUPS)),rockchip_dynamic_partitions)
 partition_list := $(partition_list),super:$(BOARD_SUPER_PARTITION_SIZE)
 else # BOARD_USE_DYNAMIC_PARTITIONS
+ifeq ($(strip $(BOARD_USES_AB_IMAGE)), true) # Legacy A/B
+partition_list := $(partition_list),system_a:$(BOARD_SYSTEMIMAGE_PARTITION_SIZE),vendor_a:$(BOARD_VENDORIMAGE_PARTITION_SIZE),odm_a:$(BOARD_ODMIMAGE_PARTITION_SIZE)
+else
 partition_list := $(partition_list),system:$(BOARD_SYSTEMIMAGE_PARTITION_SIZE),vendor:$(BOARD_VENDORIMAGE_PARTITION_SIZE),odm:$(BOARD_ODMIMAGE_PARTITION_SIZE)
+endif
 endif
 
 ifeq ($(strip $(BOARD_HAVE_SUB_LINUX)), true)

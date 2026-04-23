@@ -16,17 +16,12 @@
 
 #begin Add Rockchip BOX/ATV Apps
 ifeq ($(TARGET_BOARD_PLATFORM_PRODUCT),box)
+ifneq ($(PRODUCT_USE_PREBUILT_GTVS),yes)
 PRODUCT_PACKAGES := \
     RKUpdateService \
-    RKDeviceTest \
     RKTvLauncher \
-    PinyinIME \
+    WifiDisplay \
     DLNA
-
-ifneq ($(strip $(BUILD_WITH_GOOGLE_MARKET)), true)
-    PRODUCT_PACKAGES += \
-        Lightning
-endif
 
 ifeq ($(strip $(BOARD_HAS_STRESSTEST_APP)), true)
     PRODUCT_PACKAGES += \
@@ -36,6 +31,13 @@ endif
 ifeq ($(BOARD_TV_LOW_MEMOPT), false)
     PRODUCT_PACKAGES += \
         ChangeLedStatus
+
+ifeq ($(strip $(BOARD_HAS_STRESSTEST_APP)), true)
+PRODUCT_PACKAGES += \
+    RKDeviceTest
+endif
+
+endif
 endif
 endif
 

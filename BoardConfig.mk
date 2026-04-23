@@ -13,6 +13,33 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+# Skip this key value if PRODUCT_BUILDING_GRF is true
+define grf-skip-var
+  $(if $(filter true,$(PRODUCT_BUILDING_GRF)),, \
+    $(eval grf_key := $(strip $(1))) \
+    $(if $(grf_mark.$(grf_key)),, \
+      $(eval $(grf_key) := $(strip $(2))) \
+      $(eval grf_mark.$(grf_key) := $(strip $(2))) \
+      $(eval grf_set_history += $(grf_key)) \
+    ) \
+  )
+endef
+
+# Set key=true if PRODUCT_BUILDING_GRF is true,
+# Set key=value if PRODUCT_BUILDING_GRF is false
+define grf-override-var
+  $(eval grf_key := $(strip $(1)))
+  $(eval grf_value := $(strip $(2)))
+  $(if $(filter true,$(PRODUCT_BUILDING_GRF)), \
+    $(if $(grf_mark.$(grf_key)),, \
+      $(eval $(grf_key) := true) \
+      $(eval grf_mark.$(grf_key) := true) \
+      $(eval grf_set_history += $(grf_key)) \
+    ), \
+    $(eval $(grf_key) := $(grf_value)) \
+  )
+endef
+
 #binder protocol(8)
 TARGET_USES_64_BIT_BINDER := true
 TARGET_BOARD_PLATFORM ?= rk3288
@@ -23,8 +50,18 @@ PRODUCT_KERNEL_PATH ?= kernel-$(PRODUCT_KERNEL_VERSION)
 # value: tablet,box,phone
 # It indicates whether to be tablet platform or not
 
-# Export this prop for Mainline Modules.
-ROCKCHIP_LUNCHING_API_LEVEL := $(PRODUCT_SHIPPING_API_LEVEL)
+# Export this property for devices with older kernel OTAs.
+# kernel version  |  rockchip api
+#       k4.19     |       32
+#       k5.10     |       33
+#       k6.1      |       34
+ROCKCHIP_LUNCHING_API_LEVEL ?= 34
+
+# SDCardFS deprecate for Android R+
+# https://source.android.google.cn/devices/storage/sdcardfs-deprecate
+ifneq ($(call math_gt_or_eq,$(PRODUCT_SHIPPING_API_LEVEL),30),)
+include build/make/target/product/emulated_storage.mk
+endif
 
 ifneq ($(filter %box, $(TARGET_PRODUCT)), )
 TARGET_BOARD_PLATFORM_PRODUCT ?= box
@@ -61,6 +98,15 @@ BOARD_TWRP_ENABLE ?= false
 
 # Android T requires thermal HAL.
 BOARD_ROCKCHIP_THERMAL ?= true
+
+ifeq ($(PRODUCT_BUILDING_GRF), true)
+  ifdef BOARD_AVB_ENABLE_OVERRIDE
+    override BOARD_AVB_ENABLE := $(BOARD_AVB_ENABLE_OVERRIDE)
+  endif
+  ifdef BOARD_BUILD_GKI_OVERRIDE
+    override BOARD_BUILD_GKI := $(BOARD_BUILD_GKI_OVERRIDE)
+  endif
+endif
 
 ifeq ($(PRODUCT_FS_COMPRESSION), 1)
 include device/rockchip/common/build/rockchip/F2fsCompression.mk

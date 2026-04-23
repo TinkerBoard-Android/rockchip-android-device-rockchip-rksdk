@@ -20,10 +20,6 @@ import /vendor/etc/ueventd.car.rc
 /dev/ion_legency          0666   system     system
 
 /dev/galcore              0666   system     graphics
-/dev/video0               0660   media      camera
-/dev/video1               0660   media      camera
-/dev/video2               0660   media      camera
-/dev/video3               0660   media      camera
 /dev/pmem_cam             0660   system     camera
 /dev/vpu                  0660   system     system
 /dev/vpu_service          0666   media      media
@@ -43,7 +39,7 @@ import /vendor/etc/ueventd.car.rc
 /dev/h265e                0666   system     system
 /dev/avsd                 0666   system     system
 /dev/rkvtunnel            0666   system     system
-
+/dev/ttyGS0               0666   media      media
 # for Sensor HAL
 /dev/akm8973              0660   system     system
 /dev/accelerometer        0660   system     system
@@ -209,3 +205,13 @@ import /vendor/etc/ueventd.car.rc
 /dev/dma_heap/cma			0444   system     system
 /dev/dma_heap/system-dma32		0444   system     system
 /dev/dma_heap/system-uncached-dma32	0444   system     system
+
+# rkauth emmc
+/dev/block/mmcblk0 0660 root root
+/dev/block/mmcblk1 0660 root root
+/dev/block/mmcblk2 0660 root root
+/dev/block/mmcblk0boot0 0660 root root
+/dev/block/mmcblk1boot0 0660 root root
+/dev/block/mmcblk2boot0 0660 root root
+# rkauth ufs
+/dev/block/sda 0660 root root

@@ -39,7 +39,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.managed_users.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.managed_users.xml
 
 # Disable surfaceflinger prime_shader cache to improve post boot memory.
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += service.sf.prime_shader_cache=0
+#PRODUCT_SYSTEM_DEFAULT_PROPERTIES += service.sf.prime_shader_cache=0
 
 # remove the llkd process
 PRODUCT_PROPERTY_OVERRIDES += ro.llk.enable=false
@@ -62,4 +62,13 @@ PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.foreground-heap-growth-multiplier=2.0 \
     ro.zram.mark_idle_delay_mins=60
+
+# set default ring
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.config.notification_sound=Canopus.ogg \
+    ro.config.ringtone=Ring_Synth_04.ogg
+
+# Go device use memory_stat_from_procfs
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.config.per_app_memcg=false
 endif

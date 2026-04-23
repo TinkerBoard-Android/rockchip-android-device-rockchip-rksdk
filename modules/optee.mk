@@ -39,14 +39,16 @@ PRODUCT_PACKAGES += \
     0b82bae5-0cd0-49a5-9521516dba9c43ba.ta \
     258be795-f9ca-40e6-a8699ce6886c5d5d.ta \
     481a57df-aec8-47ad-92f5eb9fc24f64a6.ta
-
+#v1 set rpmb as default
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.storage_type=1
 else
 
 PRODUCT_PACKAGES += \
     0b82bae5-0cd0-49a5-9521-516dba9c43ba.ta \
     258be795-f9ca-40e6-a869-9ce6886c5d5d.ta \
     481a57df-aec8-47ad-92f5-eb9fc24f64a6.ta
-
+#v2 set secure storage as default
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.storage_type=0
 #Choose TEE storage type
 #auto (storage type decide by storage chip emmc:rpmb nand:rkss)
 #rpmb

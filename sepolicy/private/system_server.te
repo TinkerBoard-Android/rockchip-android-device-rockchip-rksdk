@@ -1,2 +1,7 @@
 # For Rockchip configs
 r_dir_file(system_server, rockchip_config_data_file)
+
+add_service(system_server,drm_device_management_service)
+add_service(system_server,rkbox_management_service)
+add_service(system_server,rkhandwrite_management_service)
+add_service(system_server,rkai_management_service)

@@ -5,7 +5,7 @@
         PARTIAL : only white app list can use
         FULL : only black app list don't user
      -->
-    <log-enable>true</log-enable>
+    <log-enable>false</log-enable>
     <enable>OFF</enable>
     <finger-num>3</finger-num>
     <min-swipe-distance-ratio>0.05</min-swipe-distance-ratio>
@@ -21,6 +21,10 @@
         <package>com.android.systemui</package>
         <package>com.android.permissioncontroller</package>
         <package>com.android.car.developeroptions</package>
+        <package>com.android.car.multidisplay</package>
+        <package>com.rockchip.aroundcamera</package>
+        <package>com.google.android.car.evs</package>
+        <package>com.android.car.radio</package>
     </black-app-lists>
     <location>
         <display>

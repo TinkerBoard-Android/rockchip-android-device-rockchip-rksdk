@@ -125,14 +125,14 @@ def InstallEbookWaveform(waveform_bin, input_zip, info):
 
 def FullOTA_InstallEnd(info):
   try:
-    trust = info.input_zip.read("trust.img")
+    trust = info.input_zip.read("IMAGES/trust.img")
     print("write trust now...")
     InstallTrust(trust, info.input_zip, info)
   except KeyError:
     print("warning: no trust.img in input target_files; not flashing trust")
 
   try:
-    uboot = info.input_zip.read("uboot.img")
+    uboot = info.input_zip.read("IMAGES/uboot.img")
     print("write uboot now...")
     InstallUboot(uboot, info.input_zip, info)
   except KeyError:
@@ -181,7 +181,7 @@ def FullOTA_InstallEnd(info):
 #    return
 
   try:
-    loader_bin = info.input_zip.read("RKLoader.bin")
+    loader_bin = info.input_zip.read("IMAGES/RKLoader.bin")
     InstallRKLoader(loader_bin, info.input_zip, info)
   except KeyError:
     print("no RKLoader.bin, ignore it.")
@@ -217,12 +217,12 @@ def FullOTA_InstallEnd(info):
 
 def IncrementalOTA_InstallEnd(info):
   try:
-    trust_target = info.target_zip.read("trust.img")
+    trust_target = info.target_zip.read("IMAGES/trust.img")
   except KeyError:
     trust_target = None
 
   try:
-    trust_source = info.source_zip.read("trust.img")
+    trust_source = info.source_zip.read("IMAGES/trust.img")
   except KeyError:
     trust_source = None
 
@@ -265,12 +265,12 @@ def IncrementalOTA_InstallEnd(info):
     print("dtbo unchanged; skipping")
 
   try:
-    loader_uboot_target = info.target_zip.read("uboot.img")
+    loader_uboot_target = info.target_zip.read("IMAGES/uboot.img")
   except KeyError:
     loader_uboot_target = None
 
   try:
-    loader_uboot_source = info.source_zip.read("uboot.img")
+    loader_uboot_source = info.source_zip.read("IMAGES/uboot.img")
   except KeyError:
     loader_uboot_source = None
 
@@ -316,13 +316,13 @@ def IncrementalOTA_InstallEnd(info):
     print("resource unchanged; skipping")
 
   try:
-    target_loader = info.target_zip.read("RKLoader.bin")
+    target_loader = info.target_zip.read("IMAGES/RKLoader.bin")
   except KeyError:
     print("warning: rk loader bin missing from target; not flashing loader")
     target_loader = None
 
   try:
-    source_loader = info.source_zip.read("RKLoader.bin")
+    source_loader = info.source_zip.read("IMAGES/RKLoader.bin")
   except KeyError:
     print("warning: rk loader bin missing from source; not flashing loader")
     source_loader = None

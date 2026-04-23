@@ -21,11 +21,16 @@ ifeq ($(strip $(BOARD_SUPPORT_MULTIAUDIO)), true)
         $(RKSDK_PATH)/audio_policy_configuration_multihal.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration_multihal.xml
 else
     ifneq ($(filter car, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
-        PRODUCT_COPY_FILES += \
-            $(TARGET_DEVICE_DIR)/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
-            $(TARGET_DEVICE_DIR)/audio/car_audio_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/car_audio_configuration.xml \
-            $(TARGET_DEVICE_DIR)/audio/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
-            $(TARGET_DEVICE_DIR)/audio/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml
+        ifeq ($(strip $(BOARD_SUPPORT_AUTOMOTIVE_AUDIO_DYNAMIC)), false)
+            PRODUCT_COPY_FILES += \
+                $(RKSDK_PATH)/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
+        else
+            PRODUCT_COPY_FILES += \
+                $(TARGET_DEVICE_DIR)/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+                $(TARGET_DEVICE_DIR)/audio/car_audio_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/car_audio_configuration.xml \
+                $(TARGET_DEVICE_DIR)/audio/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
+                $(TARGET_DEVICE_DIR)/audio/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml
+        endif
     else
         PRODUCT_COPY_FILES += \
             $(RKSDK_PATH)/audio_policy_configuration_singlehal.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration_singlehal.xml
@@ -116,7 +121,7 @@ $(call inherit-product-if-exists, external/alsa-lib/copy.mk)
 $(call inherit-product-if-exists, external/alsa-utils/copy.mk)
 
 #only box and atv using our audio policy(write by rockchip)
-ifneq ($(filter atv, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
+ifneq ($(filter box atv, $(strip $(TARGET_BOARD_PLATFORM_PRODUCT))), )
 USE_CUSTOM_AUDIO_POLICY := 1
 PRODUCT_PACKAGES += \
     libaudiopolicymanagercustom

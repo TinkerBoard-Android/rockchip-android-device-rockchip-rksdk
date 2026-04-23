@@ -1,0 +1,9 @@
+type init-box_early-sh, domain;
+type init-box_early-sh_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(init-box_early-sh)
+
+allow init-box_early-sh vendor_shell_exec:file rx_file_perms;
+allow init-box_early-sh vendor_toolbox_exec:file rx_file_perms;
+
+set_prop(init-box_early-sh, vendor_system_public_prop)

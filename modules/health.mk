@@ -27,3 +27,4 @@ PRODUCT_PACKAGES += \
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.enable_boot_charger_mode=0
 
+$(call soong_config_set,rk_healthd_alarm_align,rk_healthd_alarm_align_en,$(BUILD_WITH_RK_HEALTHD_ALARM_ALIGN))

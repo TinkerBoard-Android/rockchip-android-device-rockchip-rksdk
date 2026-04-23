@@ -93,3 +93,19 @@ endif #CAMERA_SUPPORT_VIRTUAL
 ifeq ($(PRODUCT_HAVE_EPTZ),true)
 PRODUCT_VENDOR_PROPERTIES += vendor.camera.eptz.mode=1
 endif
+
+$(call soong_config_set,camera_rockchip,camera_aidl_version,$(CAMERA_AIDL_VERSION))
+
+#cpu faceDetection
+PRODUCT_PACKAGES += \
+	libcam_facedetection
+
+#RKCamera
+ifeq ($(BOARD_ENABLE_AICAMERA_PRODUCT),true)
+	PRODUCT_PACKAGES += \
+	RKCamera \
+	libOpenCL-system
+endif
+
+#RKCamera configurations
+$(call soong_config_set,camera_rockchip,ai_camera_enabled,$(BOARD_ENABLE_AICAMERA_PRODUCT))

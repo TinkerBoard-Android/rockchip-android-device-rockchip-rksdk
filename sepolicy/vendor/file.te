@@ -13,4 +13,21 @@ type sysfs_dev, fs_type, sysfs_type, mlstrustedobject;
 type debugfs_sw_sync, fs_type, debugfs_type;
 type sysfs_dmc, fs_type, sysfs_type;
 type sysfs_mmc, fs_type, sysfs_type;
+type sysfs_nvmem, fs_type, sysfs_type;
 type sysfs_udc, fs_type, sysfs_type;
+type debugfs_gpu_mem, fs_type, debugfs_type, tracefs_type;
+
+# Audio
+type vendor_audio_data_file, file_type, data_file_type;
+
+# car cluster rpmsg device
+type sysfs_rpmsg_device, fs_type, sysfs_type, mlstrustedobject;
+
+# for pq
+type vendor_rkalgo_data_file, file_type, data_file_type;
+
+# For cached
+type vendor_storage_data_file, file_type, data_file_type;
+
+# for bootctl write ram misc
+type sysfs_bootctl_device, fs_type, sysfs_type;

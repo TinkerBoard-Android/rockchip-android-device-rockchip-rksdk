@@ -27,7 +27,7 @@ ifeq ($(BOARD_BUILD_GKI),true)
 # ref:Documentation/admin-guide/kernel-parameters.txt
 BOARD_KERNEL_CMDLINE += usbcore.autosuspend=-1
 BOARD_KERNEL_CMDLINE += usbcore.quirks=325d:6410:k,21c4:0cd1:k,0951:1666:k,058f:6387:e
-BOARD_KERNEL_CMDLINE += usb-storage.quirks=174c:x55aa:f,152d:0583:f,0bc2:2321:u,05e3:0749:mr
+BOARD_KERNEL_CMDLINE += usb-storage.quirks=174c:x55aa:f,152d:0583:f,0bc2:2321:u,05e3:0749:mr,346d:5678:mr
 endif
 
 # If pKvm is not enabled, disable kvm, which reduces the memory on the GKI by 16MiB.

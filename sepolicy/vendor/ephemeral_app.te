@@ -1,2 +1,4 @@
 allow ephemeral_app self:process { ptrace };
 rw_rockchip_graphic_device(ephemeral_app)
+
+get_prop(ephemeral_app, vendor_security_patch_level_prop)

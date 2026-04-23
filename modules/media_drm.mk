@@ -17,16 +17,13 @@
 # DRM service opt-in
 PRODUCT_VENDOR_PROPERTIES += drm.service.enabled=true
 
-ifeq ($(ROCKCHIP_USE_LAZY_HAL),true)
-PRODUCT_PACKAGES += \
-    android.hardware.cas-service.example-lazy
-
-# Media Drm clearkey
-$(call inherit-product, frameworks/av/drm/mediadrm/plugins/clearkey/service-lazy.mk)
-else
 PRODUCT_PACKAGES += \
     com.android.hardware.cas
 
+ifeq ($(ROCKCHIP_USE_LAZY_HAL),true)
+# Media Drm clearkey
+$(call inherit-product, frameworks/av/drm/mediadrm/plugins/clearkey/service-lazy.mk)
+else
 # Media Drm clearkey
 $(call inherit-product, frameworks/av/drm/mediadrm/plugins/clearkey/service.mk)
 endif
@@ -42,6 +39,8 @@ PRODUCT_PACKAGES += \
     com.google.android.widevine.nonupdatable
 endif
 ifeq ($(BOARD_WIDEVINE_OEMCRYPTO_LEVEL), 1)
+    PRODUCT_PROPERTY_OVERRIDES += \
+        ro.vendor.wv_prov=4
     PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
         vendor/widevine/libwvdrmengine/apex/device/linker.config.json
     PRODUCT_PACKAGES += \
