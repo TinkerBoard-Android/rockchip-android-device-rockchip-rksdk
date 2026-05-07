@@ -100,6 +100,7 @@ do
             ;;
         J)
             BUILD_JOBS=$OPTARG
+            echo "OPTARG = $OPTARG"
             ;;
 	S)
             NEW_SPL="--spl-new"
