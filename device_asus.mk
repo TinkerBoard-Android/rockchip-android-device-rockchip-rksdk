@@ -465,9 +465,11 @@ endif
 # this product has GPS or not
 ########################################################
 ifeq ($(strip $(BOARD_HAS_GPS)),true)
+ifneq ($(strip $(BOARD_DISABLE_RK_GNSS)),true)
 PRODUCT_PACKAGES += \
     android.hardware.gnss-service.rk \
     gps.default
+endif
 
 # gps.default.so  source codes: hardware/rockchip/gnss/libgps/
 endif
